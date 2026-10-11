@@ -128,6 +128,10 @@ Accident counts $y \in \{0, 1, 2, 3, \dots\}$ are non-negative, discrete, and ri
   $$\log(\mathbb{E}[y_{i,t}]) = \beta_0 + \mathbf{x}_{i,t}^T \boldsymbol{\beta} + \log(\text{Vehicles}_i)$$
 * **Advantage:** Exponentiated coefficients $\exp(\beta_k)$ provide direct multiplicative rate ratios for stakeholders (e.g., *"Freezing rain multiplies baseline incident risk by $2.35\times$"*).
 
+#### Model 3: Random Forest Regressor (Ensemble Benchmark)
+* **Configuration:** `RandomForestRegressor(n_estimators=100, criterion="poisson", max_depth=6, random_state=42)`.
+* **Role:** Serves as a bagging comparative benchmark to evaluate variance reduction against LightGBM boosting.
+
 ### 5.3 Categorical Risk Tier Mapping
 For operational map visualization, continuous predictions $\hat{y}_{i,t}$ are categorized into four standard risk tiers based on historical regional percentiles:
 
@@ -135,6 +139,13 @@ For operational map visualization, continuous predictions $\hat{y}_{i,t}$ are ca
 * 🟡 **Moderate Risk:** $P_{50} < \hat{y}_{i,t} \le P_{75}$ (Elevated risk, cautionary driving)
 * 🟠 **High Risk:** $P_{75} < \hat{y}_{i,t} \le P_{90}$ (Severe weather, heightened patrol alert)
 * 🔴 **Severe Risk:** $\hat{y}_{i,t} > P_{90}$ (Extreme weather alert, high accident probability)
+
+### 5.4 Traceability & Anti-Leakage Architecture
+To ensure operational trust and prevent data leakage:
+1. **Tree SHAP Explainability:** Built-in `shap.TreeExplainer` decomposes every county risk score into additive feature attributions ($\phi_m$). If any feature exceeds $>65\%$ total attribution, an automated data leakage gate halts deployment.
+2. **Permutation Importance Auditing:** Validates that permuting weather columns degrades loss, confirming causal learning rather than spurious metadata memorization.
+3. **Walk-Forward TimeSeriesSplit:** Forward cross-validation strictly enforces $\max(\text{train}) < \min(\text{val})$ with an embargo buffer, eliminating future-lookahead bias.
+4. **Exogenous Multi-Day Inputs:** Multi-day forecasts ($T_0 + 48\text{h}$, $T_0 + 72\text{h}$) strictly forbid referencing unobserved intermediate incident counts.
 
 ---
 

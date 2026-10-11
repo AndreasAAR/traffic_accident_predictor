@@ -22,6 +22,8 @@
 ## Phase 2.1: Analytics & Modeling Strategy
 - [x] Evaluate all ingested datasets and formulate prediction objectives (Dual-Horizon strategy).
 - [x] Create comprehensive `specs/model_specs.md` detailing mathematical formulation, feature store, and evaluation.
+- [x] Create `specs/analysis_design.md` covering model selection (LightGBM vs Random Forest vs GLM), SHAP traceability, and 4-layer anti-leakage defense.
+- [x] Define `mlops/README.md` documenting lightweight local tooling (MLflow, SHAP, Pydantic, Evidently, Task Scheduler).
 - [x] Optimize pipeline speed and memory by standardizing on 21 County Centroid architecture.
 - [x] Design continuous MLOps self-improving feedback loop with daily Polisen ground-truth verification.
 
