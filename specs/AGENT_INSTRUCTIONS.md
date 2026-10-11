@@ -3,30 +3,29 @@
 **Objective:** End-to-end data platform predicting traffic incident probabilities across Sweden based on SMHI meteorological forecasts. Designed as a decision-support prototype for emergency services (Räddningstjänsten, Polisen, Ambulans) to optimize regional staffing and preparedness. Needs to be somewhat light to run and optimized for local machine, and end product needs a good UI to show recruiters.
 **Way**
 Use the specs references to get an overview of what to do next. Start with mission.md, then go through the steps one by one.
+Use the small module README.mds to fetch or save information as you go, makes the major MD in specs/ stay on point and prevents bloating those, while allowing you to save memory between iterations in detail there. And always keep the instructions in those module README.mds up to date with what you have done.
 
 **CRITICAL:** Do not update .md Instructions unless prompted to do so, or if new features are added and this file needs to be updated to reflect the new state of the project.
 
 ---
 
-## 1. System Constraints & Local Runtime (WSL / Docker)
-* **Host Environment:** Windows with Docker Desktop running on WSL2 backend.
-* **WSL Directives:**
-  * Do not assume `localhost` resolves uniformly between Windows host, WSL subsystem, and Docker bridge networks. Use explicit container names or host IPs (`host.docker.internal`) where necessary.
-  * Keep service memory allocations modest to prevent OOM termination on the WSL VM (set resource limits in `docker-compose.yml` for Trino and Airflow).
+## 1. System Constraints & Local Runtime (Laptop Optimized)
+* **Host Environment:** Windows with native Python 3.11 environment (optional WSL2).
+* **Zero-Overhead Directives:**
+  * Avoid running heavy JVM/Celery enterprise services (e.g. Trino, Airflow) 24/7 on local laptops.
+  * Ingestion and inference run headless via Python scripts scheduled via Windows Task Scheduler.
 * **Ingestion Daemons:**
-  * Polisen RSS/API is an ephemeral sliding window (only the last ~500 events). A lightweight Python daemon handles polling and lands raw JSON snapshots into MinIO. This can run as a background task independently of heavy container runs.
+  * Polisen RSS/API is an ephemeral sliding window (only the last ~500 events). A lightweight Python daemon handles polling and lands raw JSON snapshots into `data/polisen/`. This runs independently on schedule.
 
 ---
 
 ## 2. Tech Stack Reference
-* **Storage / Lake:** MinIO (S3 API).
-* **Table Format:** Apache Iceberg (ACID tables, partitioning, snapshot isolation).
-* **Catalog:** PostgreSQL (Hive/Iceberg metastore catalog).
-* **Compute / SQL Federation:** Trino (Federates object storage tables with transactional speed).
-* **Data Transformation:** dbt-trino (Staging, intermediate spatial-temporal joins, feature marts).
-* **Orchestration:** Apache Airflow (SMHI daily forecast pulls, dbt runs, ML inference pipelines).
-* **MLOps & Tracking:** MLflow (Experiment tracking, model registry, metrics logging).
-* **Frontend / Presentation:** Streamlit + PyDeck/Folium (or static HTML/Leaflet.js export with GeoJSON) displaying a choropleth/heat risk map of Sweden.
+* **Storage / Lake:** Structured Parquet & JSON files partitioned in `data/`.
+* **Analytical Engine:** DuckDB (in-process vectorized SQL engine executing at C++ speeds with zero background memory).
+* **Data Transformation:** dbt-duckdb (Staging schemas, spatio-temporal joins, feature marts, and automated data tests).
+* **Orchestration:** Headless Python Task Runners (`scripts/`) scheduled via Windows Task Scheduler or WSL cron.
+* **MLOps & Tracking:** MLflow (local SQLite backend `mlops/mlflow.db`, model registry, artifact storage) + SHAP for explainability.
+* **Frontend / Presentation:** Streamlit + Folium/PyDeck displaying an interactive choropleth risk map of Sweden (plus static HTML export for GitHub Pages).
 
 ---
 
@@ -42,12 +41,12 @@ Use the specs references to get an overview of what to do next. Start with missi
 3. **Swedish Administrative Geospatial Reference:**
    * GeoJSON polygons for Swedish counties (*län*) or police regions (*polisregioner*).
 
-### B. dbt Modeling Layers (via Trino)
+### B. dbt Modeling Layers (via DuckDB)
 * **`staging`:** Standardize schemas, cast ISO timestamps, clean Swedish character encodings (`å, ä, ö`), and validate latitude/longitude bounds.
-* **`intermediate`:** Spatial-temporal join assigning each historical traffic incident to the nearest SMHI weather observation station and corresponding county/municipality within a 1–3 hour window.
+* **`intermediate`:** Spatial-temporal join assigning each historical traffic incident to the nearest SMHI weather observation station and corresponding county centroid within a 1–3 hour window.
 * **`marts`:**
   * `mart_regional_weather_incident_daily`: Aggregated historical incident counts per region with daily weather metrics (freezing threshold crosses, snowfall totals, rain volume).
-  * `mart_forecast_inference_features`: SMHI 7-day forecast features aggregated per region ready for model scoring.
+  * `mart_forecast_inference_features`: SMHI 10-day forecast features aggregated per region ready for model scoring.
 
 
   ### C. Supplementary & Historical Data Sources
@@ -57,7 +56,7 @@ To create accurate per-capita and per-vehicle risk baselines, the agent should i
 * **Manual Drop Pattern for STRADA/Trafikanalys:** For historical regional accident statistics that require manual CSV/Excel downloads from Trafikanalys/Transportstyrelsen:
   1. Maintain a `/data/raw_manual/` directory with a `.gitkeep` file.
   2. Include a scoped `README.md` in that folder detailing exactly which file the user must download and what to name it (e.g., `strada_regional_accidents.csv`).
-  3. Build an ingestion script (`ingestion/load_manual_strada.py`) that checks for the existence of this file. If found, parse it and load it into MinIO. If absent, log a clear warning instructing the user to download the file, and gracefully exit without failing the pipeline.
+  3. Build an ingestion script (`ingestion/load_manual_strada.py`) that checks for the existence of this file. If found, parse it and load it into `data/trafikanalys/`. If absent, log a clear warning instructing the user to download the file, and gracefully exit without failing the pipeline.
 
 **General data treatment**
 
@@ -100,7 +99,7 @@ To create accurate per-capita and per-vehicle risk baselines, the agent should i
   * Log feature importance (identifying high-impact drivers like sudden freeze after rain).
   * Log evaluation metrics (RMSE, Poisson deviance, F1-macro for risk tiers).
   * Register best model versions in the MLflow Model Registry.
-* **Inference Pipeline:** Airflow triggers a daily inference task running the registered model against current SMHI 7-day forecasts, writing the scored output to Iceberg table `analytics.risk_predictions_daily`.
+* **Inference Pipeline:** Python task runner (`scripts/run_daily_inference.py`) triggers a daily batch inference task running the registered model against current SMHI 10-day forecasts, writing the scored output to DuckDB / SQLite analytics table `risk_predictions_daily`.
 
 ---
 
@@ -120,7 +119,7 @@ To create accurate per-capita and per-vehicle risk baselines, the agent should i
 ## 6. Development Directives & Strict TDD Policy
 * **Testing Framework:** `pytest`.
 * **Fast-Feedback Testing:**
-  * Unit tests must not depend on live MinIO, Trino, or external APIs.
+  * Unit tests must run locally and not depend on live external network APIs.
   * Use `unittest.mock` or `pytest-mock` for API responses (SMHI/Polisen) and database connectors.
 * **Regression Protection:**
   * When adding a new data parser, transformation logic, or feature extractor, write the corresponding unit test simultaneously.
@@ -133,7 +132,7 @@ To create accurate per-capita and per-vehicle risk baselines, the agent should i
 ## 7. Context Management & Living Documentation
 * **Continuous Documentation:** Maintain context files iteratively to preserve project state across sessions.
 * **Root README.md:** Update this file regularly to reflect the current deployment status, active ports, environment startup instructions, and a checklist of completed versus pending milestones.
-* **Section-Level Documentation:** Include a scoped `README.md` inside major subdirectories (`/airflow`, `/dbt_project`, `/mlops`, `/ingestion`) defining local directory architecture, execution commands, and isolated dependencies.
+* **Section-Level Documentation:** Include a scoped `README.md` or `metadata.md` inside major subdirectories (`/dbt_project`, `/models`, `/mlops`, `/scripts`, `/ingestion`) defining local directory architecture, execution commands, and isolated dependencies.
 * **Architectural Decision & Bug Logging:** Record non-trivial environment solutions (especially WSL/Docker networking, port-forwarding workarounds, and schema evolution rules) in an `ARCHITECTURE_DECISIONS.md` or dedicated troubleshooting log to prevent repeating regression paths.
 
 ## 8. Agent Behavioral & Operational Guardrails

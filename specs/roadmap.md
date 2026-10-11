@@ -1,7 +1,7 @@
 # Project Roadmap: Traffic Incident Weather Prediction Platform[cite: 1]
 
 ## Phase 1: Scaffolding, Documentation & Geospatial Baselines
-- [ ] Initialize modular directories: `/ingestion`, `/airflow`, `/dbt_project`, `/tests`, `/data`.
+- [ ] Initialize modular directories: `/ingestion`, `/dbt_project`, `/models`, `/mlops`, `/scripts`, `/tests`, `/data`.
 - [ ] Establish initial documentation: root `README.md`, `test_run_log.txt`, and section READMEs.
 - [ ] Acquire and validate Swedish geographic boundary files (WGS84 GeoJSON for *län* and police regions).
 - [ ] Configure `pytest` scaffolding and mock fixtures for API ingestion testing.
@@ -14,7 +14,7 @@
 - [x] Implement `ingestion/polisen_fetcher.py` with sliding-window deduplication logic.
 - [x] Implement polisen fetcher scheduled daily via Windows Task Scheduler for automated capture.
 - [x] Build SMHI weather observation and 10-day forecast ingestion scripts (`snow1g` endpoint).
-- [ ] Deploy local MinIO container as the S3-compatible raw data lake.
+- [x] Structure raw data lake partitions in `data/` using compact JSON and Parquet formats.
 - [x] Implement `viltolyckor_fetcher.py` to download historical and current wild animal accident data from NVR.
 - [x] Implement `trafikanalys_fetcher.py` to download road network and vehicle statistics.
 - [x] Apply metadata logging database (`data/ingestion_metadata.db`) and create `metadata.md` documentation for all datasets.
@@ -27,24 +27,23 @@
 - [x] Optimize pipeline speed and memory by standardizing on 21 County Centroid architecture.
 - [x] Design continuous MLOps self-improving feedback loop with daily Polisen ground-truth verification.
 
-## Phase 3: Lakehouse Infrastructure & Query Federation
-- [ ] Deploy PostgreSQL to serve as the Hive/Iceberg metastore catalog[cite: 1].
-- [ ] Deploy Trino with Apache Iceberg connectors to query raw and structured datasets[cite: 1].
-- [ ] Validate ACID transaction support, schema enforcement, and snapshot isolation on Iceberg tables[cite: 1].
+## Phase 3: Fast Lakehouse Engine & DuckDB Storage
+- [ ] Deploy DuckDB as the in-process analytical SQL engine reading Parquet and JSON lake partitions.
+- [ ] Validate sub-second analytical aggregations and ACID transactions on local lakehouse storage.
+- [ ] Implement automated data quality checks and schema enforcement via DuckDB/Pydantic.
 
-
-
-## Phase 4: Data Modeling with dbt-trino
-- [ ] **Staging Layer:** Cleanse schemas, cast ISO timestamps, and sanitize Swedish text encodings.
-- [] **Effective filtering** Create a good granularity for our prediction ranges, and adapt data to a suitable granularity, for increased speed of processing.
-- [ ] **Intermediate Layer:** Build spatio-temporal joins matching incidents with the nearest SMHI weather stations within 1–3 hour windows.
+## Phase 4: Data Modeling with dbt-duckdb
+- [ ] **Staging Layer:** Cleanse schemas, cast ISO timestamps, and sanitize Swedish text encodings via `dbt-duckdb`.
+- [x] **Effective filtering:** Standardize spatial granularity on the 21 Swedish County Centroids for high-speed processing.
+- [ ] **Intermediate Layer:** Build spatio-temporal joins matching incidents with nearest SMHI weather stations within 1–3 hour windows.
 - [ ] **Mart Layer:** Create aggregated historical daily risk features (`mart_regional_weather_incident_daily`) and forward-looking inference feature views.
+- [ ] **Documentation & Lineage:** Generate interactive web documentation and lineage DAG via `dbt docs generate` for GitHub Pages export.
 
 ## Phase 5: Predictive Modeling & MLOps Tracking
-- [ ] Initialize MLflow tracking server and experiment registry.
-- [ ] Train baseline incident prediction models (e.g., LightGBM / Poisson Regression for count data).
-- [ ] Track evaluation metrics (RMSE, Poisson deviance, risk classification F1-macro) and register top models.
-- [ ] Configure Apache Airflow DAG to trigger daily batch inference against SMHI forecast feeds[cite: 1].
+- [ ] Initialize MLflow tracking server backed by local SQLite (`mlops/mlflow.db`).
+- [ ] Train baseline incident prediction models (LightGBM Poisson Regressor & Poisson GLM).
+- [ ] Track evaluation metrics (RMSE, Poisson deviance, risk classification F1-macro) and SHAP explainability artifacts.
+- [ ] Configure headless Python batch runner (`scripts/run_daily_inference.py`) scheduled via Windows Task Scheduler.
 
 ## Phase 6: Visualization & Portfolio Delivery
 - [ ] Build interactive Streamlit application with PyDeck/Folium risk choropleths.
