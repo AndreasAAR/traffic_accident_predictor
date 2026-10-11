@@ -1,0 +1,86 @@
+[
+  {
+    "county_name": "Dalarnas",
+    "historical_accident_count": 61500
+  },
+  {
+    "county_name": "Gotlands",
+    "historical_accident_count": 41906
+  },
+  {
+    "county_name": "Gävleborgs",
+    "historical_accident_count": 51433
+  },
+  {
+    "county_name": "Hallands",
+    "historical_accident_count": 73287
+  },
+  {
+    "county_name": "Jämtlands",
+    "historical_accident_count": 49357
+  },
+  {
+    "county_name": "Jönköpings",
+    "historical_accident_count": 63568
+  },
+  {
+    "county_name": "Kalmar",
+    "historical_accident_count": 58877
+  },
+  {
+    "county_name": "Kronobergs",
+    "historical_accident_count": 53267
+  },
+  {
+    "county_name": "Norrbottens",
+    "historical_accident_count": 57837
+  },
+  {
+    "county_name": "Skåne",
+    "historical_accident_count": 192648
+  },
+  {
+    "county_name": "Stockholms",
+    "historical_accident_count": 206041
+  },
+  {
+    "county_name": "Södermanlands",
+    "historical_accident_count": 63670
+  },
+  {
+    "county_name": "Uppsala",
+    "historical_accident_count": 60719
+  },
+  {
+    "county_name": "Värmlands",
+    "historical_accident_count": 67729
+  },
+  {
+    "county_name": "Västerbottens",
+    "historical_accident_count": 77559
+  },
+  {
+    "county_name": "Västernorrlands",
+    "historical_accident_count": 63519
+  },
+  {
+    "county_name": "Västmanlands",
+    "historical_accident_count": 72907
+  },
+  {
+    "county_name": "Västra Götalands",
+    "historical_accident_count": 177337
+  },
+  {
+    "county_name": "Örebro",
+    "historical_accident_count": 56597
+  },
+  {
+    "county_name": "Östergötlands",
+    "historical_accident_count": 82055
+  },
+  {
+    "county_name": "Okänt",
+    "historical_accident_count": 44783
+  }
+]

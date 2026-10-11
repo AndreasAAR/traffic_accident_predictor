@@ -1,0 +1,48 @@
+import os
+import json
+import pytest
+import pandas as pd
+import io
+from ingestion.historical_accidents_fetcher import fetch_historical_accidents
+
+@pytest.fixture
+def mock_excel_response():
+    # Create a messy Excel dataframe
+    # Header starts on row 3 (index 2)
+    df = pd.DataFrame([
+        ["Trafikanalys Rapport", None, None],
+        ["Datum: 2023-01-01", None, None],
+        ["Län", "Ignored Col", "Antal olyckor"], # Row 2 is the actual header
+        ["Stockholms län", "xyz", 4200], # Sometimes has 'län' suffix
+        ["Skåne län", "abc", 3500],
+        ["Okänt län", "foo", 10], # Should be ignored
+        ["Summa", "bar", 7710]    # Should be ignored
+    ])
+    
+    excel_file = io.BytesIO()
+    df.to_excel(excel_file, index=False, header=False)
+    excel_file.seek(0)
+    return excel_file.read()
+
+def test_fetch_historical_accidents(mocker, mock_excel_response, tmp_path):
+    mock_get = mocker.patch("requests.get")
+    mock_get.return_value.status_code = 200
+    mock_get.return_value.content = mock_excel_response
+    
+    output_dir = tmp_path / "data"
+    output_dir.mkdir()
+    
+    saved_file = fetch_historical_accidents(output_dir=str(output_dir))
+    
+    assert os.path.exists(saved_file)
+    
+    with open(saved_file, "r", encoding="utf-8") as f:
+        data = json.load(f)
+        
+    assert len(data) == 2 # Only Stockholm and Skåne
+    
+    stockholm = next(item for item in data if item["county_name"] == "Stockholms")
+    assert stockholm["historical_accident_count"] == 4200
+    
+    skane = next(item for item in data if item["county_name"] == "Skåne")
+    assert skane["historical_accident_count"] == 3500

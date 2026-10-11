@@ -1,0 +1,3383 @@
+[
+  {
+    "Län":"Blekinge län",
+    "År":2003,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2004,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2005,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2006,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2007,
+    "Kvinna":3,
+    "Man":9,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2008,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2009,
+    "Kvinna":null,
+    "Man":6,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2010,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2011,
+    "Kvinna":3,
+    "Man":1,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2013,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2014,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2015,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2016,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2017,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2018,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2019,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2020,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2021,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2022,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2023,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2024,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Blekinge län",
+    "År":2025,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2003,
+    "Kvinna":3,
+    "Man":19,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2004,
+    "Kvinna":8,
+    "Man":21,
+    "Totalsumma":29
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2005,
+    "Kvinna":3,
+    "Man":16,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2006,
+    "Kvinna":4,
+    "Man":19,
+    "Totalsumma":23
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2007,
+    "Kvinna":4,
+    "Man":14,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2008,
+    "Kvinna":7,
+    "Man":9,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2009,
+    "Kvinna":3,
+    "Man":11,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2010,
+    "Kvinna":5,
+    "Man":10,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2011,
+    "Kvinna":6,
+    "Man":4,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2012,
+    "Kvinna":4,
+    "Man":20,
+    "Totalsumma":24
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2013,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2014,
+    "Kvinna":5,
+    "Man":9,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2015,
+    "Kvinna":1,
+    "Man":14,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2016,
+    "Kvinna":7,
+    "Man":7,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2017,
+    "Kvinna":null,
+    "Man":7,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2018,
+    "Kvinna":3,
+    "Man":7,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2019,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2020,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2022,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2023,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2024,
+    "Kvinna":4,
+    "Man":3,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Dalarnas län",
+    "År":2025,
+    "Kvinna":3,
+    "Man":7,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2003,
+    "Kvinna":2,
+    "Man":2,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2004,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2005,
+    "Kvinna":2,
+    "Man":1,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2006,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2007,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2008,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2009,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2010,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2011,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2012,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2013,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2014,
+    "Kvinna":2,
+    "Man":1,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2015,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2016,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2017,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2018,
+    "Kvinna":2,
+    "Man":1,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2019,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2020,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2021,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2022,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2023,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2024,
+    "Kvinna":null,
+    "Man":1,
+    "Totalsumma":1
+  },
+  {
+    "Län":"Gotlands län",
+    "År":2025,
+    "Kvinna":null,
+    "Man":null,
+    "Totalsumma":0
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2003,
+    "Kvinna":6,
+    "Man":22,
+    "Totalsumma":28
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2004,
+    "Kvinna":1,
+    "Man":11,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2005,
+    "Kvinna":5,
+    "Man":10,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2006,
+    "Kvinna":7,
+    "Man":14,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2007,
+    "Kvinna":5,
+    "Man":18,
+    "Totalsumma":23
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2008,
+    "Kvinna":2,
+    "Man":13,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2009,
+    "Kvinna":1,
+    "Man":14,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2010,
+    "Kvinna":1,
+    "Man":13,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2011,
+    "Kvinna":2,
+    "Man":8,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2012,
+    "Kvinna":2,
+    "Man":14,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2013,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2014,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2015,
+    "Kvinna":3,
+    "Man":16,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2016,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2017,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2018,
+    "Kvinna":5,
+    "Man":6,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2019,
+    "Kvinna":2,
+    "Man":10,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2020,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2021,
+    "Kvinna":4,
+    "Man":1,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2022,
+    "Kvinna":4,
+    "Man":5,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2023,
+    "Kvinna":2,
+    "Man":6,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2024,
+    "Kvinna":5,
+    "Man":6,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Gävleborgs län",
+    "År":2025,
+    "Kvinna":8,
+    "Man":14,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Hallands län",
+    "År":2003,
+    "Kvinna":8,
+    "Man":7,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Hallands län",
+    "År":2004,
+    "Kvinna":8,
+    "Man":16,
+    "Totalsumma":24
+  },
+  {
+    "Län":"Hallands län",
+    "År":2005,
+    "Kvinna":2,
+    "Man":15,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Hallands län",
+    "År":2006,
+    "Kvinna":2,
+    "Man":12,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Hallands län",
+    "År":2007,
+    "Kvinna":6,
+    "Man":9,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Hallands län",
+    "År":2008,
+    "Kvinna":5,
+    "Man":12,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Hallands län",
+    "År":2009,
+    "Kvinna":3,
+    "Man":10,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Hallands län",
+    "År":2010,
+    "Kvinna":3,
+    "Man":6,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Hallands län",
+    "År":2011,
+    "Kvinna":null,
+    "Man":7,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Hallands län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Hallands län",
+    "År":2013,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Hallands län",
+    "År":2014,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Hallands län",
+    "År":2015,
+    "Kvinna":7,
+    "Man":4,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Hallands län",
+    "År":2016,
+    "Kvinna":5,
+    "Man":11,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Hallands län",
+    "År":2017,
+    "Kvinna":2,
+    "Man":6,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Hallands län",
+    "År":2018,
+    "Kvinna":1,
+    "Man":11,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Hallands län",
+    "År":2019,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Hallands län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Hallands län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Hallands län",
+    "År":2022,
+    "Kvinna":5,
+    "Man":4,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Hallands län",
+    "År":2023,
+    "Kvinna":3,
+    "Man":3,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Hallands län",
+    "År":2024,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Hallands län",
+    "År":2025,
+    "Kvinna":2,
+    "Man":8,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2003,
+    "Kvinna":5,
+    "Man":14,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2004,
+    "Kvinna":6,
+    "Man":3,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2005,
+    "Kvinna":6,
+    "Man":10,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2006,
+    "Kvinna":1,
+    "Man":10,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2007,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2008,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2009,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2010,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2011,
+    "Kvinna":null,
+    "Man":6,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2012,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2013,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2014,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2015,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2016,
+    "Kvinna":2,
+    "Man":2,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2017,
+    "Kvinna":3,
+    "Man":7,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2018,
+    "Kvinna":4,
+    "Man":7,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2019,
+    "Kvinna":3,
+    "Man":7,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":1,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2022,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2023,
+    "Kvinna":2,
+    "Man":2,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2024,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Jämtlands län",
+    "År":2025,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2003,
+    "Kvinna":6,
+    "Man":11,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2004,
+    "Kvinna":8,
+    "Man":26,
+    "Totalsumma":34
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2005,
+    "Kvinna":7,
+    "Man":13,
+    "Totalsumma":20
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2006,
+    "Kvinna":8,
+    "Man":20,
+    "Totalsumma":28
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2007,
+    "Kvinna":5,
+    "Man":11,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2008,
+    "Kvinna":6,
+    "Man":3,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2009,
+    "Kvinna":3,
+    "Man":10,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2010,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2011,
+    "Kvinna":6,
+    "Man":7,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":11,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2013,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2014,
+    "Kvinna":4,
+    "Man":4,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2015,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2016,
+    "Kvinna":3,
+    "Man":15,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2017,
+    "Kvinna":4,
+    "Man":7,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2018,
+    "Kvinna":3,
+    "Man":14,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2019,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2020,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":9,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2022,
+    "Kvinna":1,
+    "Man":12,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2023,
+    "Kvinna":2,
+    "Man":9,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2024,
+    "Kvinna":2,
+    "Man":8,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Jönköpings län",
+    "År":2025,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2003,
+    "Kvinna":2,
+    "Man":12,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2004,
+    "Kvinna":3,
+    "Man":11,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2005,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2006,
+    "Kvinna":4,
+    "Man":10,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2007,
+    "Kvinna":2,
+    "Man":10,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2008,
+    "Kvinna":3,
+    "Man":10,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2009,
+    "Kvinna":4,
+    "Man":12,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2010,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2011,
+    "Kvinna":6,
+    "Man":7,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":10,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2013,
+    "Kvinna":2,
+    "Man":8,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2014,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2015,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2016,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2017,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2018,
+    "Kvinna":4,
+    "Man":7,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2019,
+    "Kvinna":null,
+    "Man":8,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2022,
+    "Kvinna":5,
+    "Man":8,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2023,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2024,
+    "Kvinna":1,
+    "Man":11,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Kalmar län",
+    "År":2025,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2003,
+    "Kvinna":3,
+    "Man":11,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2004,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2005,
+    "Kvinna":null,
+    "Man":11,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2006,
+    "Kvinna":2,
+    "Man":10,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2007,
+    "Kvinna":3,
+    "Man":16,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2008,
+    "Kvinna":4,
+    "Man":6,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2009,
+    "Kvinna":2,
+    "Man":9,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2010,
+    "Kvinna":2,
+    "Man":8,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2011,
+    "Kvinna":null,
+    "Man":3,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2013,
+    "Kvinna":3,
+    "Man":3,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2014,
+    "Kvinna":2,
+    "Man":6,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2015,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2016,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2017,
+    "Kvinna":null,
+    "Man":9,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2018,
+    "Kvinna":null,
+    "Man":7,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2019,
+    "Kvinna":3,
+    "Man":6,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2022,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2023,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2024,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Kronobergs län",
+    "År":2025,
+    "Kvinna":null,
+    "Man":null,
+    "Totalsumma":0
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2003,
+    "Kvinna":6,
+    "Man":9,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2004,
+    "Kvinna":3,
+    "Man":17,
+    "Totalsumma":20
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2005,
+    "Kvinna":4,
+    "Man":10,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2006,
+    "Kvinna":1,
+    "Man":12,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2007,
+    "Kvinna":5,
+    "Man":22,
+    "Totalsumma":27
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2008,
+    "Kvinna":1,
+    "Man":20,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2009,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2010,
+    "Kvinna":4,
+    "Man":6,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2011,
+    "Kvinna":2,
+    "Man":18,
+    "Totalsumma":20
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2012,
+    "Kvinna":4,
+    "Man":11,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2013,
+    "Kvinna":4,
+    "Man":13,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2014,
+    "Kvinna":null,
+    "Man":13,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2015,
+    "Kvinna":3,
+    "Man":11,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2016,
+    "Kvinna":7,
+    "Man":17,
+    "Totalsumma":24
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2017,
+    "Kvinna":3,
+    "Man":1,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2018,
+    "Kvinna":5,
+    "Man":12,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2019,
+    "Kvinna":3,
+    "Man":18,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2020,
+    "Kvinna":3,
+    "Man":2,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2021,
+    "Kvinna":3,
+    "Man":10,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2022,
+    "Kvinna":3,
+    "Man":11,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2023,
+    "Kvinna":null,
+    "Man":7,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2024,
+    "Kvinna":null,
+    "Man":8,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Norrbottens län",
+    "År":2025,
+    "Kvinna":3,
+    "Man":8,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Skåne län",
+    "År":2003,
+    "Kvinna":18,
+    "Man":59,
+    "Totalsumma":77
+  },
+  {
+    "Län":"Skåne län",
+    "År":2004,
+    "Kvinna":15,
+    "Man":56,
+    "Totalsumma":71
+  },
+  {
+    "Län":"Skåne län",
+    "År":2005,
+    "Kvinna":12,
+    "Man":47,
+    "Totalsumma":59
+  },
+  {
+    "Län":"Skåne län",
+    "År":2006,
+    "Kvinna":19,
+    "Man":41,
+    "Totalsumma":60
+  },
+  {
+    "Län":"Skåne län",
+    "År":2007,
+    "Kvinna":21,
+    "Man":48,
+    "Totalsumma":69
+  },
+  {
+    "Län":"Skåne län",
+    "År":2008,
+    "Kvinna":14,
+    "Man":41,
+    "Totalsumma":55
+  },
+  {
+    "Län":"Skåne län",
+    "År":2009,
+    "Kvinna":17,
+    "Man":26,
+    "Totalsumma":43
+  },
+  {
+    "Län":"Skåne län",
+    "År":2010,
+    "Kvinna":6,
+    "Man":28,
+    "Totalsumma":34
+  },
+  {
+    "Län":"Skåne län",
+    "År":2011,
+    "Kvinna":5,
+    "Man":33,
+    "Totalsumma":38
+  },
+  {
+    "Län":"Skåne län",
+    "År":2012,
+    "Kvinna":7,
+    "Man":18,
+    "Totalsumma":25
+  },
+  {
+    "Län":"Skåne län",
+    "År":2013,
+    "Kvinna":8,
+    "Man":30,
+    "Totalsumma":38
+  },
+  {
+    "Län":"Skåne län",
+    "År":2014,
+    "Kvinna":9,
+    "Man":29,
+    "Totalsumma":38
+  },
+  {
+    "Län":"Skåne län",
+    "År":2015,
+    "Kvinna":9,
+    "Man":26,
+    "Totalsumma":35
+  },
+  {
+    "Län":"Skåne län",
+    "År":2016,
+    "Kvinna":6,
+    "Man":18,
+    "Totalsumma":24
+  },
+  {
+    "Län":"Skåne län",
+    "År":2017,
+    "Kvinna":5,
+    "Man":26,
+    "Totalsumma":31
+  },
+  {
+    "Län":"Skåne län",
+    "År":2018,
+    "Kvinna":3,
+    "Man":45,
+    "Totalsumma":48
+  },
+  {
+    "Län":"Skåne län",
+    "År":2019,
+    "Kvinna":7,
+    "Man":18,
+    "Totalsumma":25
+  },
+  {
+    "Län":"Skåne län",
+    "År":2020,
+    "Kvinna":7,
+    "Man":32,
+    "Totalsumma":39
+  },
+  {
+    "Län":"Skåne län",
+    "År":2021,
+    "Kvinna":7,
+    "Man":18,
+    "Totalsumma":25
+  },
+  {
+    "Län":"Skåne län",
+    "År":2022,
+    "Kvinna":6,
+    "Man":27,
+    "Totalsumma":33
+  },
+  {
+    "Län":"Skåne län",
+    "År":2023,
+    "Kvinna":6,
+    "Man":26,
+    "Totalsumma":32
+  },
+  {
+    "Län":"Skåne län",
+    "År":2024,
+    "Kvinna":6,
+    "Man":21,
+    "Totalsumma":27
+  },
+  {
+    "Län":"Skåne län",
+    "År":2025,
+    "Kvinna":7,
+    "Man":16,
+    "Totalsumma":23
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2003,
+    "Kvinna":14,
+    "Man":45,
+    "Totalsumma":59
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2004,
+    "Kvinna":10,
+    "Man":48,
+    "Totalsumma":58
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2005,
+    "Kvinna":5,
+    "Man":35,
+    "Totalsumma":40
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2006,
+    "Kvinna":10,
+    "Man":37,
+    "Totalsumma":47
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2007,
+    "Kvinna":14,
+    "Man":39,
+    "Totalsumma":53
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2008,
+    "Kvinna":10,
+    "Man":34,
+    "Totalsumma":44
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2009,
+    "Kvinna":5,
+    "Man":29,
+    "Totalsumma":34
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2010,
+    "Kvinna":7,
+    "Man":26,
+    "Totalsumma":33
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2011,
+    "Kvinna":9,
+    "Man":26,
+    "Totalsumma":35
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2012,
+    "Kvinna":9,
+    "Man":22,
+    "Totalsumma":31
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2013,
+    "Kvinna":9,
+    "Man":13,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2014,
+    "Kvinna":7,
+    "Man":28,
+    "Totalsumma":35
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2015,
+    "Kvinna":5,
+    "Man":9,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2016,
+    "Kvinna":3,
+    "Man":23,
+    "Totalsumma":26
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2017,
+    "Kvinna":8,
+    "Man":33,
+    "Totalsumma":41
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2018,
+    "Kvinna":9,
+    "Man":21,
+    "Totalsumma":30
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2019,
+    "Kvinna":6,
+    "Man":16,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2021,
+    "Kvinna":6,
+    "Man":16,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2022,
+    "Kvinna":6,
+    "Man":11,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2023,
+    "Kvinna":8,
+    "Man":26,
+    "Totalsumma":34
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2024,
+    "Kvinna":6,
+    "Man":19,
+    "Totalsumma":25
+  },
+  {
+    "Län":"Stockholms län",
+    "År":2025,
+    "Kvinna":9,
+    "Man":15,
+    "Totalsumma":24
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2003,
+    "Kvinna":4,
+    "Man":8,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2004,
+    "Kvinna":1,
+    "Man":9,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2005,
+    "Kvinna":6,
+    "Man":9,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2006,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2007,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2008,
+    "Kvinna":4,
+    "Man":11,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2009,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2010,
+    "Kvinna":2,
+    "Man":6,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2011,
+    "Kvinna":5,
+    "Man":5,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2012,
+    "Kvinna":4,
+    "Man":8,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2013,
+    "Kvinna":1,
+    "Man":14,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2014,
+    "Kvinna":7,
+    "Man":4,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2015,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2016,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2017,
+    "Kvinna":3,
+    "Man":7,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2018,
+    "Kvinna":5,
+    "Man":6,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2019,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2020,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2021,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2022,
+    "Kvinna":null,
+    "Man":11,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2023,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2024,
+    "Kvinna":3,
+    "Man":3,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Södermanlands län",
+    "År":2025,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2003,
+    "Kvinna":3,
+    "Man":13,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2004,
+    "Kvinna":7,
+    "Man":5,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2005,
+    "Kvinna":4,
+    "Man":15,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2006,
+    "Kvinna":3,
+    "Man":9,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2007,
+    "Kvinna":9,
+    "Man":11,
+    "Totalsumma":20
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2008,
+    "Kvinna":3,
+    "Man":8,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2009,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2010,
+    "Kvinna":5,
+    "Man":13,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2011,
+    "Kvinna":4,
+    "Man":4,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2012,
+    "Kvinna":null,
+    "Man":11,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2013,
+    "Kvinna":6,
+    "Man":7,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2014,
+    "Kvinna":1,
+    "Man":2,
+    "Totalsumma":3
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2015,
+    "Kvinna":2,
+    "Man":6,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2016,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2017,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2018,
+    "Kvinna":2,
+    "Man":10,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2019,
+    "Kvinna":3,
+    "Man":12,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2020,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2021,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2022,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2023,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2024,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Uppsala län",
+    "År":2025,
+    "Kvinna":4,
+    "Man":4,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2003,
+    "Kvinna":6,
+    "Man":17,
+    "Totalsumma":23
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2004,
+    "Kvinna":3,
+    "Man":13,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2005,
+    "Kvinna":12,
+    "Man":23,
+    "Totalsumma":35
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2006,
+    "Kvinna":4,
+    "Man":17,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2007,
+    "Kvinna":9,
+    "Man":15,
+    "Totalsumma":24
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2008,
+    "Kvinna":8,
+    "Man":14,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2009,
+    "Kvinna":4,
+    "Man":12,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2010,
+    "Kvinna":7,
+    "Man":9,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2011,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2012,
+    "Kvinna":6,
+    "Man":12,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2013,
+    "Kvinna":3,
+    "Man":9,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2014,
+    "Kvinna":4,
+    "Man":6,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2015,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2016,
+    "Kvinna":3,
+    "Man":6,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2017,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2018,
+    "Kvinna":4,
+    "Man":10,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2019,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2020,
+    "Kvinna":1,
+    "Man":11,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2021,
+    "Kvinna":3,
+    "Man":8,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2022,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2023,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2024,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Värmlands län",
+    "År":2025,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2003,
+    "Kvinna":7,
+    "Man":24,
+    "Totalsumma":31
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2004,
+    "Kvinna":4,
+    "Man":18,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2005,
+    "Kvinna":3,
+    "Man":15,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2006,
+    "Kvinna":3,
+    "Man":12,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2007,
+    "Kvinna":4,
+    "Man":9,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2008,
+    "Kvinna":5,
+    "Man":8,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2009,
+    "Kvinna":8,
+    "Man":11,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2010,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2011,
+    "Kvinna":3,
+    "Man":13,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2012,
+    "Kvinna":2,
+    "Man":9,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2013,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2014,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2015,
+    "Kvinna":6,
+    "Man":6,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2016,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2017,
+    "Kvinna":3,
+    "Man":11,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2018,
+    "Kvinna":3,
+    "Man":12,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2019,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2021,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2022,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2023,
+    "Kvinna":1,
+    "Man":10,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2024,
+    "Kvinna":4,
+    "Man":4,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Västerbottens län",
+    "År":2025,
+    "Kvinna":4,
+    "Man":3,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2003,
+    "Kvinna":4,
+    "Man":18,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2004,
+    "Kvinna":2,
+    "Man":8,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2005,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2006,
+    "Kvinna":3,
+    "Man":15,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2007,
+    "Kvinna":4,
+    "Man":15,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2008,
+    "Kvinna":4,
+    "Man":13,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2009,
+    "Kvinna":3,
+    "Man":10,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2010,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2011,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":9,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2013,
+    "Kvinna":1,
+    "Man":9,
+    "Totalsumma":10
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2014,
+    "Kvinna":2,
+    "Man":12,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2015,
+    "Kvinna":3,
+    "Man":3,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2016,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2017,
+    "Kvinna":4,
+    "Man":8,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2018,
+    "Kvinna":4,
+    "Man":13,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2019,
+    "Kvinna":3,
+    "Man":9,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":10,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2021,
+    "Kvinna":5,
+    "Man":1,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2022,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2023,
+    "Kvinna":3,
+    "Man":6,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2024,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västernorrlands län",
+    "År":2025,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2003,
+    "Kvinna":6,
+    "Man":9,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2004,
+    "Kvinna":11,
+    "Man":10,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2005,
+    "Kvinna":6,
+    "Man":8,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2006,
+    "Kvinna":13,
+    "Man":10,
+    "Totalsumma":23
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2007,
+    "Kvinna":1,
+    "Man":7,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2008,
+    "Kvinna":3,
+    "Man":3,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2009,
+    "Kvinna":7,
+    "Man":9,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2010,
+    "Kvinna":2,
+    "Man":3,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2011,
+    "Kvinna":null,
+    "Man":9,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2012,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2013,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2014,
+    "Kvinna":3,
+    "Man":6,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2015,
+    "Kvinna":null,
+    "Man":11,
+    "Totalsumma":11
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2016,
+    "Kvinna":4,
+    "Man":4,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2017,
+    "Kvinna":null,
+    "Man":6,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2018,
+    "Kvinna":2,
+    "Man":5,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2019,
+    "Kvinna":null,
+    "Man":2,
+    "Totalsumma":2
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2020,
+    "Kvinna":3,
+    "Man":3,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2021,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2022,
+    "Kvinna":null,
+    "Man":5,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2023,
+    "Kvinna":null,
+    "Man":7,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2024,
+    "Kvinna":3,
+    "Man":2,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Västmanlands län",
+    "År":2025,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2003,
+    "Kvinna":22,
+    "Man":59,
+    "Totalsumma":81
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2004,
+    "Kvinna":15,
+    "Man":63,
+    "Totalsumma":78
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2005,
+    "Kvinna":24,
+    "Man":44,
+    "Totalsumma":68
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2006,
+    "Kvinna":16,
+    "Man":45,
+    "Totalsumma":61
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2007,
+    "Kvinna":15,
+    "Man":52,
+    "Totalsumma":67
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2008,
+    "Kvinna":19,
+    "Man":50,
+    "Totalsumma":69
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2009,
+    "Kvinna":11,
+    "Man":44,
+    "Totalsumma":55
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2010,
+    "Kvinna":12,
+    "Man":23,
+    "Totalsumma":35
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2011,
+    "Kvinna":18,
+    "Man":52,
+    "Totalsumma":70
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2012,
+    "Kvinna":14,
+    "Man":29,
+    "Totalsumma":43
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2013,
+    "Kvinna":12,
+    "Man":26,
+    "Totalsumma":38
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2014,
+    "Kvinna":17,
+    "Man":32,
+    "Totalsumma":49
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2015,
+    "Kvinna":7,
+    "Man":34,
+    "Totalsumma":41
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2016,
+    "Kvinna":9,
+    "Man":41,
+    "Totalsumma":50
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2017,
+    "Kvinna":9,
+    "Man":30,
+    "Totalsumma":39
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2018,
+    "Kvinna":13,
+    "Man":39,
+    "Totalsumma":52
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2019,
+    "Kvinna":5,
+    "Man":14,
+    "Totalsumma":19
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2020,
+    "Kvinna":10,
+    "Man":20,
+    "Totalsumma":30
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2021,
+    "Kvinna":10,
+    "Man":31,
+    "Totalsumma":41
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2022,
+    "Kvinna":10,
+    "Man":29,
+    "Totalsumma":39
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2023,
+    "Kvinna":10,
+    "Man":35,
+    "Totalsumma":45
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2024,
+    "Kvinna":7,
+    "Man":25,
+    "Totalsumma":32
+  },
+  {
+    "Län":"Västra Götalands län",
+    "År":2025,
+    "Kvinna":8,
+    "Man":23,
+    "Totalsumma":31
+  },
+  {
+    "Län":"Örebro län",
+    "År":2003,
+    "Kvinna":8,
+    "Man":13,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Örebro län",
+    "År":2004,
+    "Kvinna":6,
+    "Man":8,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Örebro län",
+    "År":2005,
+    "Kvinna":5,
+    "Man":11,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Örebro län",
+    "År":2006,
+    "Kvinna":6,
+    "Man":11,
+    "Totalsumma":17
+  },
+  {
+    "Län":"Örebro län",
+    "År":2007,
+    "Kvinna":6,
+    "Man":7,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Örebro län",
+    "År":2008,
+    "Kvinna":6,
+    "Man":6,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Örebro län",
+    "År":2009,
+    "Kvinna":4,
+    "Man":14,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Örebro län",
+    "År":2010,
+    "Kvinna":null,
+    "Man":4,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Örebro län",
+    "År":2011,
+    "Kvinna":null,
+    "Man":13,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Örebro län",
+    "År":2012,
+    "Kvinna":3,
+    "Man":6,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Örebro län",
+    "År":2013,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Örebro län",
+    "År":2014,
+    "Kvinna":3,
+    "Man":9,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Örebro län",
+    "År":2015,
+    "Kvinna":3,
+    "Man":9,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Örebro län",
+    "År":2016,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Örebro län",
+    "År":2017,
+    "Kvinna":2,
+    "Man":6,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Örebro län",
+    "År":2018,
+    "Kvinna":1,
+    "Man":11,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Örebro län",
+    "År":2019,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Örebro län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":4,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Örebro län",
+    "År":2021,
+    "Kvinna":2,
+    "Man":13,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Örebro län",
+    "År":2022,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Örebro län",
+    "År":2023,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Örebro län",
+    "År":2024,
+    "Kvinna":1,
+    "Man":3,
+    "Totalsumma":4
+  },
+  {
+    "Län":"Örebro län",
+    "År":2025,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2003,
+    "Kvinna":4,
+    "Man":11,
+    "Totalsumma":15
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2004,
+    "Kvinna":1,
+    "Man":8,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2005,
+    "Kvinna":2,
+    "Man":12,
+    "Totalsumma":14
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2006,
+    "Kvinna":2,
+    "Man":14,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2007,
+    "Kvinna":6,
+    "Man":16,
+    "Totalsumma":22
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2008,
+    "Kvinna":5,
+    "Man":16,
+    "Totalsumma":21
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2009,
+    "Kvinna":6,
+    "Man":12,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2010,
+    "Kvinna":4,
+    "Man":9,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2011,
+    "Kvinna":5,
+    "Man":11,
+    "Totalsumma":16
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2012,
+    "Kvinna":2,
+    "Man":7,
+    "Totalsumma":9
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2013,
+    "Kvinna":4,
+    "Man":9,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2014,
+    "Kvinna":4,
+    "Man":9,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2015,
+    "Kvinna":1,
+    "Man":5,
+    "Totalsumma":6
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2016,
+    "Kvinna":6,
+    "Man":6,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2017,
+    "Kvinna":3,
+    "Man":5,
+    "Totalsumma":8
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2018,
+    "Kvinna":1,
+    "Man":4,
+    "Totalsumma":5
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2019,
+    "Kvinna":5,
+    "Man":8,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2020,
+    "Kvinna":2,
+    "Man":11,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2021,
+    "Kvinna":3,
+    "Man":4,
+    "Totalsumma":7
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2022,
+    "Kvinna":4,
+    "Man":9,
+    "Totalsumma":13
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2023,
+    "Kvinna":4,
+    "Man":8,
+    "Totalsumma":12
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2024,
+    "Kvinna":7,
+    "Man":11,
+    "Totalsumma":18
+  },
+  {
+    "Län":"Östergötlands län",
+    "År":2025,
+    "Kvinna":1,
+    "Man":6,
+    "Totalsumma":7
+  }
+]
