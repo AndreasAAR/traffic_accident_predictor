@@ -1,6 +1,6 @@
 # Agent Context & Architecture Guidelines
 **Project:** Swedish Traffic Incident Risk & Weather Forecast Lakehouse
-**Objective:** End-to-end data platform predicting traffic incident probabilities across Sweden based on SMHI meteorological forecasts. Designed as a decision-support prototype for emergency services (Räddningstjänsten, Polisen, Ambulans) to optimize regional staffing and preparedness.
+**Objective:** End-to-end data platform predicting traffic incident probabilities across Sweden based on SMHI meteorological forecasts. Designed as a decision-support prototype for emergency services (Räddningstjänsten, Polisen, Ambulans) to optimize regional staffing and preparedness. Needs to be somewhat light to run and optimized for local machine, and end product needs a good UI to show recruiters.
 **Way**
 Use the specs references to get an overview of what to do next. Start with mission.md, then go through the steps one by one.
 
@@ -150,3 +150,6 @@ To create accurate per-capita and per-vehicle risk baselines, the agent should i
   * `Trafikhinder` $\rightarrow$ `traffic_hazard`
   * Keep raw payload fields preserved in staging, while translating feature and dimension names in intermediate and mart models[cite: 1].
 
+## 9. Git.
+
+* Save a little status file on last commit- message. What was done, what issues arose, how were they solved, what can be improved, what still needs to be done, and commit somewhat often, eg 2-3 hour intervals or so. Or more often if big changes were made.

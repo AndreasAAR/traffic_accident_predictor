@@ -11,19 +11,19 @@
 
 
 ## Phase 2: Ingestion Daemons & Raw Storage
-- [ ] Implement `ingestion/polisen_fetcher.py` with sliding-window deduplication logic.
-- [] Implement polisen fetcher to be run via a terminal installed script that runs on computer daily, looking for new data and saving in this repo data/polisen.
-- [ ] Configure background daemon execution via WSL and Windows Task Scheduler for 24/7 capture.
-- [ ] Build SMHI weather observation and 7-day forecast ingestion scripts.
+- [x] Implement `ingestion/polisen_fetcher.py` with sliding-window deduplication logic.
+- [x] Implement polisen fetcher scheduled daily via Windows Task Scheduler for automated capture.
+- [x] Build SMHI weather observation and 10-day forecast ingestion scripts (`snow1g` endpoint).
 - [ ] Deploy local MinIO container as the S3-compatible raw data lake.
-- [ ] Implement `viltolyckor_fetcher.py` to download historical and current wild animal accident data from Naturvårdsverket.
-- [ ] Implement `trafikanalys_fetcher.py` to download road network and vehicle statistics.
-- [] Apply fetching logging and logic as outlined in specs mds, e.g. only fetch new data, save metadata.md files for each dataset, and have a metadata logging database available to query for each sources latest fetch, how often to fetch, etc.
+- [x] Implement `viltolyckor_fetcher.py` to download historical and current wild animal accident data from NVR.
+- [x] Implement `trafikanalys_fetcher.py` to download road network and vehicle statistics.
+- [x] Apply metadata logging database (`data/ingestion_metadata.db`) and create `metadata.md` documentation for all datasets.
 
-## Phase 2.1: Analytics
-- [ ] Lets evaluate our data and what we can fetch, and createa a solid plan for how our predictions should work.
-- [] Lets update model_specs.md file to reflect our findings and plan.
-- [] Lets consider making the pipeline quicker, as well as how the structure for the continous MLops improving model should be laid out, in model_specs.md file.
+## Phase 2.1: Analytics & Modeling Strategy
+- [x] Evaluate all ingested datasets and formulate prediction objectives (Dual-Horizon strategy).
+- [x] Create comprehensive `specs/model_specs.md` detailing mathematical formulation, feature store, and evaluation.
+- [x] Optimize pipeline speed and memory by standardizing on 21 County Centroid architecture.
+- [x] Design continuous MLOps self-improving feedback loop with daily Polisen ground-truth verification.
 
 ## Phase 3: Lakehouse Infrastructure & Query Federation
 - [ ] Deploy PostgreSQL to serve as the Hive/Iceberg metastore catalog[cite: 1].
