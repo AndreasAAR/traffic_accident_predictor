@@ -30,7 +30,7 @@ Because this project runs locally on personal/workstation hardware, all tools ar
 | **Model Explainability & Auditing** | **SHAP (`TreeExplainer`)** | Fast polynomial-time Shapley values; automated feature leakage detection; waterfall plots. | In-process execution (< 100 ms). |
 | **Feature Validation & Schemas** | **Pydantic** | Validates incoming SMHI forecasts and Polisen payloads against strict boundary schemas. | Zero overhead; pure Python. |
 | **Model Monitoring & Drift** | **Evidently AI & SQLite** | Tracks Population Stability Index (PSI), distribution shift in weather, and rolling Poisson deviance. | Periodic batch runs (< 2 sec). |
-| **Orchestration & Scheduling** | **Windows Task Scheduler (or Airflow)** | Built-in Windows daemon for daily 06:00 inference and T+1 ground-truth validation. | 0 MB overhead (OS native). |
+| **Orchestration & Scheduling** | **Custom Python runner + Windows Task Scheduler** | Task Scheduler starts `scripts/run_daily_pipeline.py` (daily 06:00, `StartWhenAvailable`); the runner handles ordering, retries and catch-up, then exits. See `scripts/README.md`. | 0 MB overhead (OS native). |
 | **Serving & Decision Support** | **Streamlit & Folium** | Interactive UI with forward-looking timeline slider + static HTML map export for GitHub Pages. | ~80 MB RAM when running. |
 
 ---

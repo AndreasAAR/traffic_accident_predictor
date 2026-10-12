@@ -43,7 +43,9 @@
 - [ ] Initialize MLflow tracking server backed by local SQLite (`mlops/mlflow.db`).
 - [ ] Train baseline incident prediction models (LightGBM Poisson Regressor & Poisson GLM).
 - [ ] Track evaluation metrics (RMSE, Poisson deviance, risk classification F1-macro) and SHAP explainability artifacts.
-- [ ] Configure headless Python batch runner (`scripts/run_daily_inference.py`) scheduled via Windows Task Scheduler.
+- [ ] Build custom pipeline runner `scripts/run_daily_pipeline.py` (idempotent steps, skip-if-fresh via `ingestion_metadata.db`, retries, catch-up of missed days), with `pytest` tests first.
+- [ ] Replace the overlapping Polisen scheduler scripts with one Task Scheduler job (`StartWhenAvailable`) that calls the runner.
+- [ ] (Optional, later) Wrap runner steps as Dagster assets if a lineage UI is wanted for the README.
 
 ## Phase 6: Visualization & Portfolio Delivery
 - [ ] Build interactive Streamlit application with PyDeck/Folium risk choropleths.

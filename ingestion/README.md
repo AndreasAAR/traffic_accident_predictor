@@ -1,14 +1,14 @@
 # Ingestion Daemon
 
 ## Purpose
-This directory contains lightweight Python daemons responsible for fetching raw data from external APIs (such as Polisen Events and SMHI Meteorological forecasts) and landing raw JSON snapshots into MinIO.
+This directory contains lightweight Python fetchers responsible for pulling raw data from external APIs (Polisen Events, SMHI forecasts and observations, SCB, Trafikanalys, Viltolyckor) and landing it in the local `data/<source>/` partitions.
 
 ## Execution
-These daemons are designed to run independently as background tasks, separate from heavy containerized workloads.
+These fetchers run as short headless processes started by Windows Task Scheduler (see `scripts/README.md`), not as resident services. Every fetch is logged to `data/ingestion_metadata.db` via `db_logger.py`.
 
 ## Constraints
 * Idempotency: All ingestion scripts must deduplicate records (e.g., incident IDs) so that backfilling or re-running does not corrupt downstream data.
-* Isolation: Logic should be testable without live MinIO or external APIs (using `pytest` and mocks).
+* Isolation: Logic should be testable without external APIs (using `pytest` and mocks).
 
 ## Scheduling via Windows Task Scheduler (WSL)
 

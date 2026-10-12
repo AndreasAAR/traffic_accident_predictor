@@ -13,7 +13,7 @@ Use the small module README.mds to fetch or save information as you go, makes th
 * **Host Environment:** Windows with native Python 3.11 environment (optional WSL2).
 * **Zero-Overhead Directives:**
   * Avoid running heavy JVM/Celery enterprise services (e.g. Trino, Airflow) 24/7 on local laptops.
-  * Ingestion and inference run headless via Python scripts scheduled via Windows Task Scheduler.
+  * Ingestion and inference run headless via Python scripts scheduled via Windows Task Scheduler (set `StartWhenAvailable` so runs missed while the PC was off or asleep execute on wake).
 * **Ingestion Daemons:**
   * Polisen RSS/API is an ephemeral sliding window (only the last ~500 events). A lightweight Python daemon handles polling and lands raw JSON snapshots into `data/polisen/`. This runs independently on schedule.
 
@@ -23,7 +23,7 @@ Use the small module README.mds to fetch or save information as you go, makes th
 * **Storage / Lake:** Structured Parquet & JSON files partitioned in `data/`.
 * **Analytical Engine:** DuckDB (in-process vectorized SQL engine executing at C++ speeds with zero background memory).
 * **Data Transformation:** dbt-duckdb (Staging schemas, spatio-temporal joins, feature marts, and automated data tests).
-* **Orchestration:** Headless Python Task Runners (`scripts/`) scheduled via Windows Task Scheduler or WSL cron.
+* **Orchestration:** Custom lightweight Python pipeline runner (`scripts/run_daily_pipeline.py`): small idempotent steps, skip-if-fresh via `data/ingestion_metadata.db`, retries, and catch-up of missed days. Triggered by Windows Task Scheduler (or WSL cron); no resident daemon. Steps are kept as separate functions with declared inputs and outputs so they can later be wrapped as Dagster assets if a lineage UI is wanted (not required now).
 * **MLOps & Tracking:** MLflow (local SQLite backend `mlops/mlflow.db`, model registry, artifact storage) + SHAP for explainability.
 * **Frontend / Presentation:** Streamlit + Folium/PyDeck displaying an interactive choropleth risk map of Sweden (plus static HTML export for GitHub Pages).
 
@@ -36,7 +36,7 @@ Use the small module README.mds to fetch or save information as you go, makes th
    * Feed: `https://polisen.se/api/events`
    * Captures timestamp, event type (e.g., `Trafikolycka`, `Trafikhinder`), location name, GPS coordinates, and administrative region (`län`).
 2. **SMHI Meteorological API:**
-   * Open Data Weather Forecast (`pmp3g` or point forecast APIs).
+   * Open Data Weather Forecast via the `snow1g` point forecast API (version 1). The old `pmp3g` endpoint was shut down by SMHI in March 2026 and must not be used.
    * Key features: Air temperature, road surface frost conditions, precipitation type/rate (snow, freezing rain, rain), wind gust, visibility.
 3. **Swedish Administrative Geospatial Reference:**
    * GeoJSON polygons for Swedish counties (*län*) or police regions (*polisregioner*).

@@ -2,7 +2,7 @@
 
 ## Source Details
 *   **URLs:** 
-    *   Forecasts (MetFcst): `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/`
+    *   Forecasts (MetFcst): `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/` (the old `pmp3g` endpoint was shut down in March 2026)
     *   Observations (MetObs): `https://opendata-download-metobs.smhi.se/api/version/1.0/`
 *   **Description:** Weather forecasts and historical observation metrics (temp, wind, precipitation).
 *   **API Limits:** Unauthenticated. 
