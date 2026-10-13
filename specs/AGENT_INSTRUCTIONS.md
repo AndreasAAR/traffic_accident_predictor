@@ -7,26 +7,20 @@ Use the small module README.mds to fetch or save information as you go, makes th
 This also prevents the main specs becoming too long too scan efficiently.
 Add small references at top of each file to quicken context when needed.
 
-> **EXAMPLE: QUICK AGENT REFERENCE (Scan Here First):**
-> * **Primary Input:** Raw JSON/Parquet snapshots from `minio://raw-zone/`
-> * **Target Output:** Cleaned staging views in Trino (`staging.*`)
-> * **Key Quirks:** Swedish character encodings (`å, ä, ö`) must be normalized; ISO timestamps cast to UTC.
-> * **Related Tests:** `tests/test_staging_transforms.py`
-
-## 1. Directory Purpose & Scope
-[Brief 2-3 sentence description of what this folder does...]
-
-## 2. Core Conventions & Naming Rules
-* Column mappings: Raw Swedish field names $\rightarrow$ standardized English snake_case.
-* Null handling: Drop records missing primary geospatial coordinates (`lat`/`lon`).
-
-
-
+> **QUICK AGENT REFERENCE (Scan Here First):**
+> * **Root Navigation & Rules:** [`AGENTS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/AGENTS.md)
+> * **High-Level Blueprint:** [`specs/ARCHITECTURE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/ARCHITECTURE.md)
+> * **Actionable Code Map:** [`specs/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/CODEMAP.md)
+> * **Architectural Decisions (ADR):** [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md)
+> * **Development Guidelines:** [`specs/GUIDELINES.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/GUIDELINES.md)
+> * **Active Roadmap:** [`specs/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/roadmap.md)
+> * **Data Lake & Ingestion Engine:** DuckDB + `dbt-duckdb` reading `data/` snapshots; SQLite audit at `data/ingestion_metadata.db`
 
 **CRITICAL:** Do not update .md Instructions unless prompted to do so, or if new features are added and this file needs to be updated to reflect the new state of the project.
 
-**GUIDELINES**
-Use the GUIDELINES.md file for how to work in general and how to work on steps. 
+**GUIDELINES:**
+Use the [`specs/GUIDELINES.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/GUIDELINES.md) file for how to work in general and how to work on steps.
+
 
 ---
 
