@@ -145,7 +145,7 @@ To create accurate per-capita and per-vehicle risk baselines, the agent should i
 * **Regression Protection:**
   * When adding a new data parser, transformation logic, or feature extractor, write the corresponding unit test simultaneously.
   * Run the test suite before submitting code modifications.
-  * Maintain a `test_run_log.txt` recording test results, execution timestamps, and any detected regressions.
+  * Test execution results, pass/fail counts, duration, and regression node IDs are automatically audited to SQLite (`test_runs` table in `data/ingestion_metadata.db`) via the `pytest_sessionfinish` hook in `tests/conftest.py`. Inspect via `python -m tests.log_reporter`.
 * **Idempotency:** Ingestion scripts must deduplicate incident IDs so backfilling or re-running does not corrupt downstream count metrics.
 
 ---

@@ -2,7 +2,7 @@
 
 ## Phase 1: Scaffolding, Documentation & Geospatial Baselines
 - [ ] Initialize modular directories: `/ingestion`, `/dbt_project`, `/models`, `/mlops`, `/scripts`, `/tests`, `/data`.
-- [ ] Establish initial documentation: root `README.md`, `test_run_log.txt`, and section READMEs.
+- [ ] Establish initial documentation: root `README.md` and section READMEs.
 - [ ] Acquire and validate Swedish geographic boundary files (WGS84 GeoJSON for *län* and police regions).
 - [ ] Configure `pytest` scaffolding and mock fixtures for API ingestion testing.
 - [x] Fetch data of living people in each area of Sweden so as to weigh accident counts.
@@ -51,4 +51,4 @@
 - [ ] Build interactive Streamlit application with PyDeck/Folium risk choropleths.
 - [ ] Add real-time live feed panel for current weather telemetry and Polisen incident alerts.
 - [ ] Implement static HTML export script (`folium.Map.save`) for direct GitHub Pages preview.
-- [ ] Complete end-to-end regression audit, verify `test_run_log.txt`, and publish repository documentation.
+- [ ] Complete end-to-end regression audit, verify SQLite test audit log (`test_runs` table), and publish repository documentation.
