@@ -38,9 +38,18 @@ run_daily_pipeline.py
 | Script | What it actually does |
 | :--- | :--- |
 | `schedule_polisen_fetcher.ps1` | Registers task `PolisenDataFetcher`: runs `python ingestion/polisen_fetcher.py` daily at 10:00 using Windows Python. |
-| `setup_task.ps1` | Registers task `Polisen Ingestion Daemon`: runs the same fetcher every 2 hours via WSL, plus at logon, with `StartWhenAvailable`. |
+| `setup_task.ps1` | Registers task `Polisen Ingestion Daemon`: runs the Polisen fetcher every 2 hours via WSL, plus at logon, with `StartWhenAvailable`. |
+| `schedule_smhi_forecast.ps1` | Registers task `SMHIForecastFetcher`: runs `python ingestion/smhi_forecast_fetcher.py` every 3 hours (and on logon) with `StartWhenAvailable` to archive every SMHI NWP model run without duplicates. |
 
-> **Note:** These two scripts overlap. Polisen only exposes a sliding window of about 500 events, so the 2-hour schedule is the safer one. Pick one and unregister the other to avoid duplicate runs. Both are safe, because the fetcher deduplicates by event ID. When `run_daily_pipeline.py` exists, both should be replaced by a single task that calls it.
+> **Note on Polisen tasks:** `setup_task.ps1` and `schedule_polisen_fetcher.ps1` overlap. Because the Polisen API only exposes a ~500 event sliding window, the 2-hour schedule (`setup_task.ps1`) is the recommended one.
+
+### Metadata & Freshness Engine
+Scripts and pipeline runners do not guess update schedules or re-read Markdown. Each dataset directory contains a machine-readable `metadata.json` declaring:
+* `freshness.min_interval_hours` & `freshness.max_age_hours`
+* `schedule.interval_hours` & `schedule.cron`
+* `backfill.possible` & `backfill.window`
+
+Use `python -m ingestion.source_registry` to inspect the live status of all sources.
 
 ---
 

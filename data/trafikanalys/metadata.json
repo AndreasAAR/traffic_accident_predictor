@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "source_id": "trafikanalys_vehicles",
+      "source_name": "Trafikanalys Vehicles (SCB)",
+      "script": "ingestion/trafikanalys_fetcher.py",
+      "critical": false,
+      "freshness": {
+        "min_interval_hours": 168,
+        "max_age_hours": 8760
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 720,
+        "cron": "0 0 1 * *"
+      },
+      "backfill": {
+        "possible": true,
+        "window": "2002-present",
+        "notes": "PersBilarA table contains annual vehicle stock from 2002 onwards."
+      }
+    },
+    {
+      "source_id": "trafikanalys_accidents",
+      "source_name": "Trafikanalys Accidents (Transportstyrelsen)",
+      "script": "ingestion/historical_accidents_fetcher.py",
+      "critical": false,
+      "freshness": {
+        "min_interval_hours": 168,
+        "max_age_hours": 8760
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 720,
+        "cron": "0 0 1 * *"
+      },
+      "backfill": {
+        "possible": true,
+        "window": "historical_annual_reports",
+        "notes": "Transportstyrelsen yearly regional road accident Excel report."
+      }
+    }
+  ]
+}

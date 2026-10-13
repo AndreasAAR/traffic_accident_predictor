@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "source_id": "smhi_forecast",
+      "source_name": "SMHI MetFcst",
+      "script": "ingestion/smhi_forecast_fetcher.py",
+      "critical": true,
+      "freshness": {
+        "min_interval_hours": 3,
+        "max_age_hours": 8
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 3,
+        "cron": "0 */3 * * *"
+      },
+      "backfill": {
+        "possible": false,
+        "window": null,
+        "notes": "SMHI snow1g point forecast only serves the active model run. Missed runs cannot be retrieved retroactively."
+      }
+    },
+    {
+      "source_id": "smhi_observations",
+      "source_name": "SMHI MetObs",
+      "script": "ingestion/smhi_obs_fetcher.py",
+      "critical": true,
+      "freshness": {
+        "min_interval_hours": 12,
+        "max_age_hours": 36
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 24,
+        "cron": "0 6 * * *"
+      },
+      "backfill": {
+        "possible": true,
+        "window": "latest-months",
+        "notes": "MetObs station endpoint exposes latest-months period allowing full multi-month observation backfills."
+      }
+    }
+  ]
+}

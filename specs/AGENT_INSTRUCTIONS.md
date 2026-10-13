@@ -4,8 +4,29 @@
 **Way**
 Use the specs references to get an overview of what to do next. Start with mission.md, then go through the steps one by one.
 Use the small module README.mds to fetch or save information as you go, makes the major MD in specs/ stay on point and prevents bloating those, while allowing you to save memory between iterations in detail there. And always keep the instructions in those module README.mds up to date with what you have done.
+This also prevents the main specs becoming too long too scan efficiently.
+Add small references at top of each file to quicken context when needed.
+
+> **EXAMPLE: QUICK AGENT REFERENCE (Scan Here First):**
+> * **Primary Input:** Raw JSON/Parquet snapshots from `minio://raw-zone/`
+> * **Target Output:** Cleaned staging views in Trino (`staging.*`)
+> * **Key Quirks:** Swedish character encodings (`å, ä, ö`) must be normalized; ISO timestamps cast to UTC.
+> * **Related Tests:** `tests/test_staging_transforms.py`
+
+## 1. Directory Purpose & Scope
+[Brief 2-3 sentence description of what this folder does...]
+
+## 2. Core Conventions & Naming Rules
+* Column mappings: Raw Swedish field names $\rightarrow$ standardized English snake_case.
+* Null handling: Drop records missing primary geospatial coordinates (`lat`/`lon`).
+
+
+
 
 **CRITICAL:** Do not update .md Instructions unless prompted to do so, or if new features are added and this file needs to be updated to reflect the new state of the project.
+
+**GUIDELINES**
+Use the GUIDELINES.md file for how to work in general and how to work on steps. 
 
 ---
 

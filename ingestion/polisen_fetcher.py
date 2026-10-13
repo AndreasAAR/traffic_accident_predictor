@@ -85,6 +85,7 @@ def fetch_and_save_events(output_dir="data/polisen"):
             new_records_added=total_new_events,
             file_modified=last_modified_file
         )
+        return last_modified_file
         
     except Exception as e:
         print(f"Failed to fetch Polisen events: {e}")

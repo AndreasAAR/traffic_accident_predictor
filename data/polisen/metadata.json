@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "source_id": "polisen_events",
+      "source_name": "Polisen API",
+      "script": "ingestion/polisen_fetcher.py",
+      "critical": true,
+      "freshness": {
+        "min_interval_hours": 2,
+        "max_age_hours": 4
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 2,
+        "cron": "0 */2 * * *"
+      },
+      "backfill": {
+        "possible": false,
+        "window": null,
+        "notes": "API only serves ~500 recent events. Gaps cannot be backfilled from the live API."
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "source_id": "viltolyckor_nvr",
+      "source_name": "Viltolyckor",
+      "script": "ingestion/viltolyckor_fetcher.py",
+      "critical": false,
+      "freshness": {
+        "min_interval_hours": 24,
+        "max_age_hours": 168
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 168,
+        "cron": "0 0 * * 0"
+      },
+      "backfill": {
+        "possible": true,
+        "window": "2015-present",
+        "notes": "Full historical yearly CSV export available via NVR WebForms reports."
+      }
+    }
+  ]
+}

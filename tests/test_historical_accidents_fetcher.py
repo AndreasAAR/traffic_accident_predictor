@@ -12,11 +12,11 @@ def mock_excel_response():
     df = pd.DataFrame([
         ["Trafikanalys Rapport", None, None],
         ["Datum: 2023-01-01", None, None],
-        ["Län", "Ignored Col", "Antal olyckor"], # Row 2 is the actual header
-        ["Stockholms län", "xyz", 4200], # Sometimes has 'län' suffix
-        ["Skåne län", "abc", 3500],
-        ["Okänt län", "foo", 10], # Should be ignored
-        ["Summa", "bar", 7710]    # Should be ignored
+        ["Län", "År", "Antal olyckor"], # Row 2 is the actual header
+        ["Stockholms län", "2023", 4200], # Sometimes has 'län' suffix
+        ["Skåne län", "2023", 3500],
+        ["Okänt län", "2023", 10], # Should be ignored
+        ["Summa", "2023", 7710]    # Should be ignored
     ])
     
     excel_file = io.BytesIO()
@@ -32,17 +32,19 @@ def test_fetch_historical_accidents(mocker, mock_excel_response, tmp_path):
     output_dir = tmp_path / "data"
     output_dir.mkdir()
     
-    saved_file = fetch_historical_accidents(output_dir=str(output_dir))
+    excel_file, saved_files = fetch_historical_accidents(output_dir=str(output_dir))
     
-    assert os.path.exists(saved_file)
+    assert os.path.exists(excel_file)
+    assert len(saved_files) == 1
+    assert os.path.exists(saved_files[0])
     
-    with open(saved_file, "r", encoding="utf-8") as f:
+    with open(saved_files[0], "r", encoding="utf-8") as f:
         data = json.load(f)
         
     assert len(data) == 2 # Only Stockholm and Skåne
     
-    stockholm = next(item for item in data if item["county_name"] == "Stockholms")
-    assert stockholm["historical_accident_count"] == 4200
+    stockholm = next(item for item in data if "Stockholm" in item["Län"])
+    assert stockholm["Antal olyckor"] == 4200
     
-    skane = next(item for item in data if item["county_name"] == "Skåne")
-    assert skane["historical_accident_count"] == 3500
+    skane = next(item for item in data if "Skåne" in item["Län"])
+    assert skane["Antal olyckor"] == 3500
