@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "id": "traffic-accident-predictor",
   "title": "Swedish Regional Traffic Incident Risk & Weather Forecast Lakehouse",
   "short_name": "Traffic Risk Forecaster",
-  "tagline": "Predictive decision-support lakehouse forecasting 10-day Swedish traffic incident risk from SMHI meteorological open data.",
+  "tagline": "Work-in-progress decision-support lakehouse isolating weather-driven traffic incident risk across Sweden's 21 counties.",
   "category": "Data Engineering & Machine Learning",
   "domain": "Public Safety, Meteorology & Emergency Logistics",
-  "status": "production-prototype",
+  "status": "work-in-progress",
   "coordinates": {
     "git_remote": "https://github.com/AndreasAAR/traffic_accident_predictor",
     "github_pages_demo": "https://andreasaar.github.io/traffic_accident_predictor/",
@@ -21,112 +21,145 @@
     "Poisson Loss",
     "Exposure Offsets",
     "Leaflet.js",
-    "Streamlit",
+    "GitHub Actions",
     "Python 3.11",
     "GitHub Pages"
   ],
   "metrics": {
     "model_family": "LightGBM Poisson Regressor",
     "evaluation_metric": "Poisson Deviance",
-    "test_deviance": 0.5042,
-    "rmse": 0.2608,
+    "test_deviance": 0.7483,
+    "rmse": 0.5446,
     "counties_covered": 21,
-    "forecast_horizon_days": 11,
-    "historical_baseline_years": 19,
+    "forecast_horizon_days": 12,
+    "evaluated_days": 17,
+    "target_benchmark_days": 30,
     "anti_leakage_layers": 4,
-    "automated_test_count": 50,
+    "automated_test_count": 55,
     "synthetic_data": false
   },
   "forecast_metadata": {
-    "generated_at": "2026-10-20T15:20:47.891583",
+    "generated_at": "2026-12-05T22:34:52.884027",
     "dates_available": [
-      "2026-10-20 00:00:00",
-      "2026-10-21 00:00:00",
-      "2026-10-22 00:00:00",
-      "2026-10-23 00:00:00",
-      "2026-10-24 00:00:00",
-      "2026-10-25 00:00:00",
-      "2026-10-26 00:00:00",
-      "2026-10-27 00:00:00",
-      "2026-10-28 00:00:00",
-      "2026-10-29 00:00:00",
-      "2026-10-30 00:00:00"
+      "2026-12-05 00:00:00",
+      "2026-12-06 00:00:00",
+      "2026-12-07 00:00:00",
+      "2026-12-08 00:00:00",
+      "2026-12-09 00:00:00",
+      "2026-12-10 00:00:00",
+      "2026-12-11 00:00:00",
+      "2026-12-12 00:00:00",
+      "2026-12-13 00:00:00",
+      "2026-12-14 00:00:00",
+      "2026-12-15 00:00:00",
+      "2026-12-16 00:00:00"
     ],
     "date_summaries": {
-      "2026-10-20 00:00:00": {
-        "total_predicted_incidents": 5.5,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-05 00:00:00": {
+        "total_predicted_incidents": 6.66,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 0.2,
+        "severe_counties": 0,
+        "high_counties": 0,
+        "halka_alerts": 2,
         "county_count": 21
       },
-      "2026-10-21 00:00:00": {
-        "total_predicted_incidents": 5.4,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-06 00:00:00": {
+        "total_predicted_incidents": 6.66,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 0.2,
+        "severe_counties": 0,
+        "high_counties": 0,
+        "halka_alerts": 11,
         "county_count": 21
       },
-      "2026-10-22 00:00:00": {
-        "total_predicted_incidents": 5.4,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-07 00:00:00": {
+        "total_predicted_incidents": 7.64,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 14.9,
+        "severe_counties": 3,
+        "high_counties": 0,
+        "halka_alerts": 12,
         "county_count": 21
       },
-      "2026-10-23 00:00:00": {
-        "total_predicted_incidents": 6.5,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-08 00:00:00": {
+        "total_predicted_incidents": 7.85,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 18.0,
+        "severe_counties": 3,
+        "high_counties": 0,
+        "halka_alerts": 13,
         "county_count": 21
       },
-      "2026-10-24 00:00:00": {
-        "total_predicted_incidents": 6.3,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-09 00:00:00": {
+        "total_predicted_incidents": 7.89,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 18.6,
+        "severe_counties": 1,
+        "high_counties": 0,
+        "halka_alerts": 10,
         "county_count": 21
       },
-      "2026-10-25 00:00:00": {
-        "total_predicted_incidents": 6.3,
-        "severe_counties": 17,
-        "high_counties": 1,
-        "halka_alerts": 0,
+      "2026-12-10 00:00:00": {
+        "total_predicted_incidents": 8.7,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 30.8,
+        "severe_counties": 3,
+        "high_counties": 0,
+        "halka_alerts": 7,
         "county_count": 21
       },
-      "2026-10-26 00:00:00": {
-        "total_predicted_incidents": 5.4,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-11 00:00:00": {
+        "total_predicted_incidents": 8.24,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 23.9,
+        "severe_counties": 3,
+        "high_counties": 0,
+        "halka_alerts": 4,
         "county_count": 21
       },
-      "2026-10-27 00:00:00": {
-        "total_predicted_incidents": 5.5,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-12 00:00:00": {
+        "total_predicted_incidents": 7.05,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 6.0,
+        "severe_counties": 2,
+        "high_counties": 0,
+        "halka_alerts": 2,
         "county_count": 21
       },
-      "2026-10-28 00:00:00": {
-        "total_predicted_incidents": 5.5,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-13 00:00:00": {
+        "total_predicted_incidents": 6.66,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 0.2,
+        "severe_counties": 0,
+        "high_counties": 0,
+        "halka_alerts": 5,
         "county_count": 21
       },
-      "2026-10-29 00:00:00": {
-        "total_predicted_incidents": 5.3,
-        "severe_counties": 16,
-        "high_counties": 2,
-        "halka_alerts": 0,
+      "2026-12-14 00:00:00": {
+        "total_predicted_incidents": 7.52,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 13.1,
+        "severe_counties": 2,
+        "high_counties": 0,
+        "halka_alerts": 3,
         "county_count": 21
       },
-      "2026-10-30 00:00:00": {
-        "total_predicted_incidents": 5.3,
-        "severe_counties": 16,
-        "high_counties": 2,
+      "2026-12-15 00:00:00": {
+        "total_predicted_incidents": 7.26,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 9.2,
+        "severe_counties": 2,
+        "high_counties": 0,
+        "halka_alerts": 4,
+        "county_count": 21
+      },
+      "2026-12-16 00:00:00": {
+        "total_predicted_incidents": 8.06,
+        "total_calm_baseline": 6.65,
+        "national_weather_effect_pct": 21.2,
+        "severe_counties": 2,
+        "high_counties": 0,
         "halka_alerts": 0,
         "county_count": 21
       }
@@ -134,9 +167,10 @@
   },
   "portfolio_embed_options": {
     "supports_iframe": true,
-    "recommended_iframe_height": "860px",
+    "embed_query_param": "?embed=1",
+    "recommended_iframe_height": "840px",
     "responsive": true,
-    "card_badge": "LIVE 10-DAY FORECAST",
-    "card_highlight": "LightGBM Deviance: 0.504 | 21 Swedish Counties"
+    "card_badge": "WIP \u00b7 LIVE TELEMETRY",
+    "card_highlight": "21 Swedish Counties \u00b7 Calm-Weather Counterfactual"
   }
 }

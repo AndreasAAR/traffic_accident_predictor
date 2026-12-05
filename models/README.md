@@ -19,10 +19,10 @@ Models predict incident counts and risk tiers across Sweden's 21 counties using 
 | Script / Component | Role & Functionality |
 | :--- | :--- |
 | `feature_store.py` | Assembles the 21-county training matrix, joining weather signals (*halka*, snow rates) with vehicle exposure offsets. |
-| `train_predictor.py` | Fits **LightGBM Poisson Regressor** and **Poisson GLM**; logs metrics, artifacts, and parameters to MLflow (`mlops/mlflow.db`). |
+| `train_predictor.py` | Fits **LightGBM Poisson Regressor** and **Poisson GLM** with `predict_with_offset()` (`exp(raw_score + init_score)`), track-record metrics, and artifact bundling. |
 | `evaluate.py` | Computes Poisson deviance, RMSE, MAE, risk tier Macro-F1, and severe incident recall on out-of-time test partitions. |
 | `leakage_sentinel.py` | Automated SHAP attribution audit; fails deployment if any feature claims $> 65\%$ attribution or if lookahead leakage is detected. |
-| `inference.py` | Consumes incoming 10-day SMHI forecasts (`snow1g`) and generates predicted county risk tiers for dashboard consumption. |
+| `inference.py` | Consumes incoming 10-day SMHI forecasts (`snow1g`), scores a calm-weather counterfactual (`build_calm_weather_features`), and exports pure weather-effect percentages. |
 
 ---
 

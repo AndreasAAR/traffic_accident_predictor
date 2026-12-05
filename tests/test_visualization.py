@@ -15,6 +15,13 @@ def test_build_risk_map(tmp_path):
     assert "Sweden Counties Incident Risk" in html
     assert "Swedish Traffic Incident Risk" in html
     assert "Stockholm" in html
+    assert "prefers-color-scheme: dark" in html
+    assert "data-theme" in html
+    assert "data-embed" in html
+    assert "10-Day Weather Effect" in html
+    assert "Forecast vs. Actual Track Record" in html
+    assert "Work in Progress" in html
+    assert "strada" not in html.lower()
 
 
 def test_export_manifest(tmp_path):

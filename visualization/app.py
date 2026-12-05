@@ -160,12 +160,12 @@ def render_folium_map(geo_data, pred_map, active_date):
         style_function=style_function,
         tooltip=folium.GeoJsonTooltip(
             fields=["name", "risk_tier", "predicted_incidents", "daily_baseline", "risk_pct_change", "avg_temp_c", "precip_mm", "halka_status"],
-            aliases=["County:", "Risk Tier:", "Predicted Accidents:", "19-Yr Baseline Mean:", "vs Baseline:", "Mean Temp (°C):", "Precipitation (mm):", "Road Condition:"],
+            aliases=["County:", "Risk Tier:", "Predicted Accidents:", "Calm-Weather Baseline:", "vs Calm:", "Mean Temp (°C):", "Precipitation (mm):", "Road Condition:"],
             labels=True,
         ),
         popup=folium.GeoJsonPopup(
             fields=["name", "capital", "risk_tier", "predicted_incidents", "daily_baseline", "relative_risk_ratio", "avg_temp_c", "temp_change_24h", "precip_mm", "halka_status"],
-            aliases=["County:", "Capital Centroid:", "Risk Level:", "Expected Dispatches:", "19-Yr Baseline Mean:", "Risk Multiplier:", "Forecast Temp:", "24h Temp Trend:", "Rain/Snow:", "Road Ice Hazard:"],
+            aliases=["County:", "Capital Centroid:", "Risk Level:", "Expected Dispatches:", "Calm-Weather Baseline:", "Risk Multiplier:", "Forecast Temp:", "24h Temp Trend:", "Rain/Snow:", "Road Ice Hazard:"],
             labels=True,
         ),
     ).add_to(m)
@@ -224,7 +224,7 @@ def main():
     ])
 
     with tab_forecast:
-        st.info("ℹ️ **Operational Decision Support:** Forward predictions model daily police dispatch volume and weather hazard risk (SMHI 10-day). Historical STRADA monthly data serves as a macro-seasonal prior baseline.")
+        st.info("ℹ️ **Operational Decision Support:** Forward predictions isolate how SMHI 10-day forecast weather shifts daily police dispatch volume relative to a calm, dry counterfactual baseline.")
 
         # Top KPI Metrics Bar
         col1, col2, col3, col4 = st.columns(4)
@@ -247,7 +247,7 @@ def main():
             folium_static(m, width=720, height=580)
 
         with stats_col:
-            st.subheader("📋 Regional Risk & Historical Baseline Prior")
+            st.subheader("📋 Regional Weather Effect & Calm Baseline")
             df_active["risk_pct_change_fmt"] = df_active["risk_pct_change"].apply(lambda v: f"{v:+.1f}%" if pd.notnull(v) else "N/A")
             df_active["multiplier_fmt"] = df_active["relative_risk_ratio"].apply(lambda v: f"{v:.2f}x" if pd.notnull(v) else "N/A")
             df_sorted = df_active.sort_values("predicted_incidents", ascending=False)[
@@ -256,9 +256,9 @@ def main():
                 "county_name": "County",
                 "risk_tier": "Risk Tier",
                 "predicted_incidents": "Exp. Incidents",
-                "daily_baseline": "19-Yr Baseline Mean",
+                "daily_baseline": "Calm-Weather Baseline",
                 "multiplier_fmt": "Multiplier",
-                "risk_pct_change_fmt": "vs Normal",
+                "risk_pct_change_fmt": "vs Calm",
                 "avg_temp_c": "Temp (°C)",
                 "precip_mm": "Precip (mm)",
             })

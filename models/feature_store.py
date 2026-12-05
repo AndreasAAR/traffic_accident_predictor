@@ -71,7 +71,7 @@ def load_training_data(
         X: Feature DataFrame containing meteorological, lag, baseline, temporal, and spatial signals
         y: Target series (counts)
         exposure_offset: np.log(registered_vehicles) for Poisson link offset
-        metadata: DataFrame containing incident_date, county_code, county_name, daily_baseline_rate
+        metadata: DataFrame containing incident_date, county_code, county_name, capital, police_region
     """
     if target not in TARGET_COLUMNS:
         raise ValueError(f"Unknown target '{target}'. Valid targets: {list(TARGET_COLUMNS.keys())}")
@@ -91,8 +91,7 @@ def load_training_data(
     y = df[target_col].copy()
     exposure_offset = df["log_registered_vehicles"].copy()
     metadata = df[[
-        "incident_date", "county_code", "county_name", "capital", "police_region",
-        "daily_baseline_rate", "seasonal_multiplier"
+        "incident_date", "county_code", "county_name", "capital", "police_region"
     ]].copy()
 
     return X, y, exposure_offset, metadata
@@ -123,8 +122,7 @@ def load_forecast_features(
     exposure_offset = df["log_registered_vehicles"].copy()
     metadata = df[[
         "reference_time", "forecast_date", "county_code", "county_name", "capital",
-        "police_region", "min_lead_hours", "max_lead_hours",
-        "daily_baseline_rate", "seasonal_multiplier"
+        "police_region", "min_lead_hours", "max_lead_hours"
     ]].copy()
 
     return X_forecast, exposure_offset, metadata

@@ -85,10 +85,12 @@ weather_traffic_incident_prediction_sweden/
   * `compute_risk_classification_metrics(y_true, y_pred)`: Computes Macro-F1 and Severe Risk Recall.
 * [`models/train_predictor.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/train_predictor.py):
   * `train_lightgbm_poisson()`: Fits LightGBM Poisson regressor with exposure offsets and time-series validation.
+  * `predict_with_offset()`: Evaluates `exp(raw_score + init_score)` to preserve vehicle exposure scaling at inference/validation.
   * `train_glm_poisson()`: Fits Poisson GLM baseline.
-  * `run_training(target, model_type)`: Executes end-to-end training and artifact serialization.
+  * `run_training(target, model_type)`: Executes end-to-end training, historical track-record aggregation, and artifact serialization.
 * [`models/inference.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/inference.py):
-  * `run_inference(model_path, output_json)`: Scores forward 10-day batch forecasts across all 21 counties into JSON.
+  * `build_calm_weather_features()`: Builds dry, calm counterfactual feature matrix preserving county exposure and calendar features.
+  * `run_inference(model_path, output_json)`: Scores forward 10-day batch forecasts and calm-weather counterfactual lifts across all 21 counties into JSON.
 
 ### Tests Subsystem (`tests/`)
 * [`tests/conftest.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/conftest.py):

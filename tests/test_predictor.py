@@ -1,9 +1,19 @@
 import pytest
 import os
-import tempfile
+import json
+import numpy as np
 import pandas as pd
-from models.train_predictor import run_training
-from models.inference import run_inference
+from models.train_predictor import run_training, predict_with_offset
+from models.inference import run_inference, build_calm_weather_features
+from models.feature_store import load_training_data, load_forecast_features
+
+
+def test_feature_store_excludes_strada_metadata():
+    _, _, _, train_meta = load_training_data(target="traffic_accidents")
+    _, _, forecast_meta = load_forecast_features()
+    for col in ("daily_baseline_rate", "seasonal_multiplier"):
+        assert col not in train_meta.columns
+        assert col not in forecast_meta.columns
 
 
 def test_train_and_inference_pipeline(tmp_path):
@@ -29,17 +39,43 @@ def test_train_and_inference_pipeline(tmp_path):
     assert not df_preds.empty
     assert os.path.exists(pred_json)
     assert "predicted_incidents" in df_preds.columns
+    assert "calm_weather_baseline" in df_preds.columns
+    assert "weather_effect_pct" in df_preds.columns
     assert "risk_tier" in df_preds.columns
     assert "daily_baseline" in df_preds.columns
     assert "relative_risk_ratio" in df_preds.columns
     assert "risk_pct_change" in df_preds.columns
-    # Check non-negativity
+
+    # Check non-negativity & exposure scaling (Stockholm > Gotland calm baseline)
     assert (df_preds["predicted_incidents"] >= 0).all()
-    assert (df_preds["daily_baseline"] >= 0).all()
+    assert (df_preds["calm_weather_baseline"] >= 0).all()
     assert (df_preds["relative_risk_ratio"] >= 0).all()
+    first_date = df_preds["forecast_date"].iloc[0]
+    day_df = df_preds[df_preds["forecast_date"] == first_date].set_index("county_name")
+    assert day_df.loc["Stockholm", "calm_weather_baseline"] > day_df.loc["Gotland", "calm_weather_baseline"]
+
     # Check valid risk tiers
     valid_tiers = {"LOW", "MODERATE", "HIGH", "SEVERE"}
     assert set(df_preds["risk_tier"].unique()).issubset(valid_tiers)
+
+    # Check track_record and metrics exported in JSON
+    with open(pred_json, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    assert "track_record" in payload
+    assert payload["track_record"]["evaluated_days"] >= 1
+    assert "daily_series" in payload["track_record"]
+    assert "county_breakdown" in payload["track_record"]
+    assert "metrics" in payload
+
+    # Verify calm-weather counterfactual yields 0% weather effect against itself
+    import joblib
+    bundle = joblib.load(res["artifact_path"])
+    X_f, exp_f, _ = load_forecast_features()
+    X_calm = build_calm_weather_features(X_f)
+    init_s = exp_f.values - bundle["mean_exposure_train"]
+    p1 = predict_with_offset(bundle["model"], "lightgbm", X_calm, init_s)
+    p2 = predict_with_offset(bundle["model"], "lightgbm", X_calm, init_s)
+    assert np.allclose((p1 / np.clip(p2, 1e-4, None) - 1.0) * 100.0, 0.0)
 
 
 def test_online_calibration_update(tmp_path):

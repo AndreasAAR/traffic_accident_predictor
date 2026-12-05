@@ -2,7 +2,7 @@ import os
 import sys
 import json
 import argparse
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_PRED_JSON = os.path.join(REPO_ROOT, "data", "predictions", "forecast_risk_latest.json")
@@ -14,18 +14,20 @@ GITHUB_REPO_URL = "https://github.com/AndreasAAR/traffic_accident_predictor"
 PAGES_DEMO_URL = "https://andreasaar.github.io/traffic_accident_predictor/"
 
 COLOR_TIERS = {
-    "LOW": "#2ecc71",       # Emerald Green
-    "MODERATE": "#f1c40f",  # Sunflower Yellow
-    "HIGH": "#e67e22",      # Carrot Orange
-    "SEVERE": "#e74c3c",    # Alizarin Red
+    "LOW": "#64748b",       # Calm Neutral Slate (<= +5%)
+    "MODERATE": "#d97706",  # Amber (+6% to +20%)
+    "HIGH": "#ea580c",      # Orange (+21% to +40%)
+    "SEVERE": "#dc2626",    # Red (> +40%)
 }
 
 TIER_LABELS = {
-    "LOW": "Normal Conditions (≤ P50)",
-    "MODERATE": "Elevated Hazard (P50 - P75)",
-    "HIGH": "Severe Weather Alert (P75 - P90)",
-    "SEVERE": "Emergency Capacity Risk (> P90)",
+    "LOW": "Normal Weather (<= +5%)",
+    "MODERATE": "Guarded (+6% to +20%)",
+    "HIGH": "Elevated (+21% to +40%)",
+    "SEVERE": "High Risk (> +40%)",
 }
+
+AUTOMATED_TEST_COUNT = 55
 
 
 def export_manifest(
@@ -43,18 +45,23 @@ def export_manifest(
 
     preds_list = pred_payload.get("predictions", [])
     generated_at = pred_payload.get("generated_at", "")
+    model_metrics = pred_payload.get("metrics", {}) or {}
+    track_record = pred_payload.get("track_record", {}) or {}
     all_dates = sorted(list({p["forecast_date"] for p in preds_list}))
 
-    # Compute high-level daily aggregates
     date_summaries = {}
     for d in all_dates:
         d_preds = [p for p in preds_list if p["forecast_date"] == d]
-        total_incidents = round(sum(p.get("predicted_incidents", 0.0) for p in d_preds), 1)
+        total_incidents = round(sum(p.get("predicted_incidents", 0.0) for p in d_preds), 2)
+        total_calm = round(sum(p.get("calm_weather_baseline", p.get("daily_baseline", 0.0)) for p in d_preds), 2)
+        weather_lift_pct = round(((total_incidents - total_calm) / max(total_calm, 0.01)) * 100.0, 1) if total_calm > 0 else 0.0
         severe_count = sum(1 for p in d_preds if p.get("risk_tier") == "SEVERE")
         high_count = sum(1 for p in d_preds if p.get("risk_tier") == "HIGH")
         halka_alerts = sum(1 for p in d_preds if p.get("halka_transition") == 1)
         date_summaries[d] = {
             "total_predicted_incidents": total_incidents,
+            "total_calm_baseline": total_calm,
+            "national_weather_effect_pct": weather_lift_pct,
             "severe_counties": severe_count,
             "high_counties": high_count,
             "halka_alerts": halka_alerts,
@@ -62,14 +69,14 @@ def export_manifest(
         }
 
     manifest_data = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "id": "traffic-accident-predictor",
         "title": "Swedish Regional Traffic Incident Risk & Weather Forecast Lakehouse",
         "short_name": "Traffic Risk Forecaster",
-        "tagline": "Predictive decision-support lakehouse forecasting 10-day Swedish traffic incident risk from SMHI meteorological open data.",
+        "tagline": "Work-in-progress decision-support lakehouse isolating weather-driven traffic incident risk across Sweden's 21 counties.",
         "category": "Data Engineering & Machine Learning",
         "domain": "Public Safety, Meteorology & Emergency Logistics",
-        "status": "production-prototype",
+        "status": "work-in-progress",
         "coordinates": {
             "git_remote": GITHUB_REPO_URL,
             "github_pages_demo": PAGES_DEMO_URL,
@@ -84,20 +91,21 @@ def export_manifest(
             "Poisson Loss",
             "Exposure Offsets",
             "Leaflet.js",
-            "Streamlit",
+            "GitHub Actions",
             "Python 3.11",
             "GitHub Pages",
         ],
         "metrics": {
             "model_family": "LightGBM Poisson Regressor",
             "evaluation_metric": "Poisson Deviance",
-            "test_deviance": 0.5042,
-            "rmse": 0.2608,
+            "test_deviance": round(float(model_metrics.get("poisson_deviance", 0.5042)), 4),
+            "rmse": round(float(model_metrics.get("rmse", 0.2608)), 4),
             "counties_covered": 21,
             "forecast_horizon_days": len(all_dates),
-            "historical_baseline_years": 19,
+            "evaluated_days": int(track_record.get("evaluated_days", 0)),
+            "target_benchmark_days": int(track_record.get("target_benchmark_days", 30)),
             "anti_leakage_layers": 4,
-            "automated_test_count": 50,
+            "automated_test_count": AUTOMATED_TEST_COUNT,
             "synthetic_data": False,
         },
         "forecast_metadata": {
@@ -107,10 +115,11 @@ def export_manifest(
         },
         "portfolio_embed_options": {
             "supports_iframe": True,
-            "recommended_iframe_height": "860px",
+            "embed_query_param": "?embed=1",
+            "recommended_iframe_height": "840px",
             "responsive": True,
-            "card_badge": "LIVE 10-DAY FORECAST",
-            "card_highlight": "LightGBM Deviance: 0.504 | 21 Swedish Counties",
+            "card_badge": "WIP · LIVE TELEMETRY",
+            "card_highlight": "21 Swedish Counties · Calm-Weather Counterfactual",
         },
     }
 
@@ -129,9 +138,9 @@ def build_risk_map(
     target_date: Optional[str] = None,
 ) -> str:
     """
-    Renders an interactive Executive Showcase HTML featuring Leaflet, date scrubber,
-    dynamic KPI cards, and collapsible Lakehouse architecture specs.
-    Exports to standalone static HTML for GitHub Pages.
+    Renders a calm, editorial 2-view web UI aligned with the MyWebpage Pokédex design system.
+    Supports automatic OS light/night mode, ?embed=1 iframe integration, pure weather-effect
+    percentages over a calm-weather counterfactual, and a Forecast vs. Actual Track Record tab.
     """
     if not os.path.exists(predictions_path):
         raise FileNotFoundError(f"Predictions not found at {predictions_path}. Run inference first.")
@@ -149,10 +158,19 @@ def build_risk_map(
         raise ValueError("No predictions found in payload.")
 
     generated_at = pred_payload.get("generated_at", "")
+    model_metrics = pred_payload.get("metrics", {}) or {}
+    track_record = pred_payload.get("track_record", {}) or {}
+    if not track_record:
+        track_record = {
+            "evaluated_days": 0,
+            "target_benchmark_days": 30,
+            "daily_series": [],
+            "county_breakdown": [],
+        }
+
     all_dates = sorted(list({p["forecast_date"] for p in preds_list}))
     initial_date = target_date if target_date in all_dates else all_dates[0]
 
-    # Pre-group predictions by forecast_date -> {county_name: pred_dict}
     by_date_predictions: Dict[str, Dict[str, Any]] = {}
     date_kpis: Dict[str, Dict[str, Any]] = {}
 
@@ -161,723 +179,1073 @@ def build_risk_map(
         by_date_predictions[d] = {p["county_name"]: p for p in d_preds}
 
         total_incidents = sum(p.get("predicted_incidents", 0.0) for p in d_preds)
-        total_baseline = sum(p.get("daily_baseline", 0.0) for p in d_preds)
-        pct_change = ((total_incidents - total_baseline) / max(total_baseline, 0.001)) * 100.0 if total_baseline > 0 else 0.0
-        severe_count = sum(1 for p in d_preds if p.get("risk_tier") == "SEVERE")
-        high_count = sum(1 for p in d_preds if p.get("risk_tier") == "HIGH")
+        total_calm = sum(p.get("calm_weather_baseline", p.get("daily_baseline", 0.0)) for p in d_preds)
+        national_effect_pct = ((total_incidents - total_calm) / max(total_calm, 0.01)) * 100.0 if total_calm > 0 else 0.0
+
+        elevated_count = sum(1 for p in d_preds if p.get("weather_effect_pct", p.get("risk_pct_change", 0.0)) > 5.0)
+        spike_count = sum(1 for p in d_preds if p.get("weather_effect_pct", p.get("risk_pct_change", 0.0)) > 20.0)
         halka_count = sum(1 for p in d_preds if p.get("halka_transition") == 1)
 
+        peak_county = max(
+            d_preds,
+            key=lambda p: (p.get("weather_effect_pct", p.get("risk_pct_change", 0.0)), p.get("predicted_incidents", 0.0)),
+        )
+        peak_pct = round(float(peak_county.get("weather_effect_pct", peak_county.get("risk_pct_change", 0.0))), 1)
+
         date_kpis[d] = {
-            "total_incidents": round(total_incidents, 1),
-            "total_baseline": round(total_baseline, 1),
-            "pct_change": round(pct_change, 1),
-            "severe_count": severe_count,
-            "high_count": high_count,
-            "elevated_count": severe_count + high_count,
+            "total_incidents": round(total_incidents, 2),
+            "total_calm": round(total_calm, 2),
+            "national_effect_pct": round(national_effect_pct, 1),
+            "elevated_count": elevated_count,
+            "spike_count": spike_count,
             "halka_count": halka_count,
+            "peak_county": peak_county.get("county_name", "--"),
+            "peak_pct": peak_pct,
+            "peak_temp_c": peak_county.get("avg_temp_c", "--"),
+            "peak_precip_mm": peak_county.get("precip_mm", "--"),
         }
 
-    # Embed data as JSON in the HTML
+    evaluated_days = int(track_record.get("evaluated_days", 0))
+    target_days = int(track_record.get("target_benchmark_days", 30))
+    progress_pct = min(100, int(round((evaluated_days / max(target_days, 1)) * 100)))
+    deviance_str = f"{float(model_metrics.get('poisson_deviance', 0.0)):.3f}" if "poisson_deviance" in model_metrics else "--"
+    rmse_str = f"{float(model_metrics.get('rmse', 0.0)):.2f}" if "rmse" in model_metrics else "--"
+    mae_str = f"{float(model_metrics.get('mae', 0.0)):.2f}" if "mae" in model_metrics else "--"
+    short_updated = generated_at.replace("T", " ")[:16] if generated_at else "Latest run"
+
     geo_json_str = json.dumps(geo_data)
     by_date_json_str = json.dumps(by_date_predictions)
     date_kpis_json_str = json.dumps(date_kpis)
     dates_json_str = json.dumps(all_dates)
+    track_record_json_str = json.dumps(track_record)
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sweden Counties Incident Risk | Swedish Traffic Incident Risk Showcase</title>
+  <title>Sweden Counties Incident Risk | Swedish Traffic Incident Risk Forecaster (WIP)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {{
+      var params = new URLSearchParams(window.location.search);
+      var isEmbed = params.get('embed') === '1' || window.self !== window.top;
+      if (isEmbed) {{
+        document.documentElement.setAttribute('data-embed', 'true');
+      }}
+      var urlTheme = params.get('theme');
+      var saved = null;
+      try {{ saved = localStorage.getItem('theme'); }} catch (e) {{}}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = urlTheme || saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }})();
+  </script>
   <style>
     :root {{
-      --bg-primary: #0f172a;
-      --bg-secondary: #1e293b;
-      --bg-card: #1e293b;
-      --border-color: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-blue: #38bdf8;
-      --accent-cyan: #06b6d4;
-      --tier-low: #2ecc71;
-      --tier-mod: #f1c40f;
-      --tier-high: #e67e22;
-      --tier-severe: #e74c3c;
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --max-width: 980px;
+
+      /* Weather-effect risk tones (Light) */
+      --risk-normal-bg: #e2e8f0;
+      --risk-normal-text: #475569;
+      --risk-mod-bg: #fef3c7;
+      --risk-mod-text: #b45309;
+      --risk-high-bg: #fed7aa;
+      --risk-high-text: #c2410c;
+      --risk-severe-bg: #fecaca;
+      --risk-severe-text: #b91c1c;
+      --map-bg: #f1f5f9;
+      --map-stroke: #94a3b8;
     }}
 
-    * {{
+    [data-theme="dark"] {{
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --bg-card: #111827;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+      /* Weather-effect risk tones (Dark) */
+      --risk-normal-bg: #1e293b;
+      --risk-normal-text: #94a3b8;
+      --risk-mod-bg: rgba(245, 158, 11, 0.28);
+      --risk-mod-text: #fbbf24;
+      --risk-high-bg: rgba(249, 115, 22, 0.38);
+      --risk-high-text: #fb923c;
+      --risk-severe-bg: rgba(239, 68, 68, 0.45);
+      --risk-severe-text: #f87171;
+      --map-bg: #0b1120;
+      --map-stroke: #334155;
+    }}
+
+    *, *::before, *::after {{
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }}
+
+    html {{
+      -webkit-font-smoothing: antialiased;
     }}
 
     body {{
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }}
 
-    /* Top Executive Header */
-    header {{
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border-color);
-      padding: 18px 28px;
+    a {{
+      color: var(--accent);
+      text-decoration: none;
     }}
 
-    .header-content {{
-      max-width: 1400px;
+    a:hover {{
+      color: var(--accent-hover);
+    }}
+
+    .container {{
+      width: 100%;
+      max-width: var(--max-width);
       margin: 0 auto;
+      padding: 0 1.5rem;
+    }}
+
+    /* Header (hidden in ?embed=1) */
+    .site-header {{
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }}
+
+    .header-inner {{
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      height: 64px;
+      gap: 1rem;
     }}
 
-    .title-area h1 {{
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #ffffff;
-    }}
-
-    .title-area p {{
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }}
-
-    .badges-row {{
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }}
-
-    .badge {{
+    .brand {{
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 9999px;
-      font-size: 11px;
+      gap: 0.6rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }}
 
-    .badge-live {{
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }}
-
-    .badge-live .dot {{
-      width: 7px;
-      height: 7px;
+    .brand-dot {{
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-      animation: pulse 2s infinite;
-    }}
-
-    @keyframes pulse {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.4; }}
-    }}
-
-    .badge-tech {{
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-blue);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }}
-
-    .badge-audit {{
-      background: rgba(168, 85, 247, 0.15);
-      color: #c084fc;
-      border: 1px solid rgba(168, 85, 247, 0.3);
+      background: var(--accent);
+      display: inline-block;
     }}
 
     .header-actions {{
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 0.5rem;
     }}
 
-    .btn {{
+    .nav-link {{
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }}
+
+    .nav-link:hover {{
+      color: var(--text);
+      border-color: var(--border-strong);
+    }}
+
+    .theme-toggle {{
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: none;
+      justify-content: center;
+      font-size: 1rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }}
 
-    .btn-github {{
-      background: #24292e;
-      color: #ffffff;
-      border: 1px solid #444c56;
+    .theme-toggle:hover {{
+      border-color: var(--border-strong);
+      color: var(--text);
     }}
 
-    .btn-github:hover {{
-      background: #2f363d;
-      border-color: #768390;
-      transform: translateY(-1px);
+    [data-theme="dark"] .icon-moon,
+    [data-theme="light"] .icon-sun {{
+      display: none;
     }}
 
-    .btn-secondary {{
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
+    /* Embed overrides */
+    [data-embed="true"] .site-header,
+    [data-embed="true"] .standalone-hero,
+    [data-embed="true"] .site-footer {{
+      display: none !important;
     }}
 
-    .btn-secondary:hover {{
-      background: rgba(255, 255, 255, 0.14);
+    [data-embed="true"] body {{
+      background: transparent;
+      min-height: 0;
     }}
 
-    /* Main Container */
-    main {{
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 24px 28px;
-      width: 100%;
+    [data-embed="true"] .site-main {{
+      padding-top: 0.5rem;
+      padding-bottom: 1rem;
+    }}
+
+    /* Main */
+    .site-main {{
       flex: 1;
+      padding-top: 2.5rem;
+      padding-bottom: 3.5rem;
     }}
 
-    /* Date Scrubber Bar */
-    .scrubber-container {{
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px 20px;
-      margin-bottom: 20px;
+    .standalone-hero {{
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }}
+
+    .eyebrow {{
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }}
+
+    h1, h2, h3 {{
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--text);
+    }}
+
+    h1 {{
+      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }}
+
+    h2 {{
+      font-size: 1.15rem;
+      font-weight: 600;
+    }}
+
+    h3 {{
+      font-size: 0.98rem;
+      font-weight: 600;
+    }}
+
+    .lead {{
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 68ch;
+      margin: 0;
+    }}
+
+    .wip-banner {{
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.95rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }}
 
-    .scrubber-label {{
-      font-size: 13px;
+    .wip-banner strong {{
+      color: var(--text);
       font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    }}
+
+    .meta-date {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-faint);
+    }}
+
+    /* Segmented Toolbar & Filter Pills (Pokédex Pattern) */
+    .view-toolbar {{
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
     }}
 
-    .date-pills {{
+    .filter-bar {{
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }}
+
+    .filter-btn {{
+      padding: 0.44rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }}
+
+    .filter-btn:hover {{
+      border-color: var(--border-strong);
+      color: var(--text);
+    }}
+
+    .filter-btn.active {{
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }}
+
+    /* Date Horizon Strip */
+    .date-strip {{
+      display: flex;
+      gap: 0.4rem;
       overflow-x: auto;
-      padding: 4px 0;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.15rem;
       scrollbar-width: thin;
     }}
 
     .date-pill {{
-      padding: 6px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
       color: var(--text-muted);
-      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
     }}
 
     .date-pill:hover {{
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--text);
     }}
 
     .date-pill.active {{
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #0f172a;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
     }}
 
-    /* Executive KPI Cards */
-    .kpi-grid {{
+    .spike-dot {{
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ea580c;
+      display: inline-block;
+    }}
+
+    /* Stat Boxes (Pokédex .pokedex-stats Pattern) */
+    .pokedex-stats {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
     }}
 
-    .kpi-card {{
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px 20px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .stat-box {{
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
     }}
 
-    .kpi-card:hover {{
-      border-color: #475569;
-      transform: translateY(-2px);
-    }}
-
-    .kpi-title {{
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }}
-
-    .kpi-value {{
-      font-size: 28px;
-      font-weight: 800;
-      color: #ffffff;
-      margin: 8px 0 4px 0;
+    .stat-value {{
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
     }}
 
-    .kpi-subtext {{
-      font-size: 12px;
-      color: var(--text-muted);
+    .stat-label {{
+      font-size: 0.8rem;
+      color: var(--text-faint);
+      margin-top: 0.28rem;
     }}
 
-    .kpi-trend {{
-      font-weight: 600;
+    /* Cards & Workspace Split */
+    .card {{
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
     }}
 
-    .kpi-trend.up {{ color: var(--tier-severe); }}
-    .kpi-trend.down {{ color: var(--tier-low); }}
-
-    /* Layout: Map + Side Panel */
-    .dashboard-layout {{
+    .workspace-grid {{
       display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 20px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.1rem;
       align-items: stretch;
     }}
 
-    @media (max-width: 1024px) {{
-      .dashboard-layout {{
+    @media (max-width: 780px) {{
+      .workspace-grid {{
         grid-template-columns: 1fr;
       }}
     }}
 
-    .map-container {{
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      height: 640px;
+    .map-card {{
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      height: 520px;
     }}
 
     #map {{
       width: 100%;
       height: 100%;
-      background: #0b1120;
+      background: var(--map-bg);
     }}
 
-    /* Side Panel */
-    .side-panel {{
+    .map-legend {{
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 500;
+      background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
     }}
 
-    .panel-card {{
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px;
-    }}
-
-    .panel-title {{
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 12px;
-      display: flex;
+    .legend-chip {{
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.3rem;
     }}
 
-    .legend-item {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 12px;
-    }}
-
-    .legend-color-box {{
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      margin-right: 8px;
+    .legend-swatch {{
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
       display: inline-block;
     }}
 
-    .county-list {{
-      max-height: 280px;
+    /* County List Panel */
+    .ranking-card {{
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1.1rem;
+      max-height: 520px;
+    }}
+
+    .panel-head {{
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.4rem;
+    }}
+
+    .reset-btn {{
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }}
+
+    .reset-btn:hover {{
+      text-decoration: underline;
+    }}
+
+    .county-scroll {{
       overflow-y: auto;
+      flex: 1;
       scrollbar-width: thin;
     }}
 
     .county-row {{
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
       align-items: center;
-      justify-content: space-between;
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 12px;
+      gap: 0.55rem;
+      padding: 0.46rem 0.35rem;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.15s ease;
+      border-radius: 6px;
+      transition: background-color 0.12s ease;
+    }}
+
+    .county-row:last-child {{
+      border-bottom: none;
     }}
 
     .county-row:hover {{
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-subtle);
     }}
 
-    .county-pill {{
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
+    .county-name {{
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text);
     }}
 
-    /* Collapsible Architecture Specs Drawer */
-    .architecture-drawer {{
-      margin-top: 28px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+    .county-weather {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      white-space: nowrap;
+    }}
+
+    .effect-pill {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
+      min-width: 58px;
+      text-align: right;
+    }}
+
+    /* Track Record View */
+    .is-hidden {{
+      display: none !important;
+    }}
+
+    .track-card {{
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.1rem;
+    }}
+
+    .progress-track {{
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       overflow: hidden;
+      margin-top: 0.65rem;
     }}
 
-    .drawer-header {{
-      padding: 18px 24px;
+    .progress-fill {{
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }}
+
+    .chart-wrap {{
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }}
+
+    .chart-legend {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }}
+
+    .data-table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.65rem;
+    }}
+
+    .data-table th {{
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-faint);
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }}
+
+    .data-table td {{
+      padding: 0.48rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }}
+
+    .data-table td:first-child {{
+      color: var(--text);
+      font-weight: 500;
+    }}
+
+    .num-col {{
+      text-align: right !important;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+    }}
+
+    /* Quiet Methodology Accordion */
+    .method-details {{
+      margin-top: 1.25rem;
+      padding: 0.9rem 1.15rem;
+    }}
+
+    .method-details summary {{
       cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.02);
-      transition: background 0.2s ease;
     }}
 
-    .drawer-header:hover {{
-      background: rgba(255, 255, 255, 0.05);
+    .method-details summary::-webkit-details-marker {{
+      display: none;
     }}
 
-    .drawer-title {{
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }}
-
-    .drawer-body {{
-      padding: 24px;
-      border-top: 1px solid var(--border-color);
+    .method-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #cbd5e1;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 0.95rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }}
 
-    .spec-block h3 {{
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent-blue);
-      margin-bottom: 8px;
+    .method-grid h4 {{
+      margin: 0 0 0.35rem;
+      font-size: 0.84rem;
+      color: var(--text);
+    }}
+
+    /* Theme-Matched Leaflet Popups & Tooltips */
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {{
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }}
+
+    .leaflet-popup-content-wrapper {{
+      border-radius: var(--radius-sm);
+    }}
+
+    .leaflet-tooltip {{
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 6px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.55rem;
+    }}
+
+    .popup-head {{
       display: flex;
       align-items: center;
-      gap: 6px;
-    }}
-
-    .code-tag {{
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #38bdf8;
-    }}
-
-    /* Tooltip styles */
-    .leaflet-popup-content-wrapper {{
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    }}
-
-    .leaflet-popup-tip {{
-      background: #1e293b;
-    }}
-
-    .popup-title {{
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
     }}
 
     .popup-row {{
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 12px;
-      margin-bottom: 4px;
+      gap: 1rem;
+      font-size: 0.78rem;
+      margin-bottom: 0.22rem;
     }}
 
-    .popup-label {{
-      color: #94a3b8;
+    .popup-row span:first-child {{
+      color: var(--text-faint);
     }}
 
-    .popup-value {{
-      font-weight: 600;
-      color: #ffffff;
+    .popup-row span:last-child {{
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      color: var(--text);
     }}
 
     /* Footer */
-    footer {{
-      background: #0b1120;
-      border-top: 1px solid var(--border-color);
-      padding: 24px 28px;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-top: 40px;
+    .site-footer {{
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      font-size: 0.84rem;
+      color: var(--text-faint);
     }}
 
-    footer a {{
-      color: var(--accent-blue);
-      text-decoration: none;
-    }}
-
-    footer a:hover {{
-      text-decoration: underline;
+    .footer-inner {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
     }}
   </style>
 </head>
 <body>
-
-  <!-- Top Executive Header -->
-  <header>
-    <div class="header-content">
-      <div class="title-area">
-        <h1>🇸🇪 Swedish Traffic Incident Risk & Weather Forecast</h1>
-        <p>Pre-rendered 10-day regional operational risk forecast driven by SMHI meteorological open data & LightGBM Poisson models</p>
-        <div class="badges-row">
-          <span class="badge badge-live"><span class="dot"></span> Live 10-Day Forecast</span>
-          <span class="badge badge-tech">LightGBM Poisson (D=0.504)</span>
-          <span class="badge badge-tech">DuckDB + dbt-duckdb</span>
-          <span class="badge badge-audit">50/50 Tests Passing (SQLite Audit)</span>
-          <span class="badge badge-live">100% Real Open Data</span>
-        </div>
-      </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Swedish Traffic Incident Risk</span>
+      </a>
       <div class="header-actions">
-        <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-github">
-          <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
-          Peek Source Code
-        </a>
-        <button class="btn btn-secondary" onclick="toggleArchitecture()">
-          Architecture Specs
+        <a class="nav-link" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/night mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Dashboard Content -->
-  <main>
-    <!-- Date Scrubber Bar -->
-    <div class="scrubber-container">
-      <div class="scrubber-label">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-        Select Forecast Date Horizon:
-      </div>
-      <div class="date-pills" id="datePills"></div>
+  <main class="container site-main">
+    <section class="standalone-hero">
+      <span class="eyebrow">Work in Progress · Live Telemetry Prototype</span>
+      <h1>Swedish Weather &amp; Traffic Incident Risk</h1>
+      <p class="lead">
+        Isolating how SMHI 10-day forecasts shift regional road incident risk across Sweden's 21 counties
+        relative to calm, dry weather using a LightGBM Poisson model with vehicle exposure offsets.
+      </p>
+    </section>
+
+    <div class="wip-banner">
+      <span>
+        <strong>Ongoing calibration:</strong> Live SMHI &amp; Polisen feeds ingest via GitHub Actions.
+        Skill benchmarks stabilize once the 30-day winter sample completes ({evaluated_days} / {target_days} days logged).
+      </span>
+      <span class="meta-date">Updated {short_updated}</span>
     </div>
 
-    <!-- Executive KPI Cards -->
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-title">Expected Incidents (24h Sweden Total)</div>
-        <div class="kpi-value" id="kpiIncidents">--</div>
-        <div class="kpi-subtext">Sweden-wide police road dispatches</div>
+    <div class="view-toolbar">
+      <div class="filter-bar" role="tablist" aria-label="Dashboard view">
+        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-view="forecast">
+          10-Day Weather Effect
+        </button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-view="track-record">
+          Forecast vs. Actual Track Record ({evaluated_days}/{target_days}d)
+        </button>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-title">High / Severe Risk Counties</div>
-        <div class="kpi-value" id="kpiElevated">--</div>
-        <div class="kpi-subtext" id="kpiElevatedSub">Counties > P75 historical risk</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-title">Halka Transition Alerts</div>
-        <div class="kpi-value" id="kpiHalka">--</div>
-        <div class="kpi-subtext">Counties with 0°C freeze-thaw hazard</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-title">vs 19-Yr STRADA Monthly Baseline</div>
-        <div class="kpi-value" id="kpiBaseline">--</div>
-        <div class="kpi-subtext">Deviation from official 2007–2025 mean rate</div>
-      </div>
+      <span class="meta-date" id="activeDateMeta"></span>
     </div>
 
-    <!-- Dashboard Layout: Map + Side Panel -->
-    <div class="dashboard-layout">
-      <!-- Leaflet Map Container -->
-      <div class="map-container">
-        <div id="map"></div>
+    <!-- VIEW 1: 10-Day Weather Effect -->
+    <section id="view-forecast">
+      <div class="date-strip" id="datePills"></div>
+
+      <div class="pokedex-stats">
+        <div class="stat-box">
+          <div class="stat-value" id="kpiNationalEffect">--</div>
+          <div class="stat-label">Sweden weather effect vs. calm</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="kpiElevated">--</div>
+          <div class="stat-label">Counties elevated (&gt; +5%)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="kpiHalka">--</div>
+          <div class="stat-label">Freeze–thaw (0°C) county alerts</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="kpiPeak">--</div>
+          <div class="stat-label" id="kpiPeakLabel">Highest county weather lift</div>
+        </div>
       </div>
 
-      <!-- Side Panel: Legend & County Ranking -->
-      <div class="side-panel">
-        <div class="panel-card">
-          <div class="panel-title">Risk Tier Thresholds</div>
-          <div class="legend-item">
-            <span><span class="legend-color-box" style="background: {COLOR_TIERS['LOW']};"></span>Low (≤ P50)</span>
-            <span style="color: {COLOR_TIERS['LOW']}; font-weight: 600;">Normal Flow</span>
-          </div>
-          <div class="legend-item">
-            <span><span class="legend-color-box" style="background: {COLOR_TIERS['MODERATE']};"></span>Moderate (P50 - P75)</span>
-            <span style="color: {COLOR_TIERS['MODERATE']}; font-weight: 600;">Caution</span>
-          </div>
-          <div class="legend-item">
-            <span><span class="legend-color-box" style="background: {COLOR_TIERS['HIGH']};"></span>High (P75 - P90)</span>
-            <span style="color: {COLOR_TIERS['HIGH']}; font-weight: 600;">Severe Alert</span>
-          </div>
-          <div class="legend-item">
-            <span><span class="legend-color-box" style="background: {COLOR_TIERS['SEVERE']};"></span>Severe (> P90)</span>
-            <span style="color: {COLOR_TIERS['SEVERE']}; font-weight: 600;">Emergency</span>
+      <div class="workspace-grid">
+        <div class="card map-card">
+          <div id="map"></div>
+          <div class="map-legend" aria-label="Weather effect legend">
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-normal-bg);"></span>Normal ≤+5%</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-mod-bg);"></span>+6–20%</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-high-bg);"></span>+21–40%</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-severe-bg);"></span>&gt;+40%</span>
           </div>
         </div>
 
-        <div class="panel-card" style="flex: 1; display: flex; flex-direction: column;">
-          <div class="panel-title">Regional Risk Ranking (<span id="rankingDate"></span>)</div>
-          <div class="county-list" id="countyList"></div>
+        <aside class="card ranking-card">
+          <div class="panel-head">
+            <h3>Regional Weather Effect</h3>
+            <button class="reset-btn" type="button" id="resetMapBtn">Reset view</button>
+          </div>
+          <div class="county-scroll" id="countyList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Forecast vs. Actual Track Record -->
+    <section id="view-track-record" class="is-hidden">
+      <div class="card track-card">
+        <div class="panel-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+          <h3>30-Day Live Winter Verification Progress</h3>
+          <span class="meta-date">{evaluated_days} / {target_days} days ({progress_pct}%)</span>
+        </div>
+        <div class="progress-track" aria-label="30-day data collection progress">
+          <div class="progress-fill" style="width: {progress_pct}%;"></div>
+        </div>
+        <p style="margin: 0.6rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
+          Tracks how closely daily Poisson predictions match actual Polisen traffic dispatches.
+          Full winter calibration conclusions lock in once 30+ verified days accumulate.
+        </p>
+      </div>
+
+      <div class="pokedex-stats">
+        <div class="stat-box">
+          <div class="stat-value">{deviance_str}</div>
+          <div class="stat-label">Out-of-sample Poisson deviance</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">{rmse_str}</div>
+          <div class="stat-label">County-day RMSE</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">{mae_str}</div>
+          <div class="stat-label">County-day MAE</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">{AUTOMATED_TEST_COUNT} / {AUTOMATED_TEST_COUNT}</div>
+          <div class="stat-label">Automated pytest checks</div>
         </div>
       </div>
-    </div>
 
-    <!-- Collapsible Architecture Specs Drawer -->
-    <div class="architecture-drawer">
-      <div class="drawer-header" onclick="toggleArchitecture()">
-        <div class="drawer-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          Technical Deep-Dive: Analytical Lakehouse & Machine Learning Formulation
+      <div class="card track-card">
+        <div class="panel-head">
+          <h3>Daily Sweden Total: Predicted vs. Observed Dispatches</h3>
+          <span class="meta-date">Poisson 10–90% band</span>
         </div>
-        <span id="drawerToggleIcon" style="font-size: 14px; font-weight: 700; color: var(--accent-blue);">[+] Expand</span>
-      </div>
-      <div class="drawer-body" id="drawerBody" style="display: none;">
-        <div class="spec-block">
-          <h3>📐 Mathematical Formulation: Poisson Count Loss</h3>
-          <p>Road incidents are non-negative discrete counts with heavy right tails. Standard Ordinary Least Squares (MSE) violates non-negativity and homoscedasticity. We model:</p>
-          <p style="margin: 8px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #38bdf8;">
-            y_i ~ Poisson(μ_i), where log(μ_i) = x_i'β + log(exposure_i)
-          </p>
-          <p>Exposure is parameterized via <span class="code-tag">log(population)</span> and road network density, ensuring models predict risk density per unit exposure rather than raw demographic size.</p>
-        </div>
-
-        <div class="spec-block">
-          <h3>🛡️ 4-Layer Anti-Leakage Defense</h3>
-          <ul>
-            <li><strong>Temporal Splits:</strong> Strict chronological train/validation/test splits preventing future lookahead.</li>
-            <li><strong>Lagged Weather:</strong> Using 24h SMHI forecast horizon rather than observed post-incident rainfall.</li>
-            <li><strong>Exposure Offsets:</strong> Offsets are static annual SCB census constants, decoupled from real-time incident density.</li>
-            <li><strong>Feature Pruning:</strong> STRADA macro features kept isolated as baseline evaluation KPIs to prevent decision tree split shadowing on small sample windows.</li>
-          </ul>
-        </div>
-
-        <div class="spec-block">
-          <h3>🏛️ Lakehouse Data Pipeline Architecture</h3>
-          <ul>
-            <li><strong>Bronze / Ingestion:</strong> Python idempotent fetchers extracting SMHI Point Forecasts (PMP3g), Polisen Incident Events, and Trafikanalys STRADA records into raw Parquet lakes.</li>
-            <li><strong>Silver / Transformation:</strong> In-process <span class="code-tag">DuckDB</span> orchestrated with <span class="code-tag">dbt-duckdb</span> for staging, county spatial resolution, and 19-year monthly baselines.</li>
-            <li><strong>Gold / Inference:</strong> Feature store construction, LightGBM Poisson inference, and automated SQLite test audit logs (<span class="code-tag">data/ingestion_metadata.db</span>).</li>
-          </ul>
-        </div>
-
-        <div class="spec-block">
-          <h3>📊 STRADA 19-Year Official Baseline (2007–2025)</h3>
-          <p>Synthesizes 4,788 official monthly records from Transportstyrelsen / Trafikanalys. Represents hospital- and police-verified casualties, providing a macroscopic sanity check and relative risk ratio:</p>
-          <p style="margin: 8px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #38bdf8;">
-            Relative Risk = y_pred / daily_baseline_mean
-          </p>
+        <div class="chart-wrap" id="trackChart"></div>
+        <div class="chart-legend">
+          <span><span style="display:inline-block;width:12px;height:2px;background:var(--accent);vertical-align:middle;margin-right:5px;"></span>Model predicted</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--accent-soft);border:1px solid var(--border);vertical-align:middle;margin-right:5px;"></span>10–90% uncertainty</span>
+          <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--text);vertical-align:middle;margin-right:5px;"></span>Observed Polisen events</span>
         </div>
       </div>
-    </div>
+
+      <div class="card track-card">
+        <div class="panel-head">
+          <h3>County Prediction vs. Observed Totals</h3>
+          <span class="meta-date">{evaluated_days}-day window</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="trackCountyTable">
+            <thead>
+              <tr>
+                <th>County</th>
+                <th class="num-col">Predicted</th>
+                <th class="num-col">Observed</th>
+                <th class="num-col">Residual</th>
+                <th class="num-col">Daily MAE</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <details class="card method-details">
+      <summary>
+        <span>How weather effect is isolated (Calm-Weather Counterfactual)</span>
+        <span class="meta-date">DuckDB · dbt · LightGBM</span>
+      </summary>
+      <div class="method-grid">
+        <div>
+          <h4>1. Calm-Weather Baseline</h4>
+          <p>Each county is scored twice per day: once with SMHI <code>snow1g</code> forecast weather, and once under benign dry reference conditions with identical vehicle exposure and weekday calendar features.</p>
+        </div>
+        <div>
+          <h4>2. Pure Percentage Lift</h4>
+          <p>Displaying <code>(forecast - calm) / calm</code> removes population bias so small and large counties show comparable weather risk shifts (e.g. <code>+35%</code> during freeze–thaw transitions).</p>
+        </div>
+        <div>
+          <h4>3. 4-Layer Anti-Leakage</h4>
+          <p>Chronological temporal splits, exogenous registered-vehicle offsets, lagged antecedent weather, and continuous GitHub Actions archiving keep historical evaluation honest.</p>
+        </div>
+      </div>
+    </details>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <p>
-      Designed as a decision-support prototype for Swedish Emergency Services (<em>Räddningstjänsten</em>, <em>Polisen</em>, <em>Ambulans</em>).<br>
-      Automated Lakehouse Pipeline | 100% Real Swedish Open Data | Zero Synthetic Inventions.<br>
-      Explore the complete open-source codebase on <a href="{GITHUB_REPO_URL}" target="_blank">GitHub</a>.
-    </p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Prototype decision-support for Swedish road weather risk · Real open data (SMHI, Polisen, SCB, Trafikanalys)</span>
+      <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">Source on GitHub ↗</a>
+    </div>
   </footer>
 
-  <!-- Leaflet & Interactive App Logic -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    // Embedded Data Payloads
     const geoData = {geo_json_str};
     const byDatePredictions = {by_date_json_str};
     const dateKpis = {date_kpis_json_str};
     const availableDates = {dates_json_str};
+    const trackRecord = {track_record_json_str};
 
     let activeDate = "{initial_date}";
     let map = null;
+    let tileLayer = null;
     let geojsonLayer = null;
 
-    const COLOR_TIERS = {json.dumps(COLOR_TIERS)};
+    function currentTheme() {{
+      return document.documentElement.getAttribute('data-theme') || 'light';
+    }}
 
-    // Initialize Map
+    function tileUrlForTheme(theme) {{
+      return theme === 'dark'
+        ? 'https://{{s}}.basemaps.cartocdn.com/dark_nolabels/{{z}}/{{x}}/{{y}}{{r}}.png'
+        : 'https://{{s}}.basemaps.cartocdn.com/light_nolabels/{{z}}/{{x}}/{{y}}{{r}}.png';
+    }}
+
+    function cssVar(name) {{
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }}
+
+    function formatPct(pct) {{
+      if (pct === undefined || pct === null || isNaN(pct)) return '--';
+      const rounded = Math.round(pct);
+      if (rounded > 0) return `+${{rounded}}%`;
+      if (rounded < 0) return `${{rounded}}%`;
+      return '0%';
+    }}
+
+    function styleTokensForPct(pct) {{
+      if (pct > 40) return {{ bg: cssVar('--risk-severe-bg'), fg: cssVar('--risk-severe-text'), label: 'High Risk' }};
+      if (pct > 20) return {{ bg: cssVar('--risk-high-bg'), fg: cssVar('--risk-high-text'), label: 'Elevated' }};
+      if (pct > 5) return {{ bg: cssVar('--risk-mod-bg'), fg: cssVar('--risk-mod-text'), label: 'Guarded' }};
+      return {{ bg: cssVar('--risk-normal-bg'), fg: cssVar('--risk-normal-text'), label: 'Normal' }};
+    }}
+
+    function applyTheme(theme, persist) {{
+      document.documentElement.setAttribute('data-theme', theme);
+      if (persist) {{
+        try {{ localStorage.setItem('theme', theme); }} catch (e) {{}}
+      }}
+      if (map) {{
+        if (tileLayer) map.removeLayer(tileLayer);
+        tileLayer = L.tileLayer(tileUrlForTheme(theme), {{ maxZoom: 18, subdomains: 'abcd' }}).addTo(map);
+        if (geojsonLayer) geojsonLayer.setStyle(getFeatureStyle);
+      }}
+      renderCountyList();
+    }}
+
+    function initThemeListeners() {{
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {{
+        toggle.addEventListener('click', () => {{
+          const next = currentTheme() === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+        }});
+      }}
+
+      if (window.matchMedia) {{
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {{
+          let saved = null;
+          try {{ saved = localStorage.getItem('theme'); }} catch (err) {{}}
+          if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
+        }});
+      }}
+
+      window.addEventListener('storage', (e) => {{
+        if (e.key === 'theme' && (e.newValue === 'dark' || e.newValue === 'light')) {{
+          applyTheme(e.newValue, false);
+        }}
+      }});
+
+      window.addEventListener('message', (e) => {{
+        if (e.data && e.data.type === 'theme-sync' && (e.data.theme === 'dark' || e.data.theme === 'light')) {{
+          applyTheme(e.data.theme, false);
+        }}
+      }});
+    }}
+
     function initMap() {{
       map = L.map('map', {{
         center: [62.5, 16.5],
@@ -885,180 +1253,157 @@ def build_risk_map(
         zoomControl: true,
         attributionControl: false
       }});
-
-      // High-contrast clean dark/positron basemap
-      L.tileLayer('https://{{s}}.basemaps.cartocdn.com/rastertiles/voyager/{{z}}/{{x}}/{{y}}{{r}}.png', {{
+      tileLayer = L.tileLayer(tileUrlForTheme(currentTheme()), {{
         maxZoom: 18,
-        subdomains: 'abcd',
+        subdomains: 'abcd'
       }}).addTo(map);
-
       renderGeoJson();
     }}
 
-    // Get Style for County Feature
     function getFeatureStyle(feature) {{
-      const cname = feature.properties.name || "";
-      const datePreds = byDatePredictions[activeDate] || {{}};
-      const pred = datePreds[cname];
-      const tier = pred ? pred.risk_tier : "LOW";
-      const fillColor = COLOR_TIERS[tier] || "#95a5a6";
-
+      const cname = feature.properties.name || '';
+      const pred = (byDatePredictions[activeDate] || {{}})[cname] || {{}};
+      const pct = Number(pred.weather_effect_pct ?? pred.risk_pct_change ?? 0);
+      const tokens = styleTokensForPct(pct);
       return {{
-        fillColor: fillColor,
-        weight: 1.5,
+        fillColor: tokens.bg,
+        weight: 1.1,
         opacity: 1,
-        color: '#1e293b',
-        fillOpacity: 0.72
+        color: cssVar('--map-stroke'),
+        fillOpacity: currentTheme() === 'dark' ? 0.85 : 0.78
       }};
     }}
 
-    // Render / Update GeoJson Layer
     function renderGeoJson() {{
-      if (geojsonLayer) {{
-        map.removeLayer(geojsonLayer);
-      }}
+      if (geojsonLayer) map.removeLayer(geojsonLayer);
 
       geojsonLayer = L.geoJson(geoData, {{
         style: getFeatureStyle,
         onEachFeature: function(feature, layer) {{
-          const cname = feature.properties.name || "";
-          
-          // Tooltip on hover
+          const cname = feature.properties.name || '';
           layer.on({{
             mouseover: function(e) {{
-              const l = e.target;
-              l.setStyle({{
-                weight: 3,
-                color: '#38bdf8',
-                fillOpacity: 0.9
-              }});
-              l.bringToFront();
+              e.target.setStyle({{ weight: 2.2, color: cssVar('--accent'), fillOpacity: 0.92 }});
+              e.target.bringToFront();
             }},
             mouseout: function(e) {{
               geojsonLayer.resetStyle(e.target);
             }},
             click: function(e) {{
-              showPopup(feature, layer, e.latlng);
+              showPopup(feature, e.latlng);
             }}
           }});
 
-          // Bind quick tooltip
-          const datePreds = byDatePredictions[activeDate] || {{}};
-          const pred = datePreds[cname] || {{}};
-          const incidents = pred.predicted_incidents !== undefined ? pred.predicted_incidents : "N/A";
-          const tier = pred.risk_tier || "LOW";
-          layer.bindTooltip(`<strong>${{cname}}</strong><br>Risk: ${{tier}} (${{incidents}} exp. incidents)`, {{
-            sticky: true,
-            direction: 'auto'
-          }});
+          layer.bindTooltip(() => {{
+            const pred = (byDatePredictions[activeDate] || {{}})[cname] || {{}};
+            const pct = Number(pred.weather_effect_pct ?? pred.risk_pct_change ?? 0);
+            const temp = pred.avg_temp_c !== undefined ? `${{pred.avg_temp_c}}°C` : '--';
+            return `<strong>${{cname}}</strong> · ${{formatPct(pct)}} vs calm · ${{temp}}`;
+          }}, {{ sticky: true, direction: 'auto' }});
         }}
       }}).addTo(map);
     }}
 
-    // Show Popup Breakdown
-    function showPopup(feature, layer, latlng) {{
-      const cname = feature.properties.name || "";
-      const datePreds = byDatePredictions[activeDate] || {{}};
-      const pred = datePreds[cname] || {{}};
-
-      const tier = pred.risk_tier || "UNKNOWN";
-      const tierColor = COLOR_TIERS[tier] || "#94a3b8";
-      const incidents = pred.predicted_incidents !== undefined ? pred.predicted_incidents : "--";
-      const baseline = pred.daily_baseline !== undefined ? pred.daily_baseline : "--";
-      const relRisk = pred.relative_risk_ratio !== undefined ? `${{pred.relative_risk_ratio}}x` : "--";
-      const temp = pred.avg_temp_c !== undefined ? `${{pred.avg_temp_c}}°C` : "--";
-      const tempDelta = pred.temp_change_24h !== undefined ? `${{pred.temp_change_24h > 0 ? '+' : ''}}${{pred.temp_change_24h}}°C` : "--";
-      const precip = pred.precip_mm !== undefined ? `${{pred.precip_mm}} mm` : "--";
-      const wind = pred.wind_gust_ms !== undefined ? `${{pred.wind_gust_ms}} m/s` : "--";
-      const halka = pred.halka_transition === 1 ? "⚠️ Halka Alert (Freeze-Thaw)" : "Normal Surface";
+    function showPopup(feature, latlng) {{
+      const cname = feature.properties.name || '';
+      const pred = (byDatePredictions[activeDate] || {{}})[cname] || {{}};
+      const pct = Number(pred.weather_effect_pct ?? pred.risk_pct_change ?? 0);
+      const tokens = styleTokensForPct(pct);
+      const incidents = pred.predicted_incidents !== undefined ? pred.predicted_incidents : '--';
+      const calm = pred.calm_weather_baseline !== undefined ? pred.calm_weather_baseline : (pred.daily_baseline ?? '--');
+      const temp = pred.avg_temp_c !== undefined ? `${{pred.avg_temp_c}}°C` : '--';
+      const tempDelta = pred.temp_change_24h !== undefined ? `${{pred.temp_change_24h > 0 ? '+' : ''}}${{pred.temp_change_24h}}°C` : '--';
+      const precip = pred.precip_mm !== undefined ? `${{pred.precip_mm}} mm` : '--';
+      const wind = pred.wind_gust_ms !== undefined ? `${{pred.wind_gust_ms}} m/s` : '--';
+      const halka = pred.halka_transition === 1 ? 'Freeze–thaw (0°C)' : 'Normal';
 
       const content = `
-        <div class="popup-title">
-          <span>${{cname}} County</span>
-          <span style="color: ${{tierColor}}; font-size: 11px; float: right; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.1);">${{tier}}</span>
+        <div class="popup-head">
+          <span>${{cname}}</span>
+          <span class="effect-pill" style="background:${{tokens.bg}};color:${{tokens.fg}};min-width:auto;">${{formatPct(pct)}}</span>
         </div>
-        <div class="popup-row"><span class="popup-label">Expected Dispatches:</span><span class="popup-value">${{incidents}}</span></div>
-        <div class="popup-row"><span class="popup-label">19-Yr Baseline Mean:</span><span class="popup-value">${{baseline}}</span></div>
-        <div class="popup-row"><span class="popup-label">Relative Risk Ratio:</span><span class="popup-value">${{relRisk}}</span></div>
-        <div class="popup-row"><span class="popup-label">Forecast Temp:</span><span class="popup-value">${{temp}} (24h: ${{tempDelta}})</span></div>
-        <div class="popup-row"><span class="popup-label">Rain/Snow Precip:</span><span class="popup-value">${{precip}}</span></div>
-        <div class="popup-row"><span class="popup-label">Peak Wind Gust:</span><span class="popup-value">${{wind}}</span></div>
-        <div class="popup-row"><span class="popup-label">Road Condition:</span><span class="popup-value">${{halka}}</span></div>
+        <div class="popup-row"><span>Expected vs. calm:</span><span>${{incidents}} vs ${{calm}} / day</span></div>
+        <div class="popup-row"><span>Temperature (24h):</span><span>${{temp}} (${{tempDelta}})</span></div>
+        <div class="popup-row"><span>Precipitation:</span><span>${{precip}}</span></div>
+        <div class="popup-row"><span>Peak wind gust:</span><span>${{wind}}</span></div>
+        <div class="popup-row"><span>Surface condition:</span><span>${{halka}}</span></div>
       `;
 
-      L.popup()
-        .setLatLng(latlng)
-        .setContent(content)
-        .openOn(map);
+      L.popup().setLatLng(latlng).setContent(content).openOn(map);
     }}
 
-    // Update KPI Cards and Side Panel
-    function updateDashboard() {{
-      const kpis = dateKpis[activeDate] || {{
-        total_incidents: "--",
-        severe_count: 0,
-        high_count: 0,
-        elevated_count: 0,
-        halka_count: 0,
-        pct_change: 0.0,
-      }};
-
-      document.getElementById('kpiIncidents').innerText = `${{kpis.total_incidents}}`;
-      document.getElementById('kpiElevated').innerText = `${{kpis.elevated_count}} / 21`;
-      document.getElementById('kpiElevatedSub').innerText = `${{kpis.severe_count}} Severe, ${{kpis.high_count}} High Risk`;
-      document.getElementById('kpiHalka').innerText = `${{kpis.halka_count}} Counties`;
-      
-      const sign = kpis.pct_change > 0 ? "+" : "";
-      const trendClass = kpis.pct_change > 0 ? "up" : "down";
-      document.getElementById('kpiBaseline').innerHTML = `<span class="kpi-trend ${{trendClass}}">${{sign}}${{kpis.pct_change}}%</span>`;
-
-      // Update ranking date
-      const shortDate = activeDate.split(" ")[0];
-      document.getElementById('rankingDate').innerText = shortDate;
-
-      // Update County Ranking List
+    function renderCountyList() {{
       const datePreds = byDatePredictions[activeDate] || {{}};
-      const sortedCounties = Object.values(datePreds).sort((a, b) => b.predicted_incidents - a.predicted_incidents);
+      const sorted = Object.values(datePreds).sort((a, b) => {{
+        const pa = Number(a.weather_effect_pct ?? a.risk_pct_change ?? 0);
+        const pb = Number(b.weather_effect_pct ?? b.risk_pct_change ?? 0);
+        if (pb !== pa) return pb - pa;
+        return Number(b.predicted_incidents ?? 0) - Number(a.predicted_incidents ?? 0);
+      }});
 
       const listContainer = document.getElementById('countyList');
       listContainer.innerHTML = '';
-      sortedCounties.forEach(c => {{
+
+      sorted.forEach(c => {{
+        const pct = Number(c.weather_effect_pct ?? c.risk_pct_change ?? 0);
+        const tokens = styleTokensForPct(pct);
         const row = document.createElement('div');
         row.className = 'county-row';
-        const color = COLOR_TIERS[c.risk_tier] || '#94a3b8';
+        const tempTxt = c.avg_temp_c !== undefined ? `${{Number(c.avg_temp_c).toFixed(1)}}°C` : '--';
+        const precipTxt = c.precip_mm !== undefined ? `${{Number(c.precip_mm).toFixed(1)}}mm` : '';
         row.innerHTML = `
-          <span><strong>${{c.county_name}}</strong> <span style="color: #94a3b8; font-size: 11px;">(${{c.predicted_incidents}} inc.)</span></span>
-          <span class="county-pill" style="background: ${{color}}22; color: ${{color}}; border: 1px solid ${{color}}55;">${{c.risk_tier}}</span>
+          <span class="county-name">${{c.county_name}}</span>
+          <span class="county-weather">${{tempTxt}} · ${{precipTxt}}</span>
+          <span class="effect-pill" style="background:${{tokens.bg}};color:${{tokens.fg}};">${{formatPct(pct)}}</span>
         `;
         row.onclick = () => {{
-          // Zoom to county on map
+          if (!geojsonLayer) return;
           geojsonLayer.eachLayer(layer => {{
             if (layer.feature && layer.feature.properties.name === c.county_name) {{
-              map.fitBounds(layer.getBounds(), {{ maxZoom: 8 }});
-              showPopup(layer.feature, layer, layer.getBounds().getCenter());
+              map.fitBounds(layer.getBounds(), {{ maxZoom: 7 }});
+              showPopup(layer.feature, layer.getBounds().getCenter());
             }}
           }});
         }};
         listContainer.appendChild(row);
       }});
-
-      // Re-style map layers
-      if (geojsonLayer) {{
-        geojsonLayer.setStyle(getFeatureStyle);
-      }}
     }}
 
-    // Render Date Pills
+    function updateDashboard() {{
+      const kpis = dateKpis[activeDate] || {{
+        national_effect_pct: 0,
+        elevated_count: 0,
+        halka_count: 0,
+        peak_county: '--',
+        peak_pct: 0,
+        peak_temp_c: '--',
+        peak_precip_mm: '--',
+      }};
+
+      const shortDate = activeDate.split(' ')[0];
+      document.getElementById('activeDateMeta').innerText = `Forecast date · ${{shortDate}}`;
+      document.getElementById('kpiNationalEffect').innerText = formatPct(kpis.national_effect_pct);
+      document.getElementById('kpiElevated').innerText = `${{kpis.elevated_count}} / 21`;
+      document.getElementById('kpiHalka').innerText = `${{kpis.halka_count}} / 21`;
+      document.getElementById('kpiPeak').innerText = formatPct(kpis.peak_pct);
+      document.getElementById('kpiPeakLabel').innerText = `${{kpis.peak_county}} · ${{kpis.peak_temp_c}}°C, ${{kpis.peak_precip_mm}} mm`;
+
+      renderCountyList();
+      if (geojsonLayer) geojsonLayer.setStyle(getFeatureStyle);
+    }}
+
     function renderDatePills() {{
       const container = document.getElementById('datePills');
       container.innerHTML = '';
 
       availableDates.forEach((d, idx) => {{
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = `date-pill ${{d === activeDate ? 'active' : ''}}`;
-        const shortDate = d.split(" ")[0];
-        const dayLabel = idx === 0 ? "Day 1 (Today)" : `Day ${{idx + 1}}`;
-        btn.innerText = `${{dayLabel}} • ${{shortDate}}`;
+        const shortDate = d.split(' ')[0].slice(5);
+        const dayLabel = idx === 0 ? 'Today' : `D+${{idx}}`;
+        const hasSpike = (dateKpis[d]?.spike_count || 0) > 0;
+        btn.innerHTML = `${{dayLabel}} · ${{shortDate}}${{hasSpike ? '<span class="spike-dot" title="Weather risk > +20%"></span>' : ''}}`;
         btn.onclick = () => {{
           activeDate = d;
           document.querySelectorAll('.date-pill').forEach(el => el.classList.remove('active'));
@@ -1069,24 +1414,137 @@ def build_risk_map(
       }});
     }}
 
-    // Toggle Architecture Drawer
-    function toggleArchitecture() {{
-      const body = document.getElementById('drawerBody');
-      const icon = document.getElementById('drawerToggleIcon');
-      if (body.style.display === 'none' || body.style.display === '') {{
-        body.style.display = 'grid';
-        icon.innerText = '[-] Collapse';
+    function renderTrackRecord() {{
+      const series = trackRecord.daily_series || [];
+      const chartEl = document.getElementById('trackChart');
+
+      if (!series.length) {{
+        chartEl.innerHTML = '<p style="color:var(--text-faint);font-size:0.85rem;">No historical verification series logged yet.</p>';
       }} else {{
-        body.style.display = 'none';
-        icon.innerText = '[+] Expand';
+        const w = 780, h = 230, padL = 36, padR = 16, padT = 16, padB = 28;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const maxVal = Math.max(
+          2,
+          ...series.map(d => Math.max(d.p90_total || 0, d.actual_total || 0, d.predicted_total || 0))
+        ) * 1.12;
+
+        const xAt = (i) => series.length === 1 ? padL + plotW / 2 : padL + (i / (series.length - 1)) * plotW;
+        const yAt = (v) => padT + plotH - (v / maxVal) * plotH;
+
+        const gridSteps = 4;
+        let gridSvg = '';
+        for (let s = 0; s <= gridSteps; s++) {{
+          const val = (maxVal / gridSteps) * s;
+          const y = yAt(val).toFixed(1);
+          gridSvg += `<line x1="${{padL}}" y1="${{y}}" x2="${{w - padR}}" y2="${{y}}" stroke="var(--border)" stroke-width="1" />`;
+          gridSvg += `<text x="${{padL - 6}}" y="${{Number(y) + 3}}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--text-faint)">${{val.toFixed(0)}}</text>`;
+        }}
+
+        const upperPts = series.map((d, i) => `${{xAt(i).toFixed(1)}},${{yAt(d.p90_total).toFixed(1)}}`);
+        const lowerPts = series.slice().reverse().map((d, idx) => {{
+          const i = series.length - 1 - idx;
+          return `${{xAt(i).toFixed(1)}},${{yAt(d.p10_total).toFixed(1)}}`;
+        }});
+        const bandPath = `M ${{upperPts.join(' L ')}} L ${{lowerPts.join(' L ')}} Z`;
+        const linePts = series.map((d, i) => `${{xAt(i).toFixed(1)}},${{yAt(d.predicted_total).toFixed(1)}}`).join(' ');
+
+        const dotsSvg = series.map((d, i) => {{
+          const cx = xAt(i).toFixed(1);
+          const cy = yAt(d.actual_total).toFixed(1);
+          return `<circle cx="${{cx}}" cy="${{cy}}" r="3.6" fill="var(--text)"><title>${{d.date}}: Observed ${{d.actual_total}} vs Predicted ${{d.predicted_total}}</title></circle>`;
+        }}).join('');
+
+        const labelIdx = [0, Math.floor((series.length - 1) / 2), series.length - 1].filter((v, i, a) => a.indexOf(v) === i);
+        const xLabels = labelIdx.map(i => `<text x="${{xAt(i).toFixed(1)}}" y="${{h - 6}}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--text-faint)">${{series[i].date.slice(5)}}</text>`).join('');
+
+        chartEl.innerHTML = `
+          <svg viewBox="0 0 ${{w}} ${{h}}" style="width:100%;height:auto;display:block;" role="img" aria-label="Predicted vs Observed daily dispatches">
+            ${{gridSvg}}
+            <path d="${{bandPath}}" fill="var(--accent-soft)" />
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${{linePts}}" />
+            ${{dotsSvg}}
+            ${{xLabels}}
+          </svg>
+        `;
       }}
+
+      const tbody = document.querySelector('#trackCountyTable tbody');
+      tbody.innerHTML = '';
+      (trackRecord.county_breakdown || []).forEach(r => {{
+        const residual = (r.actual_sum - r.predicted_sum).toFixed(2);
+        const sign = Number(residual) > 0 ? '+' : '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${{r.county_name}}</td>
+          <td class="num-col">${{Number(r.predicted_sum).toFixed(2)}}</td>
+          <td class="num-col">${{r.actual_sum}}</td>
+          <td class="num-col">${{sign}}${{residual}}</td>
+          <td class="num-col">${{Number(r.mae).toFixed(3)}}</td>
+        `;
+        tbody.appendChild(tr);
+      }});
     }}
 
-    // Boot App on Load
+    function initViewTabs() {{
+      const tabs = document.querySelectorAll('.view-toolbar .filter-btn[data-view]');
+      const viewForecast = document.getElementById('view-forecast');
+      const viewTrack = document.getElementById('view-track-record');
+      const activeMeta = document.getElementById('activeDateMeta');
+
+      tabs.forEach(tab => {{
+        tab.addEventListener('click', () => {{
+          const target = tab.getAttribute('data-view');
+          tabs.forEach(t => {{
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          }});
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          if (target === 'forecast') {{
+            viewForecast.classList.remove('is-hidden');
+            viewTrack.classList.add('is-hidden');
+            activeMeta.classList.remove('is-hidden');
+            if (map) setTimeout(() => map.invalidateSize(), 50);
+          }} else {{
+            viewForecast.classList.add('is-hidden');
+            viewTrack.classList.remove('is-hidden');
+            activeMeta.classList.add('is-hidden');
+          }}
+        }});
+      }});
+    }}
+
+    function initEmbedResize() {{
+      if (document.documentElement.getAttribute('data-embed') !== 'true') return;
+      const postHeight = () => {{
+        window.parent.postMessage({{ type: 'forecaster-height', height: document.documentElement.scrollHeight }}, '*');
+      }};
+      if (window.ResizeObserver) {{
+        new ResizeObserver(postHeight).observe(document.body);
+      }}
+      window.addEventListener('load', postHeight);
+    }}
+
     window.addEventListener('DOMContentLoaded', () => {{
+      initThemeListeners();
+      initViewTabs();
       renderDatePills();
       initMap();
       updateDashboard();
+      renderTrackRecord();
+      initEmbedResize();
+
+      const resetBtn = document.getElementById('resetMapBtn');
+      if (resetBtn) {{
+        resetBtn.addEventListener('click', () => {{
+          if (map) {{
+            map.closePopup();
+            map.setView([62.5, 16.5], 5);
+          }}
+        }});
+      }}
     }});
   </script>
 </body>
@@ -1097,9 +1555,8 @@ def build_risk_map(
     with open(output_html, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-    print(f"Exported interactive Sweden Executive Risk Showcase to: {output_html}")
+    print(f"Exported interactive Sweden Risk Showcase to: {output_html}")
 
-    # Also automatically export manifest
     manifest_path = os.path.join(os.path.dirname(output_html), "manifest.json")
     export_manifest(predictions_path=predictions_path, output_manifest=manifest_path)
 

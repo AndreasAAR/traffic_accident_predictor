@@ -22,9 +22,9 @@ This module houses the interactive front-end application and the static GitHub P
   ```
 
 ### B. Zero-Dependency Static HTML Export (`export_static_map.py`)
-* **Recruiter Showcase:** Uses **Folium / Leaflet.js** to generate a standalone `index.html` file embedding the GeoJSON county boundaries, risk color tiers, and popup risk statistics.
+* **Editorial Showcase & Portfolio Embed:** Generates standalone [`docs/index.html`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/index.html) and [`docs/manifest.json`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/manifest.json) aligned with the `MyWebpage` Pokédex design tokens, automatic OS light/night mode (`CartoDB Positron` / `Dark Matter`), `?embed=1` iframe support, a 10-day weather-effect percentage view, and a Forecast vs. Actual Track Record view.
 * **GitHub Pages Integration:** Hosted directly on GitHub Pages so viewers can click and explore the map in their browser with zero installation or runtime requirements.
 * **Export Command:**
   ```bash
-  python visualization/export_static_map.py --output docs/index.html
+  python -m visualization.export_static_map --output docs/index.html
   ```

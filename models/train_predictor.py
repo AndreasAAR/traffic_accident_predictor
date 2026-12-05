@@ -5,11 +5,8 @@ import joblib
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, Optional
-import warnings
 import lightgbm as lgb
 from sklearn.linear_model import PoissonRegressor
-
-warnings.filterwarnings("ignore", message=".*eval_set.*")
 
 from models.feature_store import load_training_data, FEATURE_COLUMNS, TARGET_COLUMNS
 from models.evaluate import (
@@ -70,6 +67,25 @@ def train_lightgbm_poisson(
     return model
 
 
+def predict_with_offset(
+    model: Any,
+    model_type: str,
+    X: pd.DataFrame,
+    init_score: np.ndarray,
+) -> np.ndarray:
+    """
+    Predicts expected Poisson counts while explicitly applying the log-exposure offset.
+    LGBMRegressor.predict(X, init_score=...) silently ignores init_score in LightGBM's
+    sklearn wrapper, so we reconstruct exp(raw_score + init_score) directly.
+    """
+    if model_type == "lightgbm":
+        raw_margin = model.predict(X, raw_score=True)
+        return np.clip(np.exp(raw_margin + init_score), 0.0, None)
+    if model_type == "glm":
+        return np.clip(model.predict(X) * np.exp(init_score), 0.0, None)
+    raise ValueError(f"Unknown model_type '{model_type}'. Choose 'lightgbm' or 'glm'.")
+
+
 def train_glm_poisson(
     X_train: pd.DataFrame,
     y_train: pd.Series,
@@ -107,6 +123,7 @@ def run_training(
     print(f"Total rows: {len(df_all)} across {len(unique_dates)} dates: {unique_dates[0]} to {unique_dates[-1]}")
 
     if len(unique_dates) <= val_days:
+        cutoff = unique_dates[0]
         train_mask = pd.Series(True, index=df_all.index)
         val_mask = train_mask
         print("Note: Small date range detected; evaluating on full set.")
@@ -125,20 +142,19 @@ def run_training(
 
     print(f"Training set: {len(X_train)} samples | Validation set: {len(X_val)} samples")
 
+    mean_exp_train = float(np.mean(exp_train.values))
+    init_score_val = exp_val.values - mean_exp_train
+
     if model_type == "lightgbm":
         model = train_lightgbm_poisson(
             X_train, y_train, exp_train, X_val, y_val, exp_val
         )
-        init_score_val = exp_val.values - np.mean(exp_train.values)
-        y_pred = model.predict(X_val, init_score=init_score_val)
     elif model_type == "glm":
         model = train_glm_poisson(X_train, y_train, exp_train)
-        y_pred = model.predict(X_val)
     else:
         raise ValueError(f"Unknown model_type '{model_type}'. Choose 'lightgbm' or 'glm'.")
 
-    # Enforce non-negativity
-    y_pred = np.clip(y_pred, 0.0, None)
+    y_pred = predict_with_offset(model, model_type, X_val, init_score_val)
 
     # Evaluation
     metrics = compute_numerical_metrics(y_val.values, y_pred)
@@ -147,6 +163,45 @@ def run_training(
     y_pred_tiers = map_to_risk_tiers(y_pred, df_all.loc[val_mask, "county_code"], thresholds)
     clf_metrics = compute_risk_classification_metrics(y_true_tiers, y_pred_tiers)
     metrics.update(clf_metrics)
+
+    # Historical Predicted vs. Observed Track Record across all collected dates
+    init_score_all = df_all["exposure"].values - mean_exp_train
+    df_history = df_all[["incident_date", "county_name", "y"]].copy()
+    df_history["y_pred"] = predict_with_offset(model, model_type, df_all[FEATURE_COLUMNS], init_score_all)
+
+    daily_series = []
+    for d, grp in df_history.groupby("incident_date", sort=True):
+        pred_sum = float(grp["y_pred"].sum())
+        act_sum = float(grp["y"].sum())
+        band = 1.28 * float(np.sqrt(max(pred_sum, 0.01)))
+        daily_series.append({
+            "date": str(d)[:10],
+            "predicted_total": round(pred_sum, 2),
+            "actual_total": int(round(act_sum)),
+            "p10_total": round(max(0.0, pred_sum - band), 2),
+            "p90_total": round(pred_sum + band, 2),
+            "is_holdout": bool(d >= cutoff),
+        })
+
+    county_breakdown = []
+    for cname, grp in df_history.groupby("county_name"):
+        p_sum = float(grp["y_pred"].sum())
+        a_sum = float(grp["y"].sum())
+        mae_c = float(np.mean(np.abs(grp["y"].values - grp["y_pred"].values)))
+        county_breakdown.append({
+            "county_name": str(cname),
+            "predicted_sum": round(p_sum, 2),
+            "actual_sum": int(round(a_sum)),
+            "mae": round(mae_c, 3),
+        })
+    county_breakdown.sort(key=lambda r: (-r["actual_sum"], -r["predicted_sum"], r["county_name"]))
+
+    validation_history = {
+        "evaluated_days": int(len(unique_dates)),
+        "target_benchmark_days": 30,
+        "daily_series": daily_series,
+        "county_breakdown": county_breakdown,
+    }
 
     print("\n--- Model Evaluation Results ---")
     for k, v in metrics.items():
@@ -161,7 +216,8 @@ def run_training(
         "feature_columns": FEATURE_COLUMNS,
         "thresholds": thresholds,
         "metrics": metrics,
-        "mean_exposure_train": float(np.mean(exp_train.values)),
+        "validation_history": validation_history,
+        "mean_exposure_train": mean_exp_train,
     }
     joblib.dump(bundle, artifact_path)
     print(f"\nSaved model artifact bundle to: {artifact_path}")

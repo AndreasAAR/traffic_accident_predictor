@@ -8,7 +8,7 @@ import pandas as pd
 from typing import Dict, Any, Optional
 
 from models.feature_store import load_forecast_features, FEATURE_COLUMNS
-from models.evaluate import map_to_risk_tiers
+from models.train_predictor import predict_with_offset
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_MODEL_PATH = os.path.join(REPO_ROOT, "data", "models", "lightgbm_traffic_accidents.joblib")
@@ -58,6 +58,51 @@ def update_online_calibration(
     return new_alpha
 
 
+def build_calm_weather_features(X_df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Returns a counterfactual copy of X_df preserving calendar and spatial coordinates
+    while setting meteorological and 24h lag features to calm, dry reference conditions.
+    """
+    X_calm = X_df.copy()
+    calm_defaults = {
+        "avg_temperature_c": 10.0,
+        "min_temperature_c": 7.0,
+        "max_temperature_c": 13.0,
+        "total_precipitation_mm": 0.0,
+        "max_wind_speed_ms": 3.0,
+        "max_wind_gust_ms": 6.0,
+        "avg_relative_humidity_pct": 65.0,
+        "min_visibility_km": 25.0,
+        "freezing_precip_hours": 0,
+        "wind_gust_hazard_hours": 0,
+        "near_freezing_humidity_hours": 0,
+        "is_freezing_transition": 0,
+        "road_ice_risk_index": 0.0,
+        "is_heavy_snow_alert": 0,
+        "is_high_wind_alert": 0,
+        "is_low_visibility_alert": 0,
+        "prev_day_temp_c": 10.0,
+        "temp_change_24h": 0.0,
+        "prev_day_precip_mm": 0.0,
+        "is_ground_freeze_retention": 0,
+    }
+    for col, val in calm_defaults.items():
+        if col in X_calm.columns:
+            X_calm[col] = val
+    return X_calm
+
+
+def map_weather_effect_to_tier(pct: float) -> str:
+    """Maps weather-driven relative risk percentage to a consistent operational tier."""
+    if pct <= 5.0:
+        return "LOW"
+    if pct <= 20.0:
+        return "MODERATE"
+    if pct <= 40.0:
+        return "HIGH"
+    return "SEVERE"
+
+
 def run_inference(
     model_path: str = DEFAULT_MODEL_PATH,
     output_json: Optional[str] = DEFAULT_OUTPUT_JSON,
@@ -65,60 +110,59 @@ def run_inference(
 ) -> pd.DataFrame:
     """
     Executes forward 10-day batch risk scoring across all 21 Swedish counties,
-    incorporating empirical STRADA baselines and online adaptive calibration.
+    computing a calm-weather counterfactual baseline to isolate weather-driven risk lift.
     """
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Model bundle not found at {model_path}. Train model first.")
 
     bundle = joblib.load(model_path)
     model = bundle["model"]
-    thresholds = bundle.get("thresholds", {})
+    model_type = bundle.get("model_type", "lightgbm")
     mean_exp_train = bundle.get("mean_exposure_train", 0.0)
     target = bundle.get("target", "traffic_accidents")
 
-    print(f"Loaded {bundle.get('model_type', 'model')} for target '{target}'")
+    print(f"Loaded {model_type} for target '{target}'")
     X_forecast, exposure_offset, meta = load_forecast_features()
 
-    # Inference with exposure offset
+    # Inference with exposure offset + calm-weather counterfactual
     init_score = exposure_offset.values - mean_exp_train
-    if hasattr(model, "predict"):
-        try:
-            raw_preds = model.predict(X_forecast, init_score=init_score)
-        except TypeError:
-            raw_preds = model.predict(X_forecast)
-    else:
-        raise ValueError("Loaded model does not have a predict method.")
+    raw_preds = predict_with_offset(model, model_type, X_forecast, init_score)
+    calm_raw_preds = predict_with_offset(
+        model, model_type, build_calm_weather_features(X_forecast), init_score
+    )
 
-    raw_preds = np.clip(raw_preds, 0.0, None)
-
-    # Apply adaptive calibration multipliers if enabled
+    # Apply adaptive calibration multipliers consistently to forecast and calm baseline
     calibrations = load_online_calibration() if enable_calibration else {}
     calib_multipliers = np.array([
         calibrations.get(str(c), 1.0) for c in meta["county_code"]
     ])
-    final_preds = np.round(raw_preds * calib_multipliers, 2)
+    final_preds = raw_preds * calib_multipliers
+    calm_final_preds = calm_raw_preds * calib_multipliers
 
-    tiers = map_to_risk_tiers(final_preds, meta["county_code"], thresholds)
+    # Unrounded ratio avoids quantization noise on low-count counties
+    ratios = raw_preds / np.clip(calm_raw_preds, 1e-4, None)
+    weather_effect_pct = np.round((ratios - 1.0) * 100.0, 1)
+    tiers = [map_weather_effect_to_tier(float(pct)) for pct in weather_effect_pct]
 
     results = meta.copy()
     results["raw_predicted_incidents"] = np.round(raw_preds, 2)
     results["calibration_multiplier"] = np.round(calib_multipliers, 2)
-    results["predicted_incidents"] = final_preds
+    results["predicted_incidents"] = np.round(final_preds, 2)
+    results["calm_weather_baseline"] = np.round(calm_final_preds, 2)
+    results["daily_baseline"] = results["calm_weather_baseline"]
+    results["relative_risk_ratio"] = np.round(ratios, 2)
+    results["weather_effect_pct"] = weather_effect_pct
+    results["risk_pct_change"] = weather_effect_pct
     results["risk_tier"] = tiers
     results["target"] = target
 
-    # STRADA 19-Year Baseline Comparison & Relative Risk Multipliers
-    daily_base = results["daily_baseline_rate"].values.astype(float)
-    results["daily_baseline"] = np.round(daily_base, 2)
-    risk_ratios = np.round(final_preds / np.clip(daily_base, 0.05, None), 2)
-    results["relative_risk_ratio"] = risk_ratios
-    results["risk_pct_change"] = np.round((risk_ratios - 1.0) * 100.0, 1)
-
     # Weather preview fields for UI cards and map popups
     results["avg_temp_c"] = X_forecast["avg_temperature_c"].values
+    results["min_temp_c"] = X_forecast["min_temperature_c"].values
     results["precip_mm"] = X_forecast["total_precipitation_mm"].values
     results["wind_gust_ms"] = X_forecast["max_wind_gust_ms"].values
     results["halka_transition"] = X_forecast["is_freezing_transition"].values
+    results["road_ice_risk_index"] = X_forecast["road_ice_risk_index"].values
     results["prev_day_temp_c"] = X_forecast["prev_day_temp_c"].values
     results["temp_change_24h"] = X_forecast["temp_change_24h"].values
 
@@ -127,6 +171,8 @@ def run_inference(
         payload = {
             "model_target": target,
             "generated_at": pd.Timestamp.now().isoformat(),
+            "metrics": bundle.get("metrics", {}),
+            "track_record": bundle.get("validation_history", {}),
             "predictions": results.to_dict(orient="records"),
         }
         with open(output_json, "w", encoding="utf-8") as f:

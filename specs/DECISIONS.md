@@ -142,6 +142,18 @@ This document tracks significant architectural decisions, constraints, trade-off
   * **24/7 Cloud Reliability at Zero Local Cost:** Eliminates gaps when the local machine is powered off while preserving zero background daemon footprint on the workstation.
   * **Serialized Git Persistence:** Using a shared concurrency group (`cancel-in-progress: false`) with `git pull --rebase` prevents binary merge conflicts on `data/ingestion_metadata.db` when 2-hour and 3-hour schedules coincide.
 
+---
+
+## ADR-012: Superseding STRADA in Horizon A, Fixing LightGBM Exposure Offsets, and Calm-Weather UI Redesign
+* **Date:** 2026-12-05
+* **Status:** Accepted (supersedes ADR-008 & ADR-009 for the Horizon A tactical predictor and web UI)
+* **Context:** Dividing Polisen daily predictions (`~0.2–1.3/day`) by STRADA hospital casualty averages (`~0.3–26.8/day`) produced misleading `-99%` UI comparisons, while STRADA's summer-peaking injury construct conflicted with winter-peaking police dispatches. Simultaneously, `LGBMRegressor.predict(X, init_score=...)` silently ignored `init_score` in LightGBM's sklearn wrapper, erasing vehicle exposure scaling at validation and inference time.
+* **Decision:**
+  1. Permanently exclude STRADA (`daily_baseline_rate`, `seasonal_multiplier`) from Horizon A feature metadata (`models/feature_store.py`), `models/inference.py`, and the static web UI (`docs/index.html`), while retaining `mart_strada_monthly_kpis` strictly for Horizon B macro reporting in Streamlit.
+  2. Compute Poisson predictions via `predict_with_offset()` (`np.exp(model.predict(X, raw_score=True) + init_score)`) so `log_registered_vehicles` properly scales every county.
+  3. Score each forecast row against a calm, dry counterfactual (`build_calm_weather_features()`) to express pure weather effect as a percentage (`weather_effect_pct`), and rebuild `docs/index.html` using `MyWebpage`'s Pokédex editorial tokens, automatic OS light/night mode + CartoDB tile switching, `?embed=1` iframe support, and a dedicated Forecast vs. Actual Track Record tab.
+
+
 
 
 
