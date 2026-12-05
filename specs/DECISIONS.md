@@ -85,3 +85,63 @@ This document tracks significant architectural decisions, constraints, trade-off
   2. **Tier 2 (Scoped Module READMEs):** Each functional directory (`ingestion/`, `dbt_project/`, `models/`, `mlops/`, `scripts/`, `visualization/`, and `data/*/`) maintains a scoped `README.md` or `metadata.md` holding isolated configuration, command cheatsheets, and deep technical context.
 * **Rationale & Trade-offs:**
   * Prevents overhead documents from exceeding scanning limits while preserving rich context exactly where the work happens.
+
+---
+
+## ADR-008: 19-Year STRADA Monthly Baseline Prior & Online Residual Calibration
+* **Date:** 2026-10-20
+* **Status:** Accepted
+* **Context:** The live Polisen event stream provides real-time event alerts but lacks long historical depth, making it difficult for the ML model to learn regional macro-seasonality and baseline accident frequencies from scratch without over-fitting to short-term data.
+* **Decision:**
+  1. Extract a 19-year monthly aggregated accident baseline (2007–2025+) from Trafikanalys/STRADA (`dbt_project/seeds/county_monthly_baseline.csv`).
+  2. Join `daily_baseline_rate` and `seasonal_multiplier` into both daily training marts and forward 10-day forecast marts via dbt.
+  3. Formulate the prediction task as learning weather risk multipliers around the historical baseline rather than unanchored raw dispatch counts.
+  4. Implement an online sequential Bayesian/EMA calibration loop (`update_online_calibration`) that scales regional predictions ($\alpha_i \in [0.5, 2.0]$) in response to live daily dispatch residuals without requiring full model retraining.
+* **Rationale & Trade-offs:**
+  * **Bayesian Prior Strength:** Anchors sparse short-term dispatches against 19 years of verified Swedish road safety data, preventing regional bias.
+  * **Instant User Interpretability:** Users can view both expected incidents and relative risk multipliers ($\hat{y} / y_{\text{base}}$) showing $+/-$ % risk compared to a normal month.
+
+---
+
+## ADR-009: Phased Evaluation of STRADA Macro Features in Dispatch Models (Initial Ablation & 90-Day Review Gate)
+* **Date:** 2026-10-20
+* **Status:** Proposed / Review Gate Pending (~90 Days)
+* **Context:** An ablation study tested whether including STRADA macro baseline features (`daily_baseline_rate`, `seasonal_multiplier`) directly inside the LightGBM input feature matrix improves or hinders prediction of short-term police incident dispatches.
+* **Initial Findings (6-Day Initial Sample):**
+  * Excluding STRADA from direct tree inputs reduced Poisson deviance from `0.5379` to `0.5042` (-6.3%) and RMSE from `0.2856` to `0.2608` (-8.7%).
+  * Root Cause: High numerical variance and scale asymmetry (STRADA hospital casualty counts reach 24/day while daily police dispatches are 0–3/day) caused the decision trees to prioritize macro baseline splits (200 splits), shadowing subtle real-time meteorological signals (`near_freezing_humidity_hours`, `avg_relative_humidity_pct`).
+* **Decision:**
+  1. Do not prematurely discard the features based on an underpowered 6-day sample.
+  2. Maintain STRADA features in the lakehouse data marts (`mart_county_risk_daily`, `mart_forecast_10d_features`) and keep them actively serving as the user-facing baseline denominator ($\hat{y} / y_{\text{base}}$) and Tab 2 macro KPI product.
+  3. Schedule a formal **90-Day Review Gate (Q1 2027)** to re-run the ablation study across a full 3-month sample of winter weather dispatches (~1,890 county-days) before permanently locking the feature contract.
+
+---
+
+## ADR-010: Static UI Showcase Duplication & Multi-Project Web Adapter
+* **Date:** 2026-10-20
+* **Status:** Accepted
+* **Context:** Recruiters evaluate projects in seconds and will not wait for sleeping server containers (Streamlit Cloud/Render) to cold-boot. Furthermore, the author maintains multiple independent data engineering repositories (e.g. Traffic Predictor, Azure DevOps FeedContracts Orchestrator) that must be aggregated into an umbrella GitHub Pages portfolio portal (`username.github.io`).
+* **Decision:**
+  1. Maintain `visualization/app.py` for local simulation, active feature inspection, and emergency decision support prototyping.
+  2. Build a duplicate client-side Single-Page Application (SPA) in `docs/index.html` with vanilla JavaScript/Leaflet.js/Chart.js consuming pre-rendered JSON outputs (`data/predictions/forecast_risk_latest.json`).
+  3. Define a standard `docs/manifest.json` contract metadata file allowing the central portfolio hub (`username.github.io`) to discover, embed, and showcase this project dynamically without manual cross-repo copying.
+* **Rationale & Trade-offs:**
+  * **Sub-Second Load Times:** 100% static hosting on GitHub Pages eliminates container cold-boots and hosting fees.
+  * **Decoupled Autonomy:** Models can be trained on any local laptop and pushed to Git; the static UI updates automatically via git pre-push/CI.
+
+---
+
+## ADR-011: Transferring Local Scheduled Fetchers to GitHub Actions Workflows
+* **Date:** 2026-10-28
+* **Status:** Accepted
+* **Context:** Running `PolisenDataFetcher` (every 2 hours) and `SMHIForecastFetcher` (every 3 hours) via local Windows Task Scheduler required the developer laptop to be powered on and awake to avoid sliding-window gaps in Polisen events or missed SMHI `snow1g` forecast runs.
+* **Decision:**
+  1. Stop and unregister the local Windows Scheduled Tasks (`PolisenDataFetcher`, `SMHIForecastFetcher`, `Polisen Ingestion Daemon`) via [`scripts/unregister_local_tasks.ps1`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/unregister_local_tasks.ps1).
+  2. Transfer recurring ingestion to GitHub Actions workflows ([`.github/workflows/polisen_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/polisen_fetcher.yml) on `0 */2 * * *` and [`.github/workflows/smhi_forecast_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/smhi_forecast_fetcher.yml) on `0 */3 * * *`) sharing a serialized `lakehouse-data-ingestion` concurrency group.
+* **Rationale & Trade-offs:**
+  * **24/7 Cloud Reliability at Zero Local Cost:** Eliminates gaps when the local machine is powered off while preserving zero background daemon footprint on the workstation.
+  * **Serialized Git Persistence:** Using a shared concurrency group (`cancel-in-progress: false`) with `git pull --rebase` prevents binary merge conflicts on `data/ingestion_metadata.db` when 2-hour and 3-hour schedules coincide.
+
+
+
+

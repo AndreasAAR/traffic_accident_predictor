@@ -110,6 +110,14 @@ def fetch_historical_accidents(output_dir="data/trafikanalys", excel_url=DEFAULT
             df.to_json(output_file, orient='records', force_ascii=False, indent=2)
             saved_files.append(output_file)
             
+        # If Lan_Manad_PplusS was produced, process continuous monthly time-series
+        manad_files = [f for f in saved_files if "Lan_Manad_PplusS" in f]
+        if manad_files:
+            try:
+                process_monthly_strada_dataset(input_file_or_dir=manad_files[0])
+            except Exception as pe:
+                print(f"Warning: Could not process continuous monthly STRADA parquet: {pe}")
+
         log_fetch(
             source_name=SOURCE_NAME,
             status="SUCCESS",
@@ -126,8 +134,115 @@ def fetch_historical_accidents(output_dir="data/trafikanalys", excel_url=DEFAULT
         )
         raise e
 
+
+def process_monthly_strada_dataset(
+    input_file_or_dir: str = "data/trafikanalys",
+    centroids_csv: str = "dbt_project/seeds/county_centroids.csv",
+    output_parquet: str = "data/trafikanalys/strada_monthly_accidents.parquet",
+    output_baseline_csv: str = "dbt_project/seeds/county_monthly_baseline.csv",
+) -> pd.DataFrame:
+    """
+    Transforms multi-year raw STRADA monthly matrices (Lan_Manad_PplusS) into a
+    tidy continuous time-series table and saves it as a Parquet dataset.
+    Also recalibrates the historical monthly baseline seed dynamically.
+    """
+    import glob
+    import re
+
+    if os.path.isdir(input_file_or_dir):
+        files = glob.glob(os.path.join(input_file_or_dir, "Lan_Manad_PplusS_*.json"))
+        if not files:
+            raise FileNotFoundError(f"No Lan_Manad_PplusS_*.json found in {input_file_or_dir}")
+        target_json = sorted(files)[-1]
+    else:
+        target_json = input_file_or_dir
+
+    if not os.path.exists(centroids_csv):
+        raise FileNotFoundError(f"Centroids CSV not found at {centroids_csv}")
+
+    centroids = pd.read_csv(centroids_csv)
+    county_map = {row["county_name"].lower().strip(): row["county_code"] for _, row in centroids.iterrows()}
+
+    with open(target_json, "r", encoding="utf-8") as f:
+        raw = json.load(f)
+
+    records = []
+    for r in raw:
+        c_raw = r.get("Sammanvägd skadegrad_Län")
+        if not c_raw:
+            continue
+        c_clean = re.sub(r"([ ]+län|[ ]+ln|s[ ]+län)$", "", str(c_raw), flags=re.IGNORECASE).strip()
+        c_match = next((name for name in county_map if name in c_clean.lower() or c_clean.lower() in name), None)
+        if not c_match:
+            continue
+
+        code = county_map[c_match]
+        year = r.get("Allvarligt skadad (ISS 9-)_År") or r.get("Måttligt skadad (ISS 4-8)_År") or r.get("Lindrigt skadad (ISS 1-3)_År")
+        if not year or not str(year).replace(".0", "").isdigit():
+            continue
+        year_int = int(str(year).replace(".0", ""))
+
+        for m in range(1, 13):
+            sev = float(r.get(f"Allvarligt skadad (ISS 9-)_{float(m)}") or 0.0)
+            mod = float(r.get(f"Måttligt skadad (ISS 4-8)_{float(m)}") or 0.0)
+            lgt = float(r.get(f"Lindrigt skadad (ISS 1-3)_{float(m)}") or 0.0)
+            tot = sev + mod + lgt
+            records.append({
+                "county_code": code,
+                "county_name": c_match.title(),
+                "year": year_int,
+                "month": m,
+                "year_month": f"{year_int}-{m:02d}",
+                "severe_injuries": sev,
+                "moderate_injuries": mod,
+                "light_injuries": lgt,
+                "total_casualties": tot,
+            })
+
+    if not records:
+        raise ValueError(f"No valid monthly records parsed from {target_json}")
+
+    df = pd.DataFrame(records)
+    df = df.sort_values(["county_code", "year", "month"]).reset_index(drop=True)
+
+    # Save continuous monthly time series to Parquet
+    os.makedirs(os.path.dirname(output_parquet), exist_ok=True)
+    df.to_parquet(output_parquet, index=False, engine="pyarrow", compression="zstd")
+    print(f"Saved {len(df)} continuous monthly records to: {output_parquet}")
+
+    # Synchronize baseline seed dynamically
+    if output_baseline_csv:
+        monthly = df.groupby(["county_code", "month"])["total_casualties"].mean().reset_index()
+        annual = monthly.groupby("county_code")["total_casualties"].sum().reset_index().rename(columns={"total_casualties": "annual_count"})
+        annual["overall_daily_baseline"] = annual["annual_count"] / 365.25
+
+        merged = pd.merge(monthly, annual, on="county_code")
+        merged["daily_baseline_rate"] = (merged["total_casualties"] / 30.4375).round(3)
+        merged["seasonal_multiplier"] = (merged["daily_baseline_rate"] / merged["overall_daily_baseline"]).round(3)
+        merged["monthly_incident_mean"] = merged["total_casualties"].round(1)
+
+        out = pd.merge(merged, centroids[["county_code", "county_name"]], on="county_code")
+        out = out[["county_code", "county_name", "month", "monthly_incident_mean", "daily_baseline_rate", "seasonal_multiplier"]]
+        out = out.sort_values(["county_code", "month"])
+        os.makedirs(os.path.dirname(output_baseline_csv), exist_ok=True)
+        out.to_csv(output_baseline_csv, index=False)
+        print(f"Updated dynamic monthly baseline seed at: {output_baseline_csv}")
+
+    return df
+
+
 if __name__ == "__main__":
-    excel_file, json_files = fetch_historical_accidents()
-    print(f"Successfully saved raw Excel to {excel_file}")
-    for f in json_files:
-        print(f"Saved parsed table: {f}")
+    import argparse
+    parser = argparse.ArgumentParser(description="Fetch or Process Monthly STRADA Accidents")
+    parser.add_argument("--process-only", action="store_true", help="Only process existing JSON into Parquet/baseline")
+    args = parser.parse_args()
+
+    if args.process_only:
+        df_proc = process_monthly_strada_dataset()
+        print(f"Successfully processed {len(df_proc)} records. Year range: {df_proc['year'].min()} to {df_proc['year'].max()}")
+    else:
+        excel_file, json_files = fetch_historical_accidents()
+        print(f"Successfully saved raw Excel to {excel_file}")
+        for f in json_files:
+            print(f"Saved parsed table: {f}")
+

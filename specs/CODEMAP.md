@@ -4,6 +4,7 @@
 
 ```
 weather_traffic_incident_prediction_sweden/
+├── .github/workflows/   # GitHub Actions scheduled ingestion workflows (Polisen 2h, SMHI 3h)
 ├── specs/               # High-level architecture, roadmap, codemap, ADRs, and guidelines
 ├── data/                # Lakehouse storage (partitioned Parquet/JSON) & ingestion_metadata.db
 │   ├── polisen/         # Polisen sliding window snapshots + metadata.json / metadata.md
@@ -17,7 +18,9 @@ weather_traffic_incident_prediction_sweden/
 ├── models/              # LightGBM Poisson models, feature store assembly, SHAP sentinels
 ├── mlops/               # MLflow SQLite registry, Pydantic schemas, Evidently drift tracking
 ├── scripts/             # Daily pipeline runner and OS Task Scheduler deployment scripts
-├── visualization/       # Streamlit 10-day risk dashboard & Folium static HTML exporter
+├── scripts/             # Daily pipeline runner and local task unregister/setup scripts
+├── visualization/       # Streamlit 10-day risk dashboard & static Leaflet Executive Showcase exporter
+├── docs/                # Standalone GitHub Pages pre-rendered showcase, manifest.json, and PORTFOLIO_INTEGRATION.md
 └── tests/               # Pytest suite with isolated test DB fixtures & SQLite audit reporter
 ```
 
@@ -48,10 +51,44 @@ weather_traffic_incident_prediction_sweden/
 * [`ingestion/viltolyckor_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/viltolyckor_fetcher.py) & [`ingestion/trafikanalys_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/trafikanalys_fetcher.py):
   * Ingests historical wildlife collision records and active vehicle fleet counts.
 
-### Database & Audit Layer (`data/ingestion_metadata.db`)
-* `fetch_logs`: Schema `(id, source_name, fetch_timestamp, status, records_fetched, error_message, duration_sec)`.
-* `test_runs`: Schema `(id, timestamp, duration_sec, total_tests, passed, failed, skipped, error_count, failed_node_ids)`.
-* `source_configs`: Schema `(source_name, interval_hours, max_age_hours, last_updated)`.
+### Database, Lakehouse & Transformation Layer (`dbt_project/`, `data/`)
+* `data/lakehouse.duckdb`: In-process analytical DuckDB database reading Parquet and JSON partitions.
+* [`dbt_project/seeds/county_centroids.csv`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/seeds/county_centroids.csv): Spatial baseline seed mapping 21 Swedish counties, capitals, coordinates, and police regions.
+* `dbt_project/models/staging/`:
+  * `stg_polisen_events.sql`: Cleansed, deduplicated police dispatches categorized into traffic accidents/hazards.
+  * `stg_smhi_forecasts.sql`: Unnested hourly weather parameters from 10-day `snow1g` forecasts with lead-time calculation.
+  * `stg_viltolyckor.sql`: Historical wildlife accident records (~395,000 rows) normalized to county centroids.
+  * `stg_vehicle_exposure.sql`: Vehicle registration exposure offset (`log_registered_vehicles`).
+  * `stg_strada_monthly_accidents.sql`: Official STRADA multi-year monthly casualty matrix (2007–2025+) unnested and typed.
+* `dbt_project/models/intermediate/`:
+  * `int_county_weather_incidents.sql`: Spatio-temporal joins matching daily aggregated weather with incident counts.
+  * `int_county_monthly_baseline.sql`: Dynamically calculates 19-year monthly baseline means, daily baseline rates, and seasonal multipliers from continuous STRADA lakehouse data.
+* `dbt_project/models/marts/`:
+  * `mart_strada_monthly_kpis.sql`: Continuous official road casualty macro KPIs with YoY growth, 12-month trailing sums, and vehicle-normalized rates.
+  * `mart_county_risk_daily.sql`: Primary training feature store table with calendar, dynamic STRADA baseline prior, non-linear weather risk indicators, and exposure offsets.
+  * `mart_forecast_10d_features.sql`: Forward-looking 10-day inference feature matrix joined with dynamic STRADA baseline prior.
+* `data/ingestion_metadata.db`:
+  * `fetch_logs`: Schema `(id, source_name, fetch_timestamp, status, records_fetched, error_message, duration_sec)`.
+  * `test_runs`: Schema `(id, timestamp, duration_sec, total_tests, passed, failed, skipped, error_count, failed_node_ids)`.
+  * `source_configs`: Schema `(source_name, interval_hours, max_age_hours, last_updated)`.
+
+### Predictive Modeling Subsystem (`models/`)
+*Scoped documentation:* [`models/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md)
+* [`models/feature_store.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/feature_store.py):
+  * `load_training_data(target)`: Extracts feature matrix $X$, target series $y$, and log-exposure offset from DuckDB marts.
+  * `load_forecast_features()`: Extracts forward 10-day NWP features for forward inference.
+* [`models/evaluate.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/evaluate.py):
+  * `poisson_deviance(y_true, y_pred)`: Evaluates Poisson loss deviance.
+  * `compute_numerical_metrics(y_true, y_pred)`: Computes deviance, RMSE, and MAE.
+  * `compute_county_empirical_thresholds(y_history, county_codes)`: Calculates local percentiles ($P_{50}, P_{75}, P_{90}$).
+  * `map_to_risk_tiers(y_values, county_codes, thresholds)`: Maps predictions to LOW, MODERATE, HIGH, SEVERE tiers.
+  * `compute_risk_classification_metrics(y_true, y_pred)`: Computes Macro-F1 and Severe Risk Recall.
+* [`models/train_predictor.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/train_predictor.py):
+  * `train_lightgbm_poisson()`: Fits LightGBM Poisson regressor with exposure offsets and time-series validation.
+  * `train_glm_poisson()`: Fits Poisson GLM baseline.
+  * `run_training(target, model_type)`: Executes end-to-end training and artifact serialization.
+* [`models/inference.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/inference.py):
+  * `run_inference(model_path, output_json)`: Scores forward 10-day batch forecasts across all 21 counties into JSON.
 
 ### Tests Subsystem (`tests/`)
 * [`tests/conftest.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/conftest.py):
@@ -59,16 +96,6 @@ weather_traffic_incident_prediction_sweden/
   * `pytest_sessionfinish`: Hook recording test suite execution metrics directly into `test_runs`.
 * [`tests/log_reporter.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/log_reporter.py):
   * CLI tool (`python -m tests.log_reporter`) displaying historical test runs and regression nodes.
-
-### Planned Modules & Components
-* **`scripts/run_daily_pipeline.py`** ([`scripts/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/README.md)):
-  * Central task runner coordinating missing-day catch-up, ingestion, dbt models, inference, and drift evaluation.
-* **`models/feature_store.py` & `models/train_predictor.py`** ([`models/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md)):
-  * Feature matrix construction at the 21 County Centroids, LightGBM Poisson model fitting, MLflow logging.
-* **`models/leakage_sentinel.py`** ([`models/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md)):
-  * SHAP-based feature attribution gate enforcing the $<65\%$ contribution ceiling.
-* **`visualization/app.py` & `export_static_map.py`** ([`visualization/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/README.md)):
-  * Interactive Streamlit map dashboard and static Folium HTML export for GitHub Pages.
 
 ---
 
@@ -78,12 +105,20 @@ Every implementation file is matched with dedicated fast-running unit tests:
 
 | Source File | Test File | Test Focus & Verification |
 | :--- | :--- | :--- |
-| [`ingestion/polisen_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_fetcher.py) | [`tests/test_polisen_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_polisen_fetcher.py) | API parsing, sliding window deduplication, Parquet output. |
+| [`ingestion/polisen_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_fetcher.py) | [`tests/test_polisen_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_polisen_fetcher.py) | API parsing, sliding window deduplication, integer ID normalization. |
+| [`ingestion/polisen_article_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_article_fetcher.py) | [`tests/test_polisen_article_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_polisen_article_fetcher.py) | Full editorial article text extraction, domain signal parsing, cached deduplication. |
+| [`ingestion/polisen_summary_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_summary_fetcher.py) | [`tests/test_polisen_summary_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_polisen_summary_fetcher.py) | Unbundling regional summary events, backward compatibility routing. |
 | [`ingestion/smhi_forecast_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/smhi_forecast_fetcher.py) | [`tests/test_smhi_forecast_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_smhi_forecast_fetcher.py) | `snow1g` v1 parameter parsing, gzip hashing, unchanged skip logic. |
 | [`ingestion/source_registry.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/source_registry.py) | [`tests/test_source_registry.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_source_registry.py) | Schema validation, freshness checks, missing file handling. |
 | [`ingestion/scb_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/scb_fetcher.py) | [`tests/test_scb_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_scb_fetcher.py) | SCB PxWebApi payload parsing, county code normalization. |
 | [`ingestion/historical_accidents_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/historical_accidents_fetcher.py) | [`tests/test_historical_accidents_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_historical_accidents_fetcher.py) | Historical log parsing and batch extraction. |
 | [`ingestion/db_logger.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/db_logger.py) | [`tests/test_historical_accidents_logging.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_historical_accidents_logging.py) | SQLite transaction integrity, duration recording, schema creation. |
+| [`ingestion/viltolyckor_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/viltolyckor_fetcher.py) | [`tests/test_viltolyckor_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_viltolyckor_fetcher.py) | ZSTD Parquet conversion, deduplicated globbing, DuckDB scan verification. |
+| [`models/feature_store.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/feature_store.py) | [`tests/test_feature_store.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_feature_store.py) | Loading training and forward 10-day feature matrices from DuckDB marts. |
+| [`models/evaluate.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/evaluate.py) | [`tests/test_evaluate.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_evaluate.py) | Poisson deviance, RMSE/MAE metrics, empirical risk tiering, F1/recall. |
+| [`models/train_predictor.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/train_predictor.py) & [`models/inference.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/inference.py) | [`tests/test_predictor.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_predictor.py) | Walk-forward LightGBM Poisson fitting, non-negative prediction, STRADA baseline multipliers, online residual calibration. |
+| [`visualization/export_static_map.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/export_static_map.py) | [`tests/test_visualization.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_visualization.py) | Standalone Leaflet Executive Showcase HTML generation, date scrubber, dynamic KPI cards, manifest.json contract export. |
+| [`.github/workflows/polisen_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/polisen_fetcher.yml) & [`.github/workflows/smhi_forecast_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/smhi_forecast_fetcher.yml) | [`tests/test_github_workflows.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_github_workflows.py) | Scheduled GitHub Actions workflows (2h Polisen, 3h SMHI) with concurrency locking and local task cleanup verification. |
 | [`tests/conftest.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/conftest.py) | Automatic verification | Audits every pytest session finish to `data/ingestion_metadata.db`. |
 
 ---

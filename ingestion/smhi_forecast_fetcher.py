@@ -74,7 +74,10 @@ def _latest_saved_reference_time(output_dir):
         return None
 
 
-def fetch_forecasts(output_dir="data/smhi/forecasts", now=None):
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DEFAULT_OUTPUT_DIR = os.path.join(REPO_ROOT, "data", "smhi", "forecasts")
+
+def fetch_forecasts(output_dir=DEFAULT_OUTPUT_DIR, now=None):
     """
     Fetches the 10-day meteorological forecast (MetFcst) for the 21 Swedish counties and
     saves it as a timestamped, gzip-compressed snapshot (``forecasts_<UTC time>.json.gz``).

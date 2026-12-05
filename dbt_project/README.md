@@ -5,6 +5,13 @@ This directory contains the SQL transformation pipeline powered by **dbt-duckdb*
 
 DuckDB executes directly in-process against local Parquet and JSON files partitioned in `data/`, producing sub-second analytical execution on local hardware.
 
+## Module Documentation Hub
+* [`dbt_project/mission.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/mission.md) — Scope, transformation objectives, and database boundary.
+* [`dbt_project/ARCHITECTURE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/ARCHITECTURE.md) — 3-tier DAG (staging, intermediate, marts), DuckDB in-process engine.
+* [`dbt_project/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/CODEMAP.md) — Inventory of SQL models, seeds, and dbt CLI cheatsheet.
+* [`dbt_project/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/DECISIONS.md) — Architectural decisions (DuckDB over Trino, centroid standardization).
+* [`dbt_project/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/roadmap.md) — Model build milestones and upcoming mart implementations.
+
 ```
 data/ (Raw JSON/Parquet) 
        │

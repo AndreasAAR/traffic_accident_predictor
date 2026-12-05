@@ -1,0 +1,27 @@
+[
+  {
+    "parent_event_id": 654737,
+    "parent_event_name": "29 september 23.51, Räddningsinsats, Strömsund",
+    "event_type": "Räddningsinsats",
+    "event_datetime": "2026-09-30 0:00:12 +02:00",
+    "event_date": "2026-09-30",
+    "county_name": "Jämtlands län",
+    "gps": "63.171192,14.95918",
+    "url": "https://polisen.se/aktuellt/handelser/2026/september/29/29-september-23.51-raddningsinsats-stromsund/",
+    "title": "29 september 23.51, Räddningsinsats, Strömsund",
+    "preamble": "Broras, E45, Strömsund.",
+    "body_text": "",
+    "author": "Vakthavande befäl Petra Freudenthal/Presstalesperson",
+    "published_datetime": "2026-09-30T00:00:12",
+    "has_traffic_incident": false,
+    "has_injury": false,
+    "has_road_blockage": false,
+    "mentions_weather": false,
+    "viltolyckor_mentioned": 0,
+    "extracted_roads": [
+      "E45"
+    ],
+    "traffic_snippets": [],
+    "scraped_at": "2026-10-18T12:24:37.415327+00:00"
+  }
+]

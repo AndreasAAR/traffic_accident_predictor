@@ -48,3 +48,37 @@ def test_fetch_historical_accidents(mocker, mock_excel_response, tmp_path):
     
     skane = next(item for item in data if "Skåne" in item["Län"])
     assert skane["Antal olyckor"] == 3500
+
+
+def test_process_monthly_strada_dataset(tmp_path):
+    from ingestion.historical_accidents_fetcher import process_monthly_strada_dataset
+    
+    # Create sample raw json simulating Lan_Manad_PplusS
+    sample_json = [
+        {
+            "Sammanvägd skadegrad_Län": "Stockholms län",
+            "Allvarligt skadad (ISS 9-)_År": 2024,
+            "Allvarligt skadad (ISS 9-)_1.0": 10.0,
+            "Måttligt skadad (ISS 4-8)_1.0": 20.0,
+            "Lindrigt skadad (ISS 1-3)_1.0": 100.0,
+        }
+    ]
+    json_path = str(tmp_path / "Lan_Manad_PplusS_2024.json")
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(sample_json, f)
+        
+    out_parquet = str(tmp_path / "strada_monthly.parquet")
+    out_baseline = str(tmp_path / "baseline.csv")
+    
+    df = process_monthly_strada_dataset(
+        input_file_or_dir=json_path,
+        output_parquet=out_parquet,
+        output_baseline_csv=out_baseline,
+    )
+    assert not df.empty
+    assert os.path.exists(out_parquet)
+    assert os.path.exists(out_baseline)
+    assert "total_casualties" in df.columns
+    stockholm_row = df[(df["county_code"] == 1) & (df["month"] == 1)]
+    assert not stockholm_row.empty
+    assert stockholm_row.iloc[0]["total_casualties"] == 130.0

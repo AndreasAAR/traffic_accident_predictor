@@ -27,14 +27,15 @@ Start here for fast system orientation. Do not re-explore the codebase from scra
 ## 3. Two-Tier Documentation Architecture
 To prevent the overhead maps in `specs/` from becoming bloated and hard to scan:
 1. **Tier 1 (Overhead Maps in `specs/`):** Kept slim and focused on cross-cutting architecture, symbols, decisions, and roadmaps.
-2. **Tier 2 (Scoped Module READMEs):** Each functional directory maintains detailed, localized technical notes:
-   * [`ingestion/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/README.md) — Fetcher behaviors, deduplication logic, and Task Scheduler commands.
-   * [`dbt_project/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/README.md) — Staging/intermediate/mart schemas and dbt-duckdb execution commands.
-   * [`models/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md) — ML features, LightGBM parameters, and Poisson loss setup.
-   * [`mlops/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/README.md) — MLflow server config, SHAP leakage sentinels, and drift tracking.
-   * [`scripts/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/README.md) — Pipeline runner design, task scheduling, and PowerShell scripts.
-   * [`visualization/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/README.md) — Streamlit UI controls and Folium static HTML map export.
-   * `data/<source>/metadata.json` & `metadata.md` — Machine-readable SLA/freshness contracts and human-readable API quirks.
+2. **Tier 2 (Scoped Module Micro-Specs):** Each functional directory maintains its own localized micro-spec suite to keep `specs/` tidy while making individual modules easy to explore:
+   * `<module>/mission.md` — Scope, objectives, and domain boundaries.
+   * `<module>/ARCHITECTURE.md` — Detailed component blueprints and internal data flows.
+   * `<module>/CODEMAP.md` — Localized inventory of files, symbols, entry points, and test mappings.
+   * `<module>/DECISIONS.md` — Subsystem-specific Architectural Decision Records (ADRs).
+   * `<module>/roadmap.md` — Completed milestones and upcoming localized tasks.
+   * `<module>/README.md` — Local hub linking directly to all 5 micro-specs and key CLI commands.
+   * Scoped modules: [`ingestion/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/README.md), [`dbt_project/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/README.md), [`models/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md), [`mlops/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/README.md), [`scripts/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/README.md), [`visualization/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/README.md), and [`tests/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/README.md).
+   * Data source contracts: `data/<source>/metadata.json` & `metadata.md` — Machine-readable SLA/freshness contracts.
 
 ---
 

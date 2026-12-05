@@ -6,8 +6,17 @@
 param (
     [string]$TaskName = "SMHIForecastFetcher",
     [int]$IntervalHours = 3,
-    [string]$PythonExe = "python"
+    [string]$PythonExe = ""
 )
+
+if (-not $PythonExe -or $PythonExe -eq "python") {
+    $PythonCmd = (Get-Command python -ErrorAction SilentlyContinue)
+    if ($PythonCmd) {
+        $PythonExe = $PythonCmd.Source
+    } else {
+        $PythonExe = "python.exe"
+    }
+}
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $ScriptPath = Join-Path $RepoRoot "ingestion\smhi_forecast_fetcher.py"
@@ -35,6 +44,7 @@ Register-ScheduledTask `
     -Action $Action `
     -Trigger @($TriggerRepeat, $TriggerLogon) `
     -Settings $Settings `
+    -User $env:USERNAME `
     -Description "Fetches SMHI 10-day meteorological forecasts every $IntervalHours hours and archives timestamped snapshots." `
     -Force
 

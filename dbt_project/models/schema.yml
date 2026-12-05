@@ -1,0 +1,113 @@
+version: 2
+
+seeds:
+  - name: county_centroids
+    description: "Spatial baseline seed mapping 21 Swedish counties, coordinates, and police regions."
+    columns:
+      - name: county_code
+        tests:
+          - unique
+          - not_null
+      - name: county_name
+        tests:
+          - unique
+          - not_null
+
+  - name: county_monthly_baseline
+    description: "19-year STRADA historical monthly incident baselines and seasonal multipliers per county."
+    columns:
+      - name: county_code
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: daily_baseline_rate
+        tests:
+          - not_null
+
+models:
+  - name: stg_vehicle_exposure
+    description: "Registered passenger vehicle exposure denominators from Trafa / SCB."
+    columns:
+      - name: county_code
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('county_centroids')
+                field: county_code
+      - name: registered_passenger_cars
+        tests:
+          - not_null
+
+  - name: stg_polisen_events
+    description: "Deduplicated police incident dispatches categorized and mapped to county centroids."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_smhi_forecasts
+    description: "Unnested hourly weather parameters from SMHI snow1g forecast snapshots."
+    columns:
+      - name: forecast_time
+        tests:
+          - not_null
+      - name: county_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('county_centroids')
+                field: county_code
+
+  - name: stg_viltolyckor
+    description: "National wildlife accident records mapped to county centroids."
+    columns:
+      - name: accident_id
+        tests:
+          - not_null
+      - name: county_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('county_centroids')
+                field: county_code
+
+  - name: mart_county_risk_daily
+    description: "Historical daily county training feature store for LightGBM Poisson model."
+    columns:
+      - name: county_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('county_centroids')
+                field: county_code
+      - name: incident_date
+        tests:
+          - not_null
+      - name: count_traffic_accidents
+        tests:
+          - not_null
+      - name: count_wildlife_accidents
+        tests:
+          - not_null
+
+  - name: mart_forecast_10d_features
+    description: "10-day forward inference features for all 21 counties from latest SMHI model run."
+    columns:
+      - name: county_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('county_centroids')
+                field: county_code
+      - name: forecast_date
+        tests:
+          - not_null

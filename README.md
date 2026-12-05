@@ -19,7 +19,35 @@ This project aims to build an end-to-end data platform predicting traffic incide
 * **Architectural Decision Records (ADRs):** [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md)
 * **Development Guidelines & Maintenance:** [`specs/GUIDELINES.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/GUIDELINES.md)
 * **Project Roadmap:** [`specs/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/roadmap.md)
-* **Scoped Module Documentation:** Each subsystem directory maintains its own scoped reference ([`ingestion/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/README.md), [`dbt_project/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/README.md), [`models/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md), [`mlops/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/README.md), [`scripts/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/README.md), [`visualization/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/README.md)).
+* **Scoped Module Documentation:** Each subsystem directory maintains its own scoped documentation suite (`mission.md`, `ARCHITECTURE.md`, `CODEMAP.md`, `DECISIONS.md`, `roadmap.md`, `README.md`):
+  * [`ingestion/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/README.md) — Raw API fetchers, deduplication, and SQLite logging.
+  * [`dbt_project/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/README.md) — DuckDB ELT modeling, staging/intermediate/marts, and 21 centroid joins.
+  * [`models/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md) — LightGBM Poisson models, exposure offsets, risk tiers, and SHAP gates.
+  * [`mlops/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/README.md) — SQLite MLflow registry, Pydantic schemas, and Evidently drift tracking.
+  * [`scripts/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/README.md) — Pipeline runner design, Task Scheduler setups, and PowerShell scripts.
+  * [`visualization/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/README.md) — Streamlit UI controls and Folium static HTML map export.
+  * [`tests/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/README.md) — Pytest suite, offline mocks, and SQLite audit reporting.
+* **Webpage & Master Portfolio Guides:**
+  * [`docs/WEBPAGE_GUIDE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/WEBPAGE_GUIDE.md) — Briefing for the webpage repo: project goal, architecture, GitHub Pages deployment, and multi-repo embedding.
+  * [`docs/PORTFOLIO_INTEGRATION.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/PORTFOLIO_INTEGRATION.md) — Integration patterns, peeking instructions, and manifest contract specification.
+  * [`docs/manifest.json`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/manifest.json) — Machine-readable real-time project metrics, benchmarks, and forecast summary.
+  * Live Static Showcase: [`docs/index.html`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/index.html) (`https://andreasaar.github.io/traffic_accident_predictor/`)
+
+## Spatial Architecture & Regional KPI Framework
+
+All geospatial aggregation, meteorological forecasts, and incident predictions are standardized on **Sweden's 21 County Centroids** (regional capitals / administrative centers defined in [`dbt_project/seeds/county_centroids.csv`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/seeds/county_centroids.csv)):
+
+* **Why 21 County Centroids?**
+  * **Zero-Inflation Mitigation:** Fine-grained municipal data (290 *kommuner*) is >98% zero-incident days. County aggregation yields stable, non-zero count distributions ideal for Poisson modeling.
+  * **Compute & Lakehouse Feasibility:** Fetching SMHI point forecasts for 21 centroids takes seconds (~210 forecast rows/day) vs. 69,600 points for 290 municipalities, allowing instant local vectorized execution in DuckDB with zero server overhead.
+  * **Operational Fit:** Emergency dispatch (*Räddningstjänsten*, *Polismyndigheten*, *Ambulans*) coordinates mutual aid, patrol staging, and road maintenance alerts at county and regional command levels.
+  * **Climatic & Traffic Corridors:** County capitals coincide with primary transit hubs (E4, E6, E18, E20) and major SMHI observation stations, serving as reliable meteorological proxies for county-wide traffic.
+
+* **How KPIs Relate to Centroids:**
+  * **Expected Incident Count ($\hat{y}_{i,t}$):** Daily Poisson predictions per centroid, scaled by county vehicle exposure offsets ($\log(\text{Registered Passenger Cars}_i)$).
+  * **Localized Risk Tiers (🟢 🟡 🟠 🔴):** Calibrated against each centroid's own historical percentile distribution ($P_{50}, P_{75}, P_{90}$), ensuring warnings reflect true capacity stress rather than raw population differences.
+  * **Centroid-Anchored Hazard Indices:** Point forecasts evaluate black ice (*halka*), road ice index, snow accumulation rate, freezing rain, and wind gust hazards directly at the centroid coordinates.
+  * **Evaluation & Tracking KPIs:** Centroid-level Poisson deviance, out-of-time MAE/RMSE, and $\ge 24\text{h}$ severe spike recall tracked in SQLite/MLflow.
 
 ## Checklist of Tasks
 - [x] Context, Architecture Specs & Documentation Setup (`specs/`)
@@ -29,7 +57,7 @@ This project aims to build an end-to-end data platform predicting traffic incide
 - [x] Wildlife Accidents Ingestion (NVR historical & active datasets)
 - [x] SQLite Metadata Logging & Lineage Tracking (`data/ingestion_metadata.db`)
 - [x] Analytical & Anti-Leakage Modeling Specification (`specs/model_specs.md`, `specs/analysis_design.md`)
-- [ ] dbt Data Modeling (`dbt_project/` with `dbt-duckdb`)
-- [ ] Feature Store Assembly & LightGBM Poisson Training (`models/`)
-- [ ] MLOps Automated Daily Batch Inference & Drift Sentinel (`mlops/`, `scripts/`)
-- [ ] Interactive Sweden Risk Map UI & Static GitHub Pages Export (`visualization/`)
+- [x] dbt Data Modeling (`dbt_project/` with `dbt-duckdb` staging, intermediate, and marts)
+- [x] Feature Store Assembly & LightGBM Poisson Training (`models/`, deviance: 0.504)
+- [x] MLOps Automated Batch Inference & Online Residual Calibration (`models/inference.py`, `scripts/`)
+- [x] Interactive Sweden Risk Map UI & Static GitHub Pages Executive Showcase (`docs/index.html`, `docs/manifest.json`)

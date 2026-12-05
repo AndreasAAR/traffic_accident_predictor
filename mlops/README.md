@@ -6,6 +6,13 @@ The MLOps layer transitions our traffic incident risk model from a static offlin
 
 Because this project runs locally on personal/workstation hardware, all tools are selected for **lightweight resource consumption (< 200 MB RAM idle)**, **zero cloud dependency**, and **reproducibility**.
 
+## Module Documentation Hub
+* [`mlops/mission.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/mission.md) — Scope, MLOps objectives, and telemetry bounds.
+* [`mlops/ARCHITECTURE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/ARCHITECTURE.md) — Service lifecycle, MLflow local registry, Pydantic schemas, and drift sentinels.
+* [`mlops/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/CODEMAP.md) — Catalog of MLflow databases, schema models, and monitoring scripts.
+* [`mlops/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/DECISIONS.md) — Architectural decisions (SQLite MLflow, boundary schemas, 7-day drift alert).
+* [`mlops/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/roadmap.md) — Completed milestones and upcoming MLOps deliverables.
+
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                                MLOPS SERVICE LIFECYCLE                                 │

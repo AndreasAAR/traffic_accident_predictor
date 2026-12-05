@@ -140,13 +140,16 @@ For operational map visualization, continuous predictions $\hat{y}_{i,t}$ are ca
 * 🟠 **High Risk:** $P_{75} < \hat{y}_{i,t} \le P_{90}$ (Severe weather, heightened patrol alert)
 * 🔴 **Severe Risk:** $\hat{y}_{i,t} > P_{90}$ (Extreme weather alert, high accident probability)
 
-### 5.4 Traceability & Anti-Leakage Architecture
+### 5.4
+* For recrutier interest and main selling point, give some historical accuracy latest read compared to its results for each area. e.g. for Stockholm, for the last month, we predicted X accidents and there was Y accidents. For Uppsala, we predicted X and there was Y, etc, same for short time reads and predictions.
+* This is good to create interests for recruiters etc.
+
+### 5.5 Traceability & Anti-Leakage Architecture
 To ensure operational trust and prevent data leakage:
 1. **Tree SHAP Explainability:** Built-in `shap.TreeExplainer` decomposes every county risk score into additive feature attributions ($\phi_m$). If any feature exceeds $>65\%$ total attribution, an automated data leakage gate halts deployment.
 2. **Permutation Importance Auditing:** Validates that permuting weather columns degrades loss, confirming causal learning rather than spurious metadata memorization.
 3. **Walk-Forward TimeSeriesSplit:** Forward cross-validation strictly enforces $\max(\text{train}) < \min(\text{val})$ with an embargo buffer, eliminating future-lookahead bias.
 4. **Exogenous Multi-Day Inputs:** Multi-day forecasts ($T_0 + 48\text{h}$, $T_0 + 72\text{h}$) strictly forbid referencing unobserved intermediate incident counts.
-
 ---
 
 ## 6. Evaluation Framework & MLOps Feedback Loop

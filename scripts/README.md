@@ -7,6 +7,13 @@ There is no resident orchestrator (no Airflow, no Dagster daemon). The OS schedu
 
 > **Decision:** A custom lightweight runner was chosen over Dagster for this project's scale. Steps are written so they can be wrapped as Dagster assets later if a lineage UI is wanted. dbt and MLflow stay separate tools; the runner only calls them.
 
+## Module Documentation Hub
+* [`scripts/mission.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/mission.md) — Scope, automation mission, and zero-idle objectives.
+* [`scripts/ARCHITECTURE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/ARCHITECTURE.md) — Pipeline execution sequence, catch-up logic, and PowerShell setup.
+* [`scripts/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/CODEMAP.md) — Inventory of PowerShell scripts and Python runners.
+* [`scripts/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/DECISIONS.md) — Architectural decisions (OS Task Scheduler, catch-up strategies).
+* [`scripts/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/roadmap.md) — Completed task scripts and pipeline runner milestones.
+
 ---
 
 ## 2. Runner Design (`run_daily_pipeline.py`, planned)
@@ -34,12 +41,22 @@ run_daily_pipeline.py
 ---
 
 ## 3. Existing Scripts
+## 3. GitHub Actions Workflows & Local Scripts
 
 | Script | What it actually does |
+Recurring ingestion has been transferred from local Windows Task Scheduler tasks to GitHub Actions workflows (`.github/workflows/`) so snapshots are collected 24/7 even when the local workstation is powered off:
+
+| Workflow / Script | What it does |
 | :--- | :--- |
 | `schedule_polisen_fetcher.ps1` | Registers task `PolisenDataFetcher`: runs `python ingestion/polisen_fetcher.py` daily at 10:00 using Windows Python. |
 | `setup_task.ps1` | Registers task `Polisen Ingestion Daemon`: runs the Polisen fetcher every 2 hours via WSL, plus at logon, with `StartWhenAvailable`. |
 | `schedule_smhi_forecast.ps1` | Registers task `SMHIForecastFetcher`: runs `python ingestion/smhi_forecast_fetcher.py` every 3 hours (and on logon) with `StartWhenAvailable` to archive every SMHI NWP model run without duplicates. |
+| [`.github/workflows/polisen_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/polisen_fetcher.yml) | Runs `python ingestion/polisen_fetcher.py` every 2 hours (`0 */2 * * *`) and commits updated `data/polisen/` & `data/ingestion_metadata.db`. |
+| [`.github/workflows/smhi_forecast_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/smhi_forecast_fetcher.yml) | Runs `python ingestion/smhi_forecast_fetcher.py` every 3 hours (`0 */3 * * *`) and commits new `data/smhi/forecasts/` snapshots & `data/ingestion_metadata.db`. |
+| [`unregister_local_tasks.ps1`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/unregister_local_tasks.ps1) | Stops and unregisters all local Windows Task Scheduler tasks (`PolisenDataFetcher`, `SMHIForecastFetcher`, `Polisen Ingestion Daemon`). |
+| `schedule_polisen_fetcher.ps1` | (Legacy local) Registers task `PolisenDataFetcher` in Windows Task Scheduler every 2 hours. |
+| `setup_task.ps1` | (Legacy local) Registers task `Polisen Ingestion Daemon` every 2 hours via WSL. |
+| `schedule_smhi_forecast.ps1` | (Legacy local) Registers task `SMHIForecastFetcher` in Windows Task Scheduler every 3 hours. |
 
 > **Note on Polisen tasks:** `setup_task.ps1` and `schedule_polisen_fetcher.ps1` overlap. Because the Polisen API only exposes a ~500 event sliding window, the 2-hour schedule (`setup_task.ps1`) is the recommended one.
 

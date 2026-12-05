@@ -1,0 +1,54 @@
+name: Polisen Events Fetcher
+
+on:
+  schedule:
+    # Runs every 2 hours (replaces local Windows Task Scheduler PolisenDataFetcher)
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lakehouse-data-ingestion
+  cancel-in-progress: false
+
+jobs:
+  fetch-polisen-events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Sync latest branch changes before fetching
+        run: |
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+
+      - name: Run Polisen events and articles fetcher
+        run: |
+          python ingestion/polisen_fetcher.py
+
+      - name: Commit and push updated Polisen data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/polisen/ data/ingestion_metadata.db
+          if git diff --staged --quiet; then
+            echo "No new Polisen events or metadata changes to commit."
+          else
+            git commit -m "chore(data): automated Polisen events ingestion [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

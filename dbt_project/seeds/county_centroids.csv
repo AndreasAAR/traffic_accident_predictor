@@ -1,0 +1,22 @@
+county_code,county_name,capital,centroid_lat,centroid_lon,police_region
+01,Stockholm,Stockholm,59.3293,18.0686,Stockholm
+03,Uppsala,Uppsala,59.8586,17.6389,Mitt
+04,Södermanland,Nyköping,58.7530,17.0093,Öst
+05,Östergötland,Linköping,58.4108,15.6214,Öst
+06,Jönköping,Jönköping,57.7815,14.1562,Öst
+07,Kronoberg,Växjö,56.8777,14.8091,Syd
+08,Kalmar,Kalmar,56.6616,16.3616,Syd
+09,Gotland,Visby,57.6348,18.2948,Stockholm
+10,Blekinge,Karlskrona,56.1612,15.5869,Syd
+12,Skåne,Malmö,55.6049,13.0038,Syd
+13,Halland,Halmstad,56.6745,12.8578,Väst
+14,Västra Götaland,Göteborg,57.7089,11.9746,Väst
+17,Värmland,Karlstad,59.4022,13.5115,Bergslagen
+18,Örebro,Örebro,59.2741,15.2066,Bergslagen
+19,Västmanland,Västerås,59.6111,16.5464,Mitt
+20,Dalarna,Falun,60.6044,15.6253,Bergslagen
+21,Gävleborg,Gävle,60.6745,17.1417,Mitt
+22,Västernorrland,Härnösand,62.6323,17.9379,Nord
+23,Jämtland,Östersund,63.1767,14.6361,Nord
+24,Västerbotten,Umeå,63.8258,20.2630,Nord
+25,Norrbotten,Luleå,65.5848,22.1567,Nord

@@ -3,6 +3,13 @@
 ## 1. Overview & Purpose
 This module houses the interactive front-end application and the static GitHub Pages map exporter. It translates model risk predictions into actionable geospatial intelligence for emergency services and recruiters.
 
+## Module Documentation Hub
+* [`visualization/mission.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/mission.md) — Scope, UI mission, and decision-support goals.
+* [`visualization/ARCHITECTURE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/ARCHITECTURE.md) — Dual-mode presentation architecture, GeoJSON choropleth joining.
+* [`visualization/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/CODEMAP.md) — UI scripts, static exporter, and GeoJSON assets.
+* [`visualization/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/DECISIONS.md) — Architectural decisions (Folium export for recruiters, Streamlit for simulation).
+* [`visualization/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/roadmap.md) — UI implementation milestones and interactive map features.
+
 ---
 
 ## 2. Modes of Presentation

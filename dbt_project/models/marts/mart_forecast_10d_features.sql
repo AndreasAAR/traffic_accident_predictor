@@ -1,0 +1,117 @@
+{{ config(materialized='table') }}
+
+WITH latest_snapshot_ref AS (
+    SELECT MAX(reference_time) AS max_ref_time
+    FROM {{ ref('stg_smhi_forecasts') }}
+),
+
+latest_forecasts AS (
+    SELECT f.*
+    FROM {{ ref('stg_smhi_forecasts') }} f
+    JOIN latest_snapshot_ref r ON f.reference_time = r.max_ref_time
+),
+
+daily_forecast_agg AS (
+    SELECT 
+        county_code,
+        county_name,
+        reference_time,
+        forecast_date,
+        min(lead_hours) AS min_lead_hours,
+        max(lead_hours) AS max_lead_hours,
+        round(avg(temperature_c), 2) AS avg_temperature_c,
+        round(min(temperature_c), 2) AS min_temperature_c,
+        round(max(temperature_c), 2) AS max_temperature_c,
+        round(sum(precipitation_mm), 2) AS total_precipitation_mm,
+        round(max(wind_speed_ms), 2) AS max_wind_speed_ms,
+        round(max(wind_gust_ms), 2) AS max_wind_gust_ms,
+        round(avg(relative_humidity_pct), 1) AS avg_relative_humidity_pct,
+        round(min(visibility_km), 2) AS min_visibility_km,
+        sum(is_freezing_precip) AS freezing_precip_hours,
+        sum(is_wind_gust_hazard) AS wind_gust_hazard_hours,
+        sum(is_near_freezing_high_humidity) AS near_freezing_humidity_hours,
+        CASE 
+            WHEN min(temperature_c) < 0.0 AND max(temperature_c) > 0.0 THEN 1 
+            ELSE 0 
+        END AS is_freezing_transition
+    FROM latest_forecasts
+    GROUP BY county_code, county_name, reference_time, forecast_date
+),
+
+forecasts_with_lags AS (
+    SELECT 
+        f.*,
+        COALESCE(LAG(f.avg_temperature_c, 1) OVER (PARTITION BY f.county_code ORDER BY f.forecast_date), f.avg_temperature_c) AS prev_day_temp_c,
+        ROUND(f.avg_temperature_c - COALESCE(LAG(f.avg_temperature_c, 1) OVER (PARTITION BY f.county_code ORDER BY f.forecast_date), f.avg_temperature_c), 2) AS temp_change_24h,
+        COALESCE(LAG(f.total_precipitation_mm, 1) OVER (PARTITION BY f.county_code ORDER BY f.forecast_date), 0.0) AS prev_day_precip_mm,
+        CASE 
+            WHEN COALESCE(LAG(f.avg_temperature_c, 1) OVER (PARTITION BY f.county_code ORDER BY f.forecast_date), f.avg_temperature_c) <= 0.0 
+             AND f.min_temperature_c <= 0.0 THEN 1 
+            ELSE 0 
+        END AS is_ground_freeze_retention
+    FROM daily_forecast_agg f
+)
+
+SELECT 
+    f.reference_time,
+    f.forecast_date,
+    f.min_lead_hours,
+    f.max_lead_hours,
+    c.county_code,
+    c.county_name,
+    c.capital,
+    c.centroid_lat,
+    c.centroid_lon,
+    c.police_region,
+    v.registered_passenger_cars,
+    v.log_registered_vehicles,
+    
+    -- Historical 19-Year STRADA Monthly Baseline Anchor
+    COALESCE(b.daily_baseline_rate, 2.0) AS daily_baseline_rate,
+    COALESCE(b.seasonal_multiplier, 1.0) AS seasonal_multiplier,
+
+    -- Calendar & temporal features
+    dayofweek(f.forecast_date) AS day_of_week,
+    CASE WHEN dayofweek(f.forecast_date) IN (0, 6) THEN 1 ELSE 0 END AS is_weekend,
+    CASE WHEN dayofweek(f.forecast_date) = 5 THEN 1 ELSE 0 END AS is_friday_rush,
+    dayofyear(f.forecast_date) AS day_of_year,
+    round(sin(2.0 * pi() * dayofyear(f.forecast_date) / 365.25), 4) AS sin_doy,
+    round(cos(2.0 * pi() * dayofyear(f.forecast_date) / 365.25), 4) AS cos_doy,
+    CASE WHEN month(f.forecast_date) IN (10, 11) THEN 1 ELSE 0 END AS is_wildlife_rutting_season,
+
+    -- Weather parameters
+    f.avg_temperature_c,
+    f.min_temperature_c,
+    f.max_temperature_c,
+    f.total_precipitation_mm,
+    f.max_wind_speed_ms,
+    f.max_wind_gust_ms,
+    f.avg_relative_humidity_pct,
+    f.min_visibility_km,
+    f.freezing_precip_hours,
+    f.wind_gust_hazard_hours,
+    f.near_freezing_humidity_hours,
+    f.is_freezing_transition,
+
+    -- 24h Antecedent Weather Signals (Lags)
+    f.prev_day_temp_c,
+    f.temp_change_24h,
+    f.prev_day_precip_mm,
+    f.is_ground_freeze_retention,
+
+    -- Composite risk indicators
+    CASE 
+        WHEN f.min_temperature_c <= 1.0 AND f.avg_relative_humidity_pct >= 85.0 
+        THEN round(least(1.0, (f.avg_relative_humidity_pct - 85.0) / 15.0 + f.total_precipitation_mm * 0.2), 3)
+        ELSE 0.0 
+    END AS road_ice_risk_index,
+    CASE WHEN f.total_precipitation_mm >= 5.0 AND f.avg_temperature_c <= 0.0 THEN 1 ELSE 0 END AS is_heavy_snow_alert,
+    CASE WHEN f.max_wind_gust_ms >= 15.0 THEN 1 ELSE 0 END AS is_high_wind_alert,
+    CASE WHEN f.min_visibility_km <= 2.0 THEN 1 ELSE 0 END AS is_low_visibility_alert
+FROM forecasts_with_lags f
+JOIN {{ ref('county_centroids') }} c ON f.county_code = c.county_code
+LEFT JOIN {{ ref('stg_vehicle_exposure') }} v ON f.county_code = v.county_code
+LEFT JOIN {{ ref('int_county_monthly_baseline') }} b
+  ON f.county_code = b.county_code
+ AND month(f.forecast_date) = b.month
+ORDER BY f.forecast_date, c.county_code

@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "id": "traffic-accident-predictor",
+  "title": "Swedish Regional Traffic Incident Risk & Weather Forecast Lakehouse",
+  "short_name": "Traffic Risk Forecaster",
+  "tagline": "Predictive decision-support lakehouse forecasting 10-day Swedish traffic incident risk from SMHI meteorological open data.",
+  "category": "Data Engineering & Machine Learning",
+  "domain": "Public Safety, Meteorology & Emergency Logistics",
+  "status": "production-prototype",
+  "coordinates": {
+    "git_remote": "https://github.com/AndreasAAR/traffic_accident_predictor",
+    "github_pages_demo": "https://andreasaar.github.io/traffic_accident_predictor/",
+    "embed_html_path": "docs/index.html",
+    "manifest_path": "docs/manifest.json",
+    "default_branch": "main"
+  },
+  "tech_stack": [
+    "DuckDB",
+    "dbt-duckdb",
+    "LightGBM",
+    "Poisson Loss",
+    "Exposure Offsets",
+    "Leaflet.js",
+    "Streamlit",
+    "Python 3.11",
+    "GitHub Pages"
+  ],
+  "metrics": {
+    "model_family": "LightGBM Poisson Regressor",
+    "evaluation_metric": "Poisson Deviance",
+    "test_deviance": 0.5042,
+    "rmse": 0.2608,
+    "counties_covered": 21,
+    "forecast_horizon_days": 11,
+    "historical_baseline_years": 19,
+    "anti_leakage_layers": 4,
+    "automated_test_count": 50,
+    "synthetic_data": false
+  },
+  "forecast_metadata": {
+    "generated_at": "2026-10-20T15:20:47.891583",
+    "dates_available": [
+      "2026-10-20 00:00:00",
+      "2026-10-21 00:00:00",
+      "2026-10-22 00:00:00",
+      "2026-10-23 00:00:00",
+      "2026-10-24 00:00:00",
+      "2026-10-25 00:00:00",
+      "2026-10-26 00:00:00",
+      "2026-10-27 00:00:00",
+      "2026-10-28 00:00:00",
+      "2026-10-29 00:00:00",
+      "2026-10-30 00:00:00"
+    ],
+    "date_summaries": {
+      "2026-10-20 00:00:00": {
+        "total_predicted_incidents": 5.5,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-21 00:00:00": {
+        "total_predicted_incidents": 5.4,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-22 00:00:00": {
+        "total_predicted_incidents": 5.4,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-23 00:00:00": {
+        "total_predicted_incidents": 6.5,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-24 00:00:00": {
+        "total_predicted_incidents": 6.3,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-25 00:00:00": {
+        "total_predicted_incidents": 6.3,
+        "severe_counties": 17,
+        "high_counties": 1,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-26 00:00:00": {
+        "total_predicted_incidents": 5.4,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-27 00:00:00": {
+        "total_predicted_incidents": 5.5,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-28 00:00:00": {
+        "total_predicted_incidents": 5.5,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-29 00:00:00": {
+        "total_predicted_incidents": 5.3,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      },
+      "2026-10-30 00:00:00": {
+        "total_predicted_incidents": 5.3,
+        "severe_counties": 16,
+        "high_counties": 2,
+        "halka_alerts": 0,
+        "county_count": 21
+      }
+    }
+  },
+  "portfolio_embed_options": {
+    "supports_iframe": true,
+    "recommended_iframe_height": "860px",
+    "responsive": true,
+    "card_badge": "LIVE 10-DAY FORECAST",
+    "card_highlight": "LightGBM Deviance: 0.504 | 21 Swedish Counties"
+  }
+}

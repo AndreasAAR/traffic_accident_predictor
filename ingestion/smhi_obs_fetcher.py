@@ -5,8 +5,12 @@ import json
 import datetime
 import requests
 import math
+import gzip
 from ingestion.db_logger import log_fetch
 from ingestion.smhi_forecast_fetcher import COUNTY_COORDINATES
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DEFAULT_OUTPUT_DIR = os.path.join(REPO_ROOT, "data", "smhi", "observations")
 
 # Parameter 1 is Air Temperature (momentary)
 METOBS_STATIONS_URL = "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/1.json"
@@ -39,14 +43,15 @@ def find_closest_active_stations(stations_data):
         closest_stations[county] = best_station
     return closest_stations
 
-def fetch_observations(output_dir="data/smhi/observations"):
+def fetch_observations(output_dir=DEFAULT_OUTPUT_DIR):
     """
     Fetches real-time and recent historical weather observations from physical SMHI stations.
     Automatically assigns the closest active station to our regional centroids.
+    Saves as gzip-compressed JSON (.json.gz) to keep storage footprint moderate.
     """
     os.makedirs(output_dir, exist_ok=True)
     today_str = datetime.datetime.now().strftime("%Y_%m_%d")
-    filepath = os.path.join(output_dir, f"obs_temp_{today_str}.json")
+    filepath = os.path.join(output_dir, f"obs_temp_{today_str}.json.gz")
     
     try:
         # 1. Get all stations for Temp (Param 1)
@@ -79,9 +84,9 @@ def fetch_observations(output_dir="data/smhi/observations"):
             else:
                 print(f"Failed for {county}: {data_resp.status_code}")
                 
-        # Overwrite the daily snapshot
-        with open(filepath, "w", encoding="utf-8") as f:
-            json.dump(observations, f, ensure_ascii=False, indent=2)
+        # Overwrite the daily snapshot with gzip compression
+        with gzip.open(filepath, "wt", encoding="utf-8") as f:
+            json.dump(observations, f, ensure_ascii=False)
             
         print(f"Saved {total_fetched} regional observations to {filepath}")
         

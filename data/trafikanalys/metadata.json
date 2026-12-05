@@ -27,12 +27,12 @@
       "critical": false,
       "freshness": {
         "min_interval_hours": 168,
-        "max_age_hours": 8760
+        "max_age_hours": 744
       },
       "schedule": {
         "enabled": true,
         "interval_hours": 720,
-        "cron": "0 0 1 * *"
+        "cron": "0 3 12 * *"
       },
       "backfill": {
         "possible": true,
