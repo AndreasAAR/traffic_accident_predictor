@@ -1,0 +1,191 @@
+[
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "car_km_per_yr": 12560.0,
+    "truck_km_per_yr": 16610.0,
+    "bus_km_per_yr": 49820.0,
+    "mc_km_per_yr": 2080.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "car_km_per_yr": 12110.0,
+    "truck_km_per_yr": 15950.0,
+    "bus_km_per_yr": 79940.0,
+    "mc_km_per_yr": 1720.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "car_km_per_yr": 11350.0,
+    "truck_km_per_yr": 15350.0,
+    "bus_km_per_yr": 67120.0,
+    "mc_km_per_yr": 1730.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "car_km_per_yr": 11340.0,
+    "truck_km_per_yr": 15430.0,
+    "bus_km_per_yr": 51640.0,
+    "mc_km_per_yr": 1670.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "car_km_per_yr": 11950.0,
+    "truck_km_per_yr": 18770.0,
+    "bus_km_per_yr": 47990.0,
+    "mc_km_per_yr": 1730.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "car_km_per_yr": 11840.0,
+    "truck_km_per_yr": 19320.0,
+    "bus_km_per_yr": 26500.0,
+    "mc_km_per_yr": 1650.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "car_km_per_yr": 11470.0,
+    "truck_km_per_yr": 16450.0,
+    "bus_km_per_yr": 52960.0,
+    "mc_km_per_yr": 1630.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "car_km_per_yr": 9600.0,
+    "truck_km_per_yr": 11420.0,
+    "bus_km_per_yr": 55310.0,
+    "mc_km_per_yr": 1510.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "car_km_per_yr": 11240.0,
+    "truck_km_per_yr": 15110.0,
+    "bus_km_per_yr": 26580.0,
+    "mc_km_per_yr": 1660.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "car_km_per_yr": 11600.0,
+    "truck_km_per_yr": 19210.0,
+    "bus_km_per_yr": 44030.0,
+    "mc_km_per_yr": 1810.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "car_km_per_yr": 11650.0,
+    "truck_km_per_yr": 16250.0,
+    "bus_km_per_yr": 62630.0,
+    "mc_km_per_yr": 1620.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "car_km_per_yr": 11860.0,
+    "truck_km_per_yr": 16910.0,
+    "bus_km_per_yr": 60390.0,
+    "mc_km_per_yr": 1820.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "car_km_per_yr": 11460.0,
+    "truck_km_per_yr": 16070.0,
+    "bus_km_per_yr": 42100.0,
+    "mc_km_per_yr": 1670.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "car_km_per_yr": 11440.0,
+    "truck_km_per_yr": 17230.0,
+    "bus_km_per_yr": 38620.0,
+    "mc_km_per_yr": 1710.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "car_km_per_yr": 11500.0,
+    "truck_km_per_yr": 16240.0,
+    "bus_km_per_yr": 59880.0,
+    "mc_km_per_yr": 1700.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "car_km_per_yr": 10970.0,
+    "truck_km_per_yr": 14750.0,
+    "bus_km_per_yr": 49250.0,
+    "mc_km_per_yr": 1660.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "car_km_per_yr": 11200.0,
+    "truck_km_per_yr": 15920.0,
+    "bus_km_per_yr": 56250.0,
+    "mc_km_per_yr": 1690.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "car_km_per_yr": 11130.0,
+    "truck_km_per_yr": 16680.0,
+    "bus_km_per_yr": 49730.0,
+    "mc_km_per_yr": 1700.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "car_km_per_yr": 11320.0,
+    "truck_km_per_yr": 15540.0,
+    "bus_km_per_yr": 46340.0,
+    "mc_km_per_yr": 1670.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "car_km_per_yr": 10920.0,
+    "truck_km_per_yr": 17000.0,
+    "bus_km_per_yr": 51970.0,
+    "mc_km_per_yr": 1730.0,
+    "year": "2025"
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "car_km_per_yr": 10960.0,
+    "truck_km_per_yr": 14790.0,
+    "bus_km_per_yr": 43090.0,
+    "mc_km_per_yr": 1730.0,
+    "year": "2025"
+  }
+]

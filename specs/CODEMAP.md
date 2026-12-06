@@ -92,13 +92,14 @@ weather_traffic_incident_prediction_sweden/
   * `map_to_risk_tiers(y_values, county_codes, thresholds)`: Maps predictions to LOW, MODERATE, HIGH, SEVERE tiers.
   * `compute_risk_classification_metrics(y_true, y_pred)`: Computes Macro-F1 and Severe Risk Recall.
 * [`models/train_predictor.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/train_predictor.py):
-  * `train_lightgbm_poisson()`: Fits LightGBM Poisson regressor with exposure offsets and time-series validation.
-  * `predict_with_offset()`: Evaluates `exp(raw_score + init_score)` to preserve vehicle exposure scaling at inference/validation.
+  * `compute_log_vkt_rate()`: Anchors LightGBM Poisson `init_score` to exact empirical VKT incidence rate.
+  * `train_lightgbm_poisson()`: Fits coordinate-free LightGBM Poisson regressor with VKT exposure offsets.
+  * `predict_with_offset()`: Evaluates `exp(raw_score + init_score)` to preserve exposure scaling at inference/validation.
   * `train_glm_poisson()`: Fits Poisson GLM baseline.
-  * `run_training(target, model_type)`: Executes end-to-end training, historical track-record aggregation, and artifact serialization.
+  * `run_training(target, model_type)`: Executes strict expanding-window walk-forward out-of-sample evaluation and serializes the production bundle.
 * [`models/inference.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/inference.py):
   * `build_calm_weather_features()`: Builds dry, calm counterfactual feature matrix preserving county exposure and calendar features.
-  * `run_inference(model_path, output_json)`: Scores forward 10-day batch forecasts and calm-weather counterfactual lifts across all 21 counties into JSON.
+  * `run_inference(model_path, output_json)`: Scores 10-day expected accident load (`predicted_incidents`, `p10_incidents`–`p90_incidents`), `expected_blockages`, and `accidents_per_100m_vkt` across all 21 counties into JSON.
 
 ### Tests Subsystem (`tests/`)
 * [`tests/conftest.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/conftest.py):

@@ -5,15 +5,19 @@ import numpy as np
 import pandas as pd
 from models.train_predictor import run_training, predict_with_offset
 from models.inference import run_inference, build_calm_weather_features
-from models.feature_store import load_training_data, load_forecast_features
+from models.feature_store import load_training_data, load_forecast_features, FEATURE_COLUMNS
 
 
-def test_feature_store_excludes_strada_metadata():
+def test_feature_store_excludes_strada_and_coordinates():
+    assert "centroid_lat" not in FEATURE_COLUMNS
+    assert "centroid_lon" not in FEATURE_COLUMNS
     _, _, _, train_meta = load_training_data(target="traffic_accidents")
     _, _, forecast_meta = load_forecast_features()
     for col in ("daily_baseline_rate", "seasonal_multiplier"):
         assert col not in train_meta.columns
         assert col not in forecast_meta.columns
+    assert "daily_million_vkt" in train_meta.columns
+    assert "daily_million_vkt" in forecast_meta.columns
 
 
 def test_train_and_inference_pipeline(tmp_path):
@@ -39,6 +43,10 @@ def test_train_and_inference_pipeline(tmp_path):
     assert not df_preds.empty
     assert os.path.exists(pred_json)
     assert "predicted_incidents" in df_preds.columns
+    assert "p10_incidents" in df_preds.columns
+    assert "p90_incidents" in df_preds.columns
+    assert "expected_blockages" in df_preds.columns
+    assert "accidents_per_100m_vkt" in df_preds.columns
     assert "calm_weather_baseline" in df_preds.columns
     assert "overall_risk_pct" in df_preds.columns
     assert "baseline_context_pct" in df_preds.columns
@@ -49,8 +57,11 @@ def test_train_and_inference_pipeline(tmp_path):
     assert "relative_risk_ratio" in df_preds.columns
     assert "risk_pct_change" in df_preds.columns
 
-    # Check non-negativity & exposure scaling (Stockholm > Gotland calm baseline)
+    # Check non-negativity, integer callout range, and exposure scaling
     assert (df_preds["predicted_incidents"] >= 0).all()
+    assert (df_preds["expected_blockages"] >= 0).all()
+    assert (df_preds["accidents_per_100m_vkt"] >= 0).all()
+    assert (df_preds["p90_incidents"] >= df_preds["p10_incidents"]).all()
     assert (df_preds["calm_weather_baseline"] >= 0).all()
     assert (df_preds["relative_risk_ratio"] >= 0).all()
     assert (df_preds["daylight_hours"] >= 0).all()
@@ -63,25 +74,29 @@ def test_train_and_inference_pipeline(tmp_path):
     valid_tiers = {"LOW", "MODERATE", "HIGH", "SEVERE"}
     assert set(df_preds["risk_tier"].unique()).issubset(valid_tiers)
 
-    # Check track_record, metrics, feature_importances, and crash_profile exported in JSON
+    # Check walk-forward track_record, metrics, feature_importances, crash_profile, historical_crash_shares
     with open(pred_json, "r", encoding="utf-8") as f:
         payload = json.load(f)
     assert "track_record" in payload
     assert payload["track_record"]["evaluated_days"] >= 1
+    assert all(row["is_holdout"] for row in payload["track_record"]["daily_series"])
     assert "daily_series" in payload["track_record"]
     assert "county_breakdown" in payload["track_record"]
     assert "metrics" in payload
+    assert np.isfinite(payload["metrics"]["poisson_deviance"])
     assert "feature_importances" in payload
     assert len(payload["feature_importances"]) > 0
+    assert all(fi["feature"] not in ("centroid_lat", "centroid_lon") for fi in payload["feature_importances"])
     assert "crash_profile" in payload
     assert "vehicle_breakdown" in payload["crash_profile"]
+    assert "historical_crash_shares" in payload
 
-    # Verify calm-weather counterfactual yields 0% weather effect against itself
+    # Verify log_base_rate + exposure offset yields zero weather effect on calm counterfactual
     import joblib
     bundle = joblib.load(res["artifact_path"])
     X_f, exp_f, _ = load_forecast_features()
     X_calm = build_calm_weather_features(X_f)
-    init_s = exp_f.values - bundle["mean_exposure_train"]
+    init_s = float(bundle.get("log_base_rate", 0.0)) + exp_f.values
     p1 = predict_with_offset(bundle["model"], "lightgbm", X_calm, init_s)
     p2 = predict_with_offset(bundle["model"], "lightgbm", X_calm, init_s)
     assert np.allclose((p1 / np.clip(p2, 1e-4, None) - 1.0) * 100.0, 0.0)

@@ -8,7 +8,7 @@ from typing import Dict, Any, Optional
 import lightgbm as lgb
 from sklearn.linear_model import PoissonRegressor
 
-from models.feature_store import load_training_data, FEATURE_COLUMNS, TARGET_COLUMNS
+from models.feature_store import load_training_data, FEATURE_COLUMNS, FEATURE_METADATA, TARGET_COLUMNS
 from models.evaluate import (
     compute_numerical_metrics,
     compute_county_empirical_thresholds,
@@ -20,6 +20,16 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_MODEL_DIR = os.path.join(REPO_ROOT, "data", "models")
 
 
+def compute_log_vkt_rate(y_values: np.ndarray, log_vkt: np.ndarray) -> float:
+    """
+    Computes the exact Poisson log-incidence-rate per unit exposure so that
+    sum(exp(log_base_rate + log_vkt)) == sum(y_values) at tree 0.
+    """
+    total_y = float(np.maximum(np.sum(y_values), 0.5))
+    total_vkt = float(np.maximum(np.sum(np.exp(log_vkt)), 1e-6))
+    return float(np.log(total_y / total_vkt))
+
+
 def train_lightgbm_poisson(
     X_train: pd.DataFrame,
     y_train: pd.Series,
@@ -28,9 +38,10 @@ def train_lightgbm_poisson(
     y_val: Optional[pd.Series] = None,
     exposure_val: Optional[pd.Series] = None,
     params: Optional[Dict[str, Any]] = None,
+    log_base_rate: Optional[float] = None,
 ) -> lgb.LGBMRegressor:
     """
-    Fits a LightGBM Poisson Regressor incorporating exposure offsets.
+    Fits a LightGBM Poisson Regressor incorporating an exact exposure + base-rate offset.
     """
     default_params = {
         "objective": "poisson",
@@ -49,13 +60,13 @@ def train_lightgbm_poisson(
         default_params.update(params)
 
     model = lgb.LGBMRegressor(**default_params)
-    
-    # We pass normalized exposure offset via sample_weight or fit directly
-    # Since y_rate = y / exposure, we can weight or fit on y with init_score
-    init_score_train = exposure_train.values - np.mean(exposure_train.values)
-    
+    if log_base_rate is None:
+        log_base_rate = compute_log_vkt_rate(y_train.values, exposure_train.values)
+
+    init_score_train = log_base_rate + exposure_train.values
+
     if X_val is not None and y_val is not None and exposure_val is not None:
-        init_score_val = exposure_val.values - np.mean(exposure_train.values)
+        init_score_val = log_base_rate + exposure_val.values
         model.fit(
             X_train,
             y_train,
@@ -95,12 +106,12 @@ def train_glm_poisson(
     exposure_train: pd.Series,
 ) -> PoissonRegressor:
     """
-    Fits a Poisson GLM baseline using scikit-learn.
+    Fits a Poisson GLM baseline on incidence rates weighted by exposure.
     """
     glm = PoissonRegressor(alpha=1e-3, max_iter=300)
-    # Using exposure weights
     weights = np.exp(exposure_train.values - np.mean(exposure_train.values))
-    glm.fit(X_train, y_train, sample_weight=weights)
+    rates = y_train.values / np.exp(exposure_train.values)
+    glm.fit(X_train, rates, sample_weight=weights)
     return glm
 
 
@@ -111,13 +122,13 @@ def run_training(
     output_dir: str = DEFAULT_MODEL_DIR,
 ) -> Dict[str, Any]:
     """
-    Executes walk-forward training, evaluation, and model artifact serialization.
+    Executes strict expanding-window walk-forward out-of-sample evaluation,
+    then fits the production model on all available history and serializes the bundle.
     """
     os.makedirs(output_dir, exist_ok=True)
     print(f"Loading training matrix for target '{target}'...")
     X, y, exposure, meta = load_training_data(target=target)
 
-    # Avoid duplicate columns if meta shares columns with X
     meta_cols = [c for c in meta.columns if c not in FEATURE_COLUMNS]
     df_all = pd.concat([meta[meta_cols], X, exposure.rename("exposure"), y.rename("y")], axis=1)
     df_all = df_all.sort_values(["incident_date", "county_code"]).reset_index(drop=True)
@@ -125,59 +136,121 @@ def run_training(
     unique_dates = sorted(df_all["incident_date"].unique())
     print(f"Total rows: {len(df_all)} across {len(unique_dates)} dates: {unique_dates[0]} to {unique_dates[-1]}")
 
-    if len(unique_dates) <= val_days:
-        cutoff = unique_dates[0]
-        train_mask = pd.Series(True, index=df_all.index)
-        val_mask = train_mask
-        print("Note: Small date range detected; evaluating on full set.")
+    # Strict expanding-window walk-forward out-of-sample evaluation
+    oos_frames = []
+    if len(unique_dates) <= 1:
+        fold_rate = compute_log_vkt_rate(df_all["y"].values, df_all["exposure"].values)
+        if model_type == "lightgbm":
+            m_fold = train_lightgbm_poisson(
+                df_all[FEATURE_COLUMNS], df_all["y"], df_all["exposure"], log_base_rate=fold_rate
+            )
+            preds = predict_with_offset(m_fold, model_type, df_all[FEATURE_COLUMNS], fold_rate + df_all["exposure"].values)
+        else:
+            m_fold = train_glm_poisson(df_all[FEATURE_COLUMNS], df_all["y"], df_all["exposure"])
+            preds = predict_with_offset(m_fold, model_type, df_all[FEATURE_COLUMNS], df_all["exposure"].values)
+        df_oos = df_all[["incident_date", "county_code", "county_name", "y"]].copy()
+        df_oos["y_pred"] = preds
     else:
-        cutoff = unique_dates[-val_days]
-        train_mask = df_all["incident_date"] < cutoff
-        val_mask = df_all["incident_date"] >= cutoff
+        min_train_days = max(3, min(5, len(unique_dates) - 1))
+        for k in range(min_train_days, len(unique_dates)):
+            target_date = unique_dates[k]
+            fold_train = df_all[df_all["incident_date"] < target_date]
+            fold_val = df_all[df_all["incident_date"] == target_date]
 
-    X_train = df_all.loc[train_mask, FEATURE_COLUMNS]
-    y_train = df_all.loc[train_mask, "y"]
-    exp_train = df_all.loc[train_mask, "exposure"]
+            fold_rate = compute_log_vkt_rate(fold_train["y"].values, fold_train["exposure"].values)
+            if model_type == "lightgbm":
+                m_fold = train_lightgbm_poisson(
+                    fold_train[FEATURE_COLUMNS],
+                    fold_train["y"],
+                    fold_train["exposure"],
+                    log_base_rate=fold_rate,
+                )
+                fold_init_val = fold_rate + fold_val["exposure"].values
+            elif model_type == "glm":
+                m_fold = train_glm_poisson(
+                    fold_train[FEATURE_COLUMNS],
+                    fold_train["y"],
+                    fold_train["exposure"],
+                )
+                fold_init_val = fold_val["exposure"].values
+            else:
+                raise ValueError(f"Unknown model_type '{model_type}'. Choose 'lightgbm' or 'glm'.")
 
-    X_val = df_all.loc[val_mask, FEATURE_COLUMNS]
-    y_val = df_all.loc[val_mask, "y"]
-    exp_val = df_all.loc[val_mask, "exposure"]
+            fold_preds = predict_with_offset(m_fold, model_type, fold_val[FEATURE_COLUMNS], fold_init_val)
+            fold_res = fold_val[["incident_date", "county_code", "county_name", "y"]].copy()
+            fold_res["y_pred"] = fold_preds
+            oos_frames.append(fold_res)
 
-    print(f"Training set: {len(X_train)} samples | Validation set: {len(X_val)} samples")
+        df_oos = pd.concat(oos_frames, ignore_index=True)
 
-    mean_exp_train = float(np.mean(exp_train.values))
-    init_score_val = exp_val.values - mean_exp_train
-
-    if model_type == "lightgbm":
-        model = train_lightgbm_poisson(
-            X_train, y_train, exp_train, X_val, y_val, exp_val
-        )
-    elif model_type == "glm":
-        model = train_glm_poisson(X_train, y_train, exp_train)
-    else:
-        raise ValueError(f"Unknown model_type '{model_type}'. Choose 'lightgbm' or 'glm'.")
-
-    y_pred = predict_with_offset(model, model_type, X_val, init_score_val)
-
-    # Evaluation
-    metrics = compute_numerical_metrics(y_val.values, y_pred)
-    thresholds = compute_county_empirical_thresholds(y_train, df_all.loc[train_mask, "county_code"])
-    y_true_tiers = map_to_risk_tiers(y_val.values, df_all.loc[val_mask, "county_code"], thresholds)
-    y_pred_tiers = map_to_risk_tiers(y_pred, df_all.loc[val_mask, "county_code"], thresholds)
+    # Metrics computed strictly on walk-forward out-of-sample predictions
+    y_oos_true = df_oos["y"].values
+    y_oos_pred = np.clip(df_oos["y_pred"].values, 0.0, None)
+    metrics = compute_numerical_metrics(y_oos_true, y_oos_pred)
+    thresholds = compute_county_empirical_thresholds(df_all["y"], df_all["county_code"])
+    y_true_tiers = map_to_risk_tiers(y_oos_true, df_oos["county_code"], thresholds)
+    y_pred_tiers = map_to_risk_tiers(y_oos_pred, df_oos["county_code"], thresholds)
     clf_metrics = compute_risk_classification_metrics(y_true_tiers, y_pred_tiers)
     metrics.update(clf_metrics)
 
-    # Historical Predicted vs. Observed Track Record across all collected dates
-    init_score_all = df_all["exposure"].values - mean_exp_train
-    df_history = df_all[["incident_date", "county_code", "county_name", "y"]].copy()
-    df_history["y_pred"] = predict_with_offset(model, model_type, df_all[FEATURE_COLUMNS], init_score_all)
+    daily_series = []
+    for d, grp in df_oos.groupby("incident_date", sort=True):
+        pred_sum = float(grp["y_pred"].sum())
+        act_sum = float(grp["y"].sum())
+        band = 1.28 * float(np.sqrt(max(pred_sum, 0.01)))
+        daily_series.append({
+            "date": str(d)[:10],
+            "predicted_total": round(pred_sum, 2),
+            "actual_total": int(round(act_sum)),
+            "p10_total": round(max(0.0, pred_sum - band), 2),
+            "p90_total": round(pred_sum + band, 2),
+            "is_holdout": True,
+        })
 
-    county_typical_baselines = {
-        str(int(c)): round(float(grp["y_pred"].mean()), 4)
-        for c, grp in df_history.groupby("county_code")
+    county_breakdown = []
+    for cname, grp in df_oos.groupby("county_name"):
+        p_sum = float(grp["y_pred"].sum())
+        a_sum = float(grp["y"].sum())
+        mae_c = float(np.mean(np.abs(grp["y"].values - grp["y_pred"].values)))
+        county_breakdown.append({
+            "county_name": str(cname),
+            "predicted_sum": round(p_sum, 2),
+            "actual_sum": int(round(a_sum)),
+            "mae": round(mae_c, 3),
+        })
+    county_breakdown.sort(key=lambda r: (-r["actual_sum"], -r["predicted_sum"], r["county_name"]))
+
+    validation_history = {
+        "evaluated_days": int(len(daily_series)),
+        "total_polled_days": int(len(unique_dates)),
+        "target_benchmark_days": 30,
+        "daily_series": daily_series,
+        "county_breakdown": county_breakdown,
     }
 
-    # Top 10 global feature drivers normalized to 100%
+    # Fit final production model on all collected dates
+    full_log_base_rate = compute_log_vkt_rate(df_all["y"].values, df_all["exposure"].values)
+    if model_type == "lightgbm":
+        model = train_lightgbm_poisson(
+            df_all[FEATURE_COLUMNS],
+            df_all["y"],
+            df_all["exposure"],
+            log_base_rate=full_log_base_rate,
+        )
+        full_init = full_log_base_rate + df_all["exposure"].values
+    else:
+        model = train_glm_poisson(df_all[FEATURE_COLUMNS], df_all["y"], df_all["exposure"])
+        full_init = df_all["exposure"].values
+        full_log_base_rate = 0.0
+
+    df_full_pred = df_all[["county_code"]].copy()
+    df_full_pred["y_pred"] = predict_with_offset(model, model_type, df_all[FEATURE_COLUMNS], full_init)
+    county_typical_baselines = {
+        str(int(c)): round(float(grp["y_pred"].mean()), 4)
+        for c, grp in df_full_pred.groupby("county_code")
+    }
+
+    # Top 10 global feature drivers normalized to 100% with human-readable labels & tooltips
     if model_type == "lightgbm" and hasattr(model, "booster_"):
         raw_imp = np.array(model.booster_.feature_importance(importance_type="gain"), dtype=float)
         if raw_imp.sum() <= 0:
@@ -195,51 +268,21 @@ def run_training(
             key=lambda x: x[1],
             reverse=True,
         )[:10]
-        feature_importances = [
-            {"feature": col, "importance_pct": round(float(pct), 1)}
-            for col, pct in pairs
-            if pct > 0
-        ]
+        for col, pct in pairs:
+            if pct <= 0:
+                continue
+            meta_entry = FEATURE_METADATA.get(col, {})
+            feature_importances.append({
+                "feature": col,
+                "label": meta_entry.get("label", col.replace("_", " ").title()),
+                "description": meta_entry.get("description", ""),
+                "importance_pct": round(float(pct), 1),
+            })
 
-    daily_series = []
-    for d, grp in df_history.groupby("incident_date", sort=True):
-        pred_sum = float(grp["y_pred"].sum())
-        act_sum = float(grp["y"].sum())
-        band = 1.28 * float(np.sqrt(max(pred_sum, 0.01)))
-        daily_series.append({
-            "date": str(d)[:10],
-            "predicted_total": round(pred_sum, 2),
-            "actual_total": int(round(act_sum)),
-            "p10_total": round(max(0.0, pred_sum - band), 2),
-            "p90_total": round(pred_sum + band, 2),
-            "is_holdout": bool(d >= cutoff),
-        })
-
-    county_breakdown = []
-    for cname, grp in df_history.groupby("county_name"):
-        p_sum = float(grp["y_pred"].sum())
-        a_sum = float(grp["y"].sum())
-        mae_c = float(np.mean(np.abs(grp["y"].values - grp["y_pred"].values)))
-        county_breakdown.append({
-            "county_name": str(cname),
-            "predicted_sum": round(p_sum, 2),
-            "actual_sum": int(round(a_sum)),
-            "mae": round(mae_c, 3),
-        })
-    county_breakdown.sort(key=lambda r: (-r["actual_sum"], -r["predicted_sum"], r["county_name"]))
-
-    validation_history = {
-        "evaluated_days": int(len(unique_dates)),
-        "target_benchmark_days": 30,
-        "daily_series": daily_series,
-        "county_breakdown": county_breakdown,
-    }
-
-    print("\n--- Model Evaluation Results ---")
+    print("\n--- Walk-Forward Out-of-Sample Evaluation Results ---")
     for k, v in metrics.items():
         print(f"  {k}: {v}")
 
-    # Serialize artifacts
     artifact_path = os.path.join(output_dir, f"{model_type}_{target}.joblib")
     bundle = {
         "model": model,
@@ -251,7 +294,8 @@ def run_training(
         "validation_history": validation_history,
         "county_typical_baselines": county_typical_baselines,
         "feature_importances": feature_importances,
-        "mean_exposure_train": mean_exp_train,
+        "log_base_rate": full_log_base_rate,
+        "mean_exposure_train": 0.0,
     }
     joblib.dump(bundle, artifact_path)
     print(f"\nSaved model artifact bundle to: {artifact_path}")
@@ -259,8 +303,8 @@ def run_training(
     return {
         "artifact_path": artifact_path,
         "metrics": metrics,
-        "n_train": len(X_train),
-        "n_val": len(X_val),
+        "n_train": len(df_all),
+        "n_val": len(df_oos),
     }
 
 

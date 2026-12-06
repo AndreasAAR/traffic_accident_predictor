@@ -60,11 +60,18 @@ SELECT
     c.centroid_lon,
     c.police_region,
     v.registered_passenger_cars,
+    v.daily_million_vkt,
+    v.log_daily_vkt,
     v.log_registered_vehicles,
+    v.truck_fleet_share,
     v.heavy_freight_share,
     v.two_wheeler_share,
     v.tractor_share,
     v.vehicles_per_capita,
+    v.hist_car_crash_share,
+    v.hist_truck_crash_share,
+    v.hist_vru_crash_share,
+    v.hist_severe_iss9_share,
     w.avg_temperature_c,
     w.min_temperature_c,
     w.max_temperature_c,
@@ -106,3 +113,4 @@ LEFT JOIN daily_wildlife wl
  AND w.incident_date = wl.incident_date
 WHERE w.incident_date < CURRENT_DATE
   AND w.incident_date <= (SELECT MAX(event_date) FROM {{ ref('stg_polisen_events') }})
+  AND w.incident_date IN (SELECT DISTINCT event_date FROM {{ ref('stg_polisen_events') }} WHERE event_date IS NOT NULL)

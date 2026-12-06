@@ -1,11 +1,15 @@
 import os
+import json
 import duckdb
 import pandas as pd
-from typing import Tuple, List, Optional
+from typing import Tuple, Dict, Any
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_DB_PATH = os.path.join(REPO_ROOT, "data", "lakehouse.duckdb")
+DEFAULT_CRASH_SHARES_PATH = os.path.join(REPO_ROOT, "data", "trafikanalys", "county_historical_crash_shares.json")
 
+# County centroid coordinates (centroid_lat, centroid_lon) are intentionally excluded so trees
+# cannot memorize county names/locations and must learn from traffic, daylight, and weather signals.
 FEATURE_COLUMNS = [
     # Meteorological signals
     "avg_temperature_c",
@@ -44,17 +48,61 @@ FEATURE_COLUMNS = [
     "cos_doy",
     "is_wildlife_rutting_season",
     # Multi-class fleet & exposure structure
-    "heavy_freight_share",
+    "truck_fleet_share",
     "two_wheeler_share",
     "tractor_share",
     "vehicles_per_capita",
-    # Pre-2026 historical wildlife prior
+    # Pre-2026 historical crash & wildlife priors (sidewalk slips excluded)
     "wildlife_rate_per_10k_veh",
     "moose_crash_share",
-    # Spatial coordinates
-    "centroid_lat",
-    "centroid_lon",
+    "hist_truck_crash_share",
+    "hist_vru_crash_share",
+    "hist_severe_iss9_share",
 ]
+
+FEATURE_METADATA: Dict[str, Dict[str, str]] = {
+    "avg_temperature_c": {"label": "Mean Air Temperature", "description": "Average daily forecast temperature at the county center (°C)."},
+    "min_temperature_c": {"label": "Minimum Temperature", "description": "Coldest forecast hour of the day (°C), capturing overnight frost."},
+    "max_temperature_c": {"label": "Maximum Temperature", "description": "Warmest forecast hour of the day (°C), indicating daytime melt."},
+    "total_precipitation_mm": {"label": "Total Precipitation", "description": "24-hour forecast rain, sleet, or snow water equivalent (mm)."},
+    "max_wind_speed_ms": {"label": "Peak Sustained Wind", "description": "Highest forecast 10-minute mean wind speed (m/s)."},
+    "max_wind_gust_ms": {"label": "Peak Wind Gust", "description": "Strongest forecast wind gust (m/s), affecting high-sided vehicles."},
+    "avg_relative_humidity_pct": {"label": "Relative Humidity", "description": "Daily mean relative humidity (%), needed for frost and mist."},
+    "min_visibility_km": {"label": "Minimum Visibility", "description": "Lowest forecast visibility (km), flagging fog or blowing snow."},
+    "freezing_precip_hours": {"label": "Freezing Precip Hours", "description": "Hours with precipitation at or below 0°C (snow or freezing rain)."},
+    "wind_gust_hazard_hours": {"label": "High-Wind Hours", "description": "Forecast hours with wind gusts at or above 15 m/s."},
+    "near_freezing_humidity_hours": {"label": "Damp Near-Zero Hours", "description": "Hours between -2°C and +2°C with high humidity (>=85%), prime black-ice weather."},
+    "is_freezing_transition": {"label": "Freeze–Thaw Crossing", "description": "1 if temperature crosses 0°C during the day, creating refreeze (halka) risk."},
+    "road_ice_risk_index": {"label": "Road Ice Risk Index", "description": "Composite score combining near-zero temperature, humidity, and precipitation."},
+    "is_heavy_snow_alert": {"label": "Heavy Snow Flag", "description": "1 when >=5 mm of precipitation falls at freezing temperatures."},
+    "is_high_wind_alert": {"label": "High Wind Flag", "description": "1 when peak gusts reach or exceed 15 m/s."},
+    "is_low_visibility_alert": {"label": "Low Visibility Flag", "description": "1 when forecast visibility drops to 2 km or below."},
+    "prev_day_temp_c": {"label": "Yesterday Mean Temp", "description": "Prior day's temperature (°C), reflecting lingering cold road surfaces."},
+    "temp_change_24h": {"label": "24h Temp Swing", "description": "Temperature change from yesterday to today (°C)."},
+    "prev_day_precip_mm": {"label": "Yesterday Precip", "description": "Prior day's rain/snow total (mm), leaving wet surfaces that can freeze."},
+    "is_ground_freeze_retention": {"label": "Frozen Ground Retention", "description": "1 when both yesterday and today stay at or below 0°C."},
+    "daylight_hours": {"label": "Daylight Duration", "description": "Astronomical hours between sunrise and sunset at the county's latitude."},
+    "rush_hour_darkness_index": {"label": "Commute Darkness Index", "description": "0–1 score measuring how much of morning and evening rush hour occurs in darkness."},
+    "day_of_week": {"label": "Day of Week", "description": "Numeric weekday (0=Sunday .. 6=Saturday) capturing weekly traffic rhythm."},
+    "is_weekend": {"label": "Weekend Flag", "description": "1 on Saturdays and Sundays when commuter rush drops."},
+    "is_friday_rush": {"label": "Friday Afternoon Rush", "description": "1 on Fridays when weekend travel and highway volume peak."},
+    "is_monday_morning": {"label": "Monday Commute Flag", "description": "1 on Mondays when commercial and commuter traffic restarts."},
+    "is_payday_window": {"label": "Payday Window", "description": "1 during days 24–28 of the month (löningshelg travel and shopping surge)."},
+    "is_holiday_travel_window": {"label": "Holiday Travel Window", "description": "1 during major Swedish school breaks and winter holiday travel weeks."},
+    "day_of_year": {"label": "Day of Year", "description": "Calendar day (1–365) tracking seasonal progression."},
+    "sin_doy": {"label": "Seasonal Cycle (Sine)", "description": "Smooth yearly cycle coordinate paired with cosine for continuous seasons."},
+    "cos_doy": {"label": "Seasonal Cycle (Cosine)", "description": "Smooth yearly cycle coordinate peaking in winter/summer."},
+    "is_wildlife_rutting_season": {"label": "Autumn Wildlife Season", "description": "1 during October–November when moose and deer movement peaks."},
+    "truck_fleet_share": {"label": "Combined Truck Fleet Share", "description": "Share of light and heavy trucks in the county's active vehicle fleet."},
+    "two_wheeler_share": {"label": "Motorcycle & Moped Share", "description": "Share of motorcycles and mopeds registered in the county."},
+    "tractor_share": {"label": "Tractor & A-Traktor Share", "description": "Share of tractors and slow-moving vehicles in the regional fleet."},
+    "vehicles_per_capita": {"label": "Vehicles per Resident", "description": "Active vehicles divided by county population, indicating car dependency."},
+    "wildlife_rate_per_10k_veh": {"label": "Historical Wildlife Rate", "description": "Pre-2026 county-month wildlife collisions per 10,000 vehicles."},
+    "moose_crash_share": {"label": "Moose Collision Share", "description": "Historical share of county wildlife crashes involving moose (high severity)."},
+    "hist_truck_crash_share": {"label": "Historical Truck Crash Share", "description": "2015–2025 county share of road casualties involving light or heavy trucks."},
+    "hist_vru_crash_share": {"label": "Historical Cyclist/Pedestrian Share", "description": "2015–2025 county share of road crashes involving cyclists, scooters, MC, or pedestrians (sidewalk slips excluded)."},
+    "hist_severe_iss9_share": {"label": "Historical Severe Injury Share", "description": "2015–2025 county share of road casualties classified as severe (ISS 9+, sidewalk slips excluded)."},
+}
 
 TARGET_COLUMNS = {
     "traffic_accidents": "count_traffic_accidents",
@@ -80,16 +128,16 @@ def load_training_data(
 ) -> Tuple[pd.DataFrame, pd.Series, pd.Series, pd.DataFrame]:
     """
     Loads daily historical training matrix from mart_county_risk_daily.
-    
+
     Returns:
-        X: Feature DataFrame containing meteorological, lag, baseline, temporal, and spatial signals
+        X: Feature DataFrame (all-cause signals, excluding county coordinates)
         y: Target series (counts)
-        exposure_offset: np.log(registered_vehicles) for Poisson link offset
-        metadata: DataFrame containing incident_date, county_code, county_name, capital, police_region
+        exposure_offset: np.log(daily_vehicle_km) for Poisson link offset
+        metadata: DataFrame containing incident_date, county_code, county_name, capital, police_region, daily_million_vkt
     """
     if target not in TARGET_COLUMNS:
         raise ValueError(f"Unknown target '{target}'. Valid targets: {list(TARGET_COLUMNS.keys())}")
-    
+
     target_col = TARGET_COLUMNS[target]
     con = get_db_connection(db_path)
     try:
@@ -103,10 +151,11 @@ def load_training_data(
 
     X = df[FEATURE_COLUMNS].copy()
     y = df[target_col].copy()
-    exposure_offset = df["log_registered_vehicles"].copy()
-    metadata = df[[
-        "incident_date", "county_code", "county_name", "capital", "police_region"
-    ]].copy()
+    exposure_offset = df["log_daily_vkt"].copy() if "log_daily_vkt" in df.columns else df["log_registered_vehicles"].copy()
+    meta_cols = ["incident_date", "county_code", "county_name", "capital", "police_region"]
+    if "daily_million_vkt" in df.columns:
+        meta_cols.append("daily_million_vkt")
+    metadata = df[meta_cols].copy()
 
     return X, y, exposure_offset, metadata
 
@@ -115,12 +164,12 @@ def load_forecast_features(
     db_path: str = DEFAULT_DB_PATH,
 ) -> Tuple[pd.DataFrame, pd.Series, pd.DataFrame]:
     """
-    Loads forward-looking 10-day NWP features from mart_forecast_10d_features.
-    
+    Loads forward-looking 10-day features from mart_forecast_10d_features.
+
     Returns:
         X_forecast: Feature DataFrame aligned with FEATURE_COLUMNS
-        exposure_offset: np.log(registered_vehicles)
-        metadata: DataFrame containing forecast metadata, baseline rates, and lead hours
+        exposure_offset: np.log(daily_vehicle_km)
+        metadata: DataFrame containing forecast metadata, lead hours, and daily_million_vkt
     """
     con = get_db_connection(db_path)
     try:
@@ -133,11 +182,14 @@ def load_forecast_features(
         raise RuntimeError("No records found in mart_forecast_10d_features. Run dbt build first.")
 
     X_forecast = df[FEATURE_COLUMNS].copy()
-    exposure_offset = df["log_registered_vehicles"].copy()
-    metadata = df[[
+    exposure_offset = df["log_daily_vkt"].copy() if "log_daily_vkt" in df.columns else df["log_registered_vehicles"].copy()
+    meta_cols = [
         "reference_time", "forecast_date", "county_code", "county_name", "capital",
         "police_region", "min_lead_hours", "max_lead_hours"
-    ]].copy()
+    ]
+    if "daily_million_vkt" in df.columns:
+        meta_cols.append("daily_million_vkt")
+    metadata = df[meta_cols].copy()
 
     return X_forecast, exposure_offset, metadata
 
@@ -227,3 +279,11 @@ def load_observed_crash_profile(db_path: str = DEFAULT_DB_PATH) -> dict:
         "multi_vehicle_share_pct": round(float(summary_row[5] or 0.0) * 100.0, 1),
         "vehicle_breakdown": vehicle_breakdown,
     }
+
+
+def load_historical_crash_shares(filepath: str = DEFAULT_CRASH_SHARES_PATH) -> list:
+    """Loads precomputed 2015–2025 county crash mode shares (sidewalk slips excluded)."""
+    if not os.path.exists(filepath):
+        return []
+    with open(filepath, "r", encoding="utf-8") as f:
+        return json.load(f)

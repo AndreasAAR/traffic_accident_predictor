@@ -174,6 +174,21 @@ This document tracks significant architectural decisions, constraints, trade-off
      * Never replace county-normalized relative risk with raw counts alone (otherwise Stockholm/Västra Götaland/Skåne stay permanently red).
      * Keep Trafikverket Open API (active roadworks/*vägarbete*, live traffic flow) strictly as an optional Phase 7+ enhancement so fragile new APIs do not stall the core zero-API feature upgrades.
 
+---
+
+## ADR-014: Driven VKT Exposure Anchor, Coordinate-Free Trees, Walk-Forward Verification, & Operational Load UI
+* **Date:** 2026-12-06
+* **Status:** Accepted
+* **Context:**
+  1. Using `centroid_lat`/`centroid_lon` inside LightGBM allowed trees to memorize county identities (`43.3%` gain), while passing `init_score` without the log base-rate intercept caused LightGBM (`boost_from_average=false`) to start from `exp(0)=1.0`/county and over-predict total dispatches by ~2×.
+  2. Scoring historical days in-sample masked true generalization, and Polisen polling outage gaps (`2026-10-29`–`30`) injected artificial zero days.
+  3. Emergency crews and motorists need explicit **expected accident counts, callout ranges, road blockages, and rate per 100M driven km** rather than abstract `+73%` ratios or raw `°C` clutter.
+* **Decision:**
+  1. Ingest county annual driven mileage from Trafikanalys (`api.trafa.se`, `t10094`/`t10092`/`t10091`/`t10093`) and compute 2015–2025 county crash mode shares (`county_historical_crash_shares.json`) combining light + heavy trucks and subtracting pedestrian sidewalk slips (`Gående fallolyckor`).
+  2. Anchor `init_score = compute_log_vkt_rate(...) + log_daily_vkt`, remove `centroid_lat`/`centroid_lon` from `FEATURE_COLUMNS`, filter `int_county_weather_incidents.sql` strictly to dates with active Polisen polling, and score the Track Record tab via strict expanding-window walk-forward folds.
+  3. Lead the UI with `Estimated Sweden accidents` (with `10–90%` range), `Estimated road-blockage callouts`, `Total Load` vs. `Per 100M km` map lenses, and accessible `ⓘ` tooltips across metrics and drivers.
+
+
 
 
 

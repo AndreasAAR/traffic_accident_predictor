@@ -81,11 +81,18 @@ SELECT
     f.centroid_lon,
     f.police_region,
     v.registered_passenger_cars,
+    v.daily_million_vkt,
+    v.log_daily_vkt,
     v.log_registered_vehicles,
+    v.truck_fleet_share,
     v.heavy_freight_share,
     v.two_wheeler_share,
     v.tractor_share,
     v.vehicles_per_capita,
+    v.hist_car_crash_share,
+    v.hist_truck_crash_share,
+    v.hist_vru_crash_share,
+    v.hist_severe_iss9_share,
 
     -- Historical Pre-2026 Wildlife Prior
     COALESCE(wp.wildlife_daily_rate_per_10k_veh, 0.25) AS wildlife_rate_per_10k_veh,

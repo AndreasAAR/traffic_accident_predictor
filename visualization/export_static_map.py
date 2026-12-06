@@ -14,17 +14,17 @@ GITHUB_REPO_URL = "https://github.com/AndreasAAR/traffic_accident_predictor"
 PAGES_DEMO_URL = "https://andreasaar.github.io/traffic_accident_predictor/docs/"
 
 COLOR_TIERS = {
-    "LOW": "#64748b",       # Calm Neutral Slate (<= +5%)
-    "MODERATE": "#d97706",  # Amber (+6% to +20%)
-    "HIGH": "#ea580c",      # Orange (+21% to +40%)
-    "SEVERE": "#dc2626",    # Red (> +40%)
+    "LOW": "#64748b",       # Calm Neutral Slate
+    "MODERATE": "#d97706",  # Amber
+    "HIGH": "#ea580c",      # Orange
+    "SEVERE": "#dc2626",    # Red
 }
 
 TIER_LABELS = {
-    "LOW": "Normal Risk (<= +5%)",
-    "MODERATE": "Guarded (+6% to +20%)",
-    "HIGH": "Elevated (+21% to +40%)",
-    "SEVERE": "High Risk (> +40%)",
+    "LOW": "Lower 50% Regional Load",
+    "MODERATE": "50th–75th Percentile",
+    "HIGH": "75th–90th Percentile",
+    "SEVERE": "Top 10% Regional Load",
 }
 
 AUTOMATED_TEST_COUNT = 57
@@ -53,15 +53,13 @@ def export_manifest(
     for d in all_dates:
         d_preds = [p for p in preds_list if p["forecast_date"] == d]
         total_incidents = round(sum(p.get("predicted_incidents", 0.0) for p in d_preds), 2)
-        total_baseline = round(sum(p.get("daily_baseline", p.get("calm_weather_baseline", 0.0)) for p in d_preds), 2)
-        overall_lift_pct = round(((total_incidents - total_baseline) / max(total_baseline, 0.01)) * 100.0, 1) if total_baseline > 0 else 0.0
+        total_blockages = round(sum(p.get("expected_blockages", 0.0) for p in d_preds), 2)
         severe_count = sum(1 for p in d_preds if p.get("risk_tier") == "SEVERE")
         high_count = sum(1 for p in d_preds if p.get("risk_tier") == "HIGH")
         halka_alerts = sum(1 for p in d_preds if p.get("halka_transition") == 1)
         date_summaries[d] = {
             "total_predicted_incidents": total_incidents,
-            "total_typical_baseline": total_baseline,
-            "national_overall_risk_pct": overall_lift_pct,
+            "total_expected_blockages": total_blockages,
             "severe_counties": severe_count,
             "high_counties": high_count,
             "halka_alerts": halka_alerts,
@@ -69,11 +67,11 @@ def export_manifest(
         }
 
     manifest_data = {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "id": "traffic-accident-predictor",
-        "title": "Swedish Regional Traffic Incident Predictor (All-Cause 5-Pillar Lakehouse)",
+        "title": "Swedish Regional Traffic Incident Predictor (All-Cause VKT Lakehouse)",
         "short_name": "Traffic Incident Predictor",
-        "tagline": "Work-in-progress decision-support lakehouse predicting all-cause regional traffic incident risk across Sweden's 21 counties.",
+        "tagline": "Work-in-progress decision-support lakehouse estimating daily regional traffic accident load and road-blockage risk across Sweden's 21 counties.",
         "category": "Data Engineering & Machine Learning",
         "domain": "Public Safety, Mobility, Meteorology & Emergency Logistics",
         "status": "work-in-progress",
@@ -89,7 +87,7 @@ def export_manifest(
             "dbt-duckdb",
             "LightGBM",
             "Poisson Loss",
-            "Exposure Offsets",
+            "VKT Exposure Offsets",
             "Leaflet.js",
             "GitHub Actions",
             "Python 3.11",
@@ -97,9 +95,9 @@ def export_manifest(
         ],
         "metrics": {
             "model_family": "LightGBM Poisson Regressor",
-            "evaluation_metric": "Poisson Deviance",
-            "test_deviance": round(float(model_metrics.get("poisson_deviance", 0.5042)), 4),
-            "rmse": round(float(model_metrics.get("rmse", 0.2608)), 4),
+            "evaluation_metric": "Walk-Forward Poisson Deviance",
+            "test_deviance": round(float(model_metrics.get("poisson_deviance", 0.4515)), 4),
+            "rmse": round(float(model_metrics.get("rmse", 0.54)), 4),
             "counties_covered": 21,
             "forecast_horizon_days": len(all_dates),
             "evaluated_days": int(track_record.get("evaluated_days", 0)),
@@ -119,7 +117,7 @@ def export_manifest(
             "recommended_iframe_height": "920px",
             "responsive": True,
             "card_badge": "WIP · LIVE TELEMETRY",
-            "card_highlight": "21 Swedish Counties · 5-Pillar All-Cause Poisson Risk",
+            "card_highlight": "21 Swedish Counties · Operational Accident Load",
         },
     }
 
@@ -139,9 +137,8 @@ def build_risk_map(
 ) -> str:
     """
     Renders a calm, editorial 3-view web UI aligned with the MyWebpage Pokédex design system.
-    Supports automatic OS light/night mode, ?embed=1 iframe integration, all-cause regional
-    traffic incident risk decomposed into baseline context vs. weather lift, a Forecast vs.
-    Actual Track Record tab, and an Observed Crash Profile tab from Polisen articles.
+    Leads with explicit accident load (Total Load vs. Per 100M Driven km), blockage estimates,
+    walk-forward out-of-sample verification, crash profile tables, and plain-English (i) tooltips.
     """
     if not os.path.exists(predictions_path):
         raise FileNotFoundError(f"Predictions not found at {predictions_path}. Run inference first.")
@@ -164,6 +161,7 @@ def build_risk_map(
     if not track_record:
         track_record = {
             "evaluated_days": 0,
+            "total_polled_days": 0,
             "target_benchmark_days": 30,
             "daily_series": [],
             "county_breakdown": [],
@@ -178,6 +176,7 @@ def build_risk_map(
         "multi_vehicle_share_pct": 0.0,
         "vehicle_breakdown": [],
     }
+    historical_crash_shares = pred_payload.get("historical_crash_shares", []) or []
 
     all_dates = sorted(list({p["forecast_date"] for p in preds_list}))
     initial_date = target_date if target_date in all_dates else all_dates[0]
@@ -189,43 +188,36 @@ def build_risk_map(
         d_preds = [p for p in preds_list if p["forecast_date"] == d]
         by_date_predictions[d] = {p["county_name"]: p for p in d_preds}
 
-        total_incidents = sum(p.get("predicted_incidents", 0.0) for p in d_preds)
-        total_baseline = sum(p.get("daily_baseline", p.get("calm_weather_baseline", 0.0)) for p in d_preds)
-        national_overall_pct = ((total_incidents - total_baseline) / max(total_baseline, 0.01)) * 100.0 if total_baseline > 0 else 0.0
+        total_incidents = sum(float(p.get("predicted_incidents", 0.0)) for p in d_preds)
+        total_blockages = sum(float(p.get("expected_blockages", float(p.get("predicted_incidents", 0.0)) * 0.185)) for p in d_preds)
+        # Normal-approximation Sweden daily range (10th to 90th percentile across 21 Poisson counties)
+        band = 1.28 * (max(total_incidents, 0.01) ** 0.5)
+        nat_p10 = max(0, int(round(total_incidents - band)))
+        nat_p90 = max(nat_p10 + 1, int(round(total_incidents + band)))
 
-        def _row_pct(row: Dict[str, Any]) -> float:
-            return float(row.get("overall_risk_pct", row.get("risk_pct_change", row.get("weather_effect_pct", 0.0))))
-
-        elevated_count = sum(1 for p in d_preds if _row_pct(p) > 5.0)
-        spike_count = sum(1 for p in d_preds if _row_pct(p) > 20.0)
         halka_count = sum(1 for p in d_preds if p.get("halka_transition") == 1)
-
-        daylight_vals = [float(p["daylight_hours"]) for p in d_preds if p.get("daylight_hours") is not None]
-        min_daylight = round(min(daylight_vals), 1) if daylight_vals else None
 
         peak_county = max(
             d_preds,
-            key=lambda p: (_row_pct(p), p.get("predicted_incidents", 0.0)),
+            key=lambda p: (float(p.get("predicted_incidents", 0.0)), float(p.get("accidents_per_100m_vkt", 0.0))),
         )
-        peak_pct = round(_row_pct(peak_county), 1)
 
         date_kpis[d] = {
-            "total_incidents": round(total_incidents, 2),
-            "total_baseline": round(total_baseline, 2),
-            "national_overall_pct": round(national_overall_pct, 1),
-            "elevated_count": elevated_count,
-            "spike_count": spike_count,
+            "total_incidents": round(total_incidents, 1),
+            "nat_p10": nat_p10,
+            "nat_p90": nat_p90,
+            "total_blockages": round(total_blockages, 1),
             "halka_count": halka_count,
-            "min_daylight": min_daylight,
             "peak_county": peak_county.get("county_name", "--"),
-            "peak_pct": peak_pct,
             "peak_pred": round(float(peak_county.get("predicted_incidents", 0.0)), 2),
-            "peak_base": round(float(peak_county.get("daily_baseline", 0.0)), 2),
+            "peak_p10": int(peak_county.get("p10_incidents", 0)),
+            "peak_p90": int(peak_county.get("p90_incidents", 1)),
         }
 
     evaluated_days = int(track_record.get("evaluated_days", 0))
+    total_polled_days = int(track_record.get("total_polled_days", evaluated_days))
     target_days = int(track_record.get("target_benchmark_days", 30))
-    progress_pct = min(100, int(round((evaluated_days / max(target_days, 1)) * 100)))
+    progress_pct = min(100, int(round((total_polled_days / max(target_days, 1)) * 100)))
     deviance_str = f"{float(model_metrics.get('poisson_deviance', 0.0)):.3f}" if "poisson_deviance" in model_metrics else "--"
     rmse_str = f"{float(model_metrics.get('rmse', 0.0)):.2f}" if "rmse" in model_metrics else "--"
     mae_str = f"{float(model_metrics.get('mae', 0.0)):.2f}" if "mae" in model_metrics else "--"
@@ -238,6 +230,7 @@ def build_risk_map(
     track_record_json_str = json.dumps(track_record)
     feature_importances_json_str = json.dumps(feature_importances)
     crash_profile_json_str = json.dumps(crash_profile)
+    historical_shares_json_str = json.dumps(historical_crash_shares)
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -278,12 +271,12 @@ def build_risk_map(
       --accent-hover: #1d4ed8;
       --accent-soft: rgba(37, 99, 235, 0.08);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
       --radius: 12px;
       --radius-sm: 8px;
       --max-width: 980px;
 
-      /* Relative risk tones (Light) */
+      /* Operational quantile tones (Light) */
       --risk-normal-bg: #e2e8f0;
       --risk-normal-text: #475569;
       --risk-mod-bg: #fef3c7;
@@ -309,9 +302,9 @@ def build_risk_map(
       --accent-hover: #93c5fd;
       --accent-soft: rgba(96, 165, 250, 0.12);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
 
-      /* Relative risk tones (Dark) */
+      /* Operational quantile tones (Dark) */
       --risk-normal-bg: #1e293b;
       --risk-normal-text: #94a3b8;
       --risk-mod-bg: rgba(245, 158, 11, 0.28);
@@ -542,7 +535,76 @@ def build_risk_map(
       color: var(--text-faint);
     }}
 
-    /* Segmented Toolbar & Filter Pills (Pokédex Pattern) */
+    /* Accessible (i) Hover/Focus Tooltips */
+    .info-tip {{
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-style: normal;
+      color: var(--text-faint);
+      border: 1px solid var(--border-strong);
+      margin-left: 0.32rem;
+      cursor: help;
+      vertical-align: middle;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }}
+
+    .info-tip:hover,
+    .info-tip:focus-visible {{
+      color: var(--accent);
+      border-color: var(--accent);
+      outline: none;
+    }}
+
+    .info-bubble {{
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 245px;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      color: var(--text-muted);
+      font-family: "Inter", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      white-space: normal;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 900;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }}
+
+    .info-tip.tip-right .info-bubble {{
+      left: 0;
+      transform: none;
+    }}
+
+    .info-tip.tip-left .info-bubble {{
+      left: auto;
+      right: 0;
+      transform: none;
+    }}
+
+    .info-tip:hover .info-bubble,
+    .info-tip:focus-visible .info-bubble {{
+      opacity: 1;
+      visibility: visible;
+    }}
+
+    /* Segmented Toolbar & Filter Pills */
     .view-toolbar {{
       display: flex;
       align-items: center;
@@ -580,6 +642,34 @@ def build_risk_map(
       background: var(--text);
       color: var(--bg);
       border-color: var(--text);
+    }}
+
+    .lens-toggle {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }}
+
+    .lens-btn {{
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }}
+
+    .lens-btn.active {{
+      background: var(--text);
+      color: var(--bg);
     }}
 
     /* Date Horizon Strip */
@@ -620,18 +710,10 @@ def build_risk_map(
       border-color: var(--text);
     }}
 
-    .spike-dot {{
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ea580c;
-      display: inline-block;
-    }}
-
-    /* Stat Boxes (Pokédex .pokedex-stats Pattern) */
+    /* Stat Boxes */
     .pokedex-stats {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 0.85rem;
       margin-bottom: 1.25rem;
     }}
@@ -640,11 +722,11 @@ def build_risk_map(
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.95rem 1.1rem;
+      padding: 0.95rem 1.05rem;
     }}
 
     .stat-value {{
-      font-size: 1.55rem;
+      font-size: 1.42rem;
       font-weight: 700;
       line-height: 1.15;
       color: var(--text);
@@ -656,6 +738,14 @@ def build_risk_map(
       font-size: 0.8rem;
       color: var(--text-faint);
       margin-top: 0.28rem;
+      line-height: 1.35;
+    }}
+
+    .stat-sub {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
     }}
 
     /* Cards & Workspace Split */
@@ -668,7 +758,7 @@ def build_risk_map(
 
     .workspace-grid {{
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 1.1rem;
       align-items: stretch;
     }}
@@ -733,8 +823,9 @@ def build_risk_map(
 
     .panel-head {{
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 0.5rem;
       padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--border);
@@ -747,7 +838,7 @@ def build_risk_map(
       padding: 0;
       color: var(--accent);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
     }}
@@ -802,8 +893,8 @@ def build_risk_map(
       font-variant-numeric: tabular-nums;
       padding: 0.16rem 0.48rem;
       border-radius: 6px;
-      min-width: 58px;
       text-align: right;
+      white-space: nowrap;
     }}
 
     /* Track Record & Crash Profile Views */
@@ -835,19 +926,25 @@ def build_risk_map(
 
     .driver-row {{
       display: grid;
-      grid-template-columns: 185px 1fr 48px;
+      grid-template-columns: 230px 1fr 48px;
       align-items: center;
       gap: 0.75rem;
       padding: 0.38rem 0;
       font-size: 0.82rem;
     }}
 
+    @media (max-width: 640px) {{
+      .driver-row {{
+        grid-template-columns: 165px 1fr 44px;
+      }}
+    }}
+
     .driver-name {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
+      font-size: 0.81rem;
       color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
       white-space: nowrap;
     }}
 
@@ -1042,19 +1139,18 @@ def build_risk_map(
 
   <main class="container site-main">
     <section class="standalone-hero">
-      <span class="eyebrow">Work in Progress · 5-Pillar All-Cause Lakehouse</span>
+      <span class="eyebrow">Work in Progress · All-Cause Traffic Load Lakehouse</span>
       <h1>Swedish Regional Traffic Incident Predictor</h1>
       <p class="lead">
-        Predicting regional road incident risk across Sweden's 21 counties up to 10 days ahead by combining
-        multi-class fleet exposure, Swedish mobility &amp; holiday rhythms, county-latitude daylight,
-        historical wildlife priors, and SMHI meteorological hazards.
+        Estimating daily traffic accident load and road-blockage risk across Sweden's 21 counties up to 10 days ahead
+        using driven vehicle-kilometers, fleet mix, daylight &amp; mobility calendars, wildlife priors, and SMHI weather forecasts.
       </p>
     </section>
 
     <div class="wip-banner">
       <span>
-        <strong>Ongoing calibration:</strong> GitHub Actions ingests SMHI forecasts &amp; Polisen dispatches 24/7.
-        Benchmarks sharpen as the 30-day live winter sample completes ({evaluated_days} / {target_days} days logged).
+        <strong>Ongoing calibration:</strong> GitHub Actions polls Polisen dispatches &amp; SMHI forecasts 24/7.
+        Walk-forward verification tracks {total_polled_days} / {target_days} target winter days so far.
       </span>
       <span class="meta-date">Updated {short_updated}</span>
     </div>
@@ -1062,7 +1158,7 @@ def build_risk_map(
     <div class="view-toolbar">
       <div class="filter-bar" role="tablist" aria-label="Dashboard view">
         <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-view="forecast">
-          10-Day Incident Risk
+          10-Day Incident Forecast
         </button>
         <button class="filter-btn" type="button" role="tab" aria-selected="false" data-view="track-record">
           Forecast vs. Actual Track Record ({evaluated_days}/{target_days}d)
@@ -1074,44 +1170,82 @@ def build_risk_map(
       <span class="meta-date" id="activeDateMeta"></span>
     </div>
 
-    <!-- VIEW 1: 10-Day All-Cause Incident Risk -->
+    <!-- VIEW 1: 10-Day Operational Accident Forecast -->
     <section id="view-forecast">
       <div class="date-strip" id="datePills"></div>
 
       <div class="pokedex-stats">
         <div class="stat-box">
           <div class="stat-value" id="kpiExpectedTotal">--</div>
-          <div class="stat-label" id="kpiExpectedSub">Expected Sweden incidents / day</div>
+          <div class="stat-label">
+            Estimated Sweden accidents
+            <span class="info-tip tip-right" tabindex="0" aria-label="Explain Estimated Sweden accidents">i
+              <span class="info-bubble" role="tooltip">Expected 24-hour count of police-dispatched road traffic accidents across all 21 counties, scaled by daily driven vehicle-kilometers.</span>
+            </span>
+          </div>
+          <div class="stat-sub" id="kpiExpectedRange">Range: --</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-value" id="kpiElevated">--</div>
-          <div class="stat-label">Counties elevated (&gt; +5% vs. avg)</div>
-        </div>
+
         <div class="stat-box">
           <div class="stat-value" id="kpiPeak">--</div>
-          <div class="stat-label" id="kpiPeakLabel">Peak county incident risk</div>
+          <div class="stat-label">
+            <span id="kpiPeakLabel">Highest county load</span>
+            <span class="info-tip" tabindex="0" aria-label="Explain Highest county load">i
+              <span class="info-bubble" role="tooltip">County expecting the highest volume of police-dispatched road accidents on the selected date — guides ambulance, police, and road-repair staffing.</span>
+            </span>
+          </div>
+          <div class="stat-sub" id="kpiPeakRange">--</div>
         </div>
+
         <div class="stat-box">
-          <div class="stat-value" id="kpiHazards">--</div>
-          <div class="stat-label" id="kpiHazardsSub">Freeze–thaw alerts · Min daylight</div>
+          <div class="stat-value" id="kpiBlockages">--</div>
+          <div class="stat-label">
+            Estimated road-blockage callouts
+            <span class="info-tip" tabindex="0" aria-label="Explain road-blockage callouts">i
+              <span class="info-bubble" role="tooltip">Expected crashes causing lane or road closures across Sweden, estimated from county accident load and the observed Polisen blockage rate (~18.5%).</span>
+            </span>
+          </div>
+          <div class="stat-sub">Needs tow / traffic diversion</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-value" id="kpiHalka">--</div>
+          <div class="stat-label">
+            Freeze–thaw (0°C) black-ice risk
+            <span class="info-tip tip-left" tabindex="0" aria-label="Explain freeze-thaw risk">i
+              <span class="info-bubble" role="tooltip">Counties forecast to cross 0°C between daytime melt and sub-zero road cooling (halka), when surface moisture refreezes into black ice.</span>
+            </span>
+          </div>
+          <div class="stat-sub">Counties crossing 0°C today</div>
         </div>
       </div>
 
       <div class="workspace-grid">
         <div class="card map-card">
           <div id="map"></div>
-          <div class="map-legend" aria-label="Incident risk legend">
-            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-normal-bg);"></span>Normal ≤+5%</span>
-            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-mod-bg);"></span>+6–20%</span>
-            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-high-bg);"></span>+21–40%</span>
-            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-severe-bg);"></span>&gt;+40%</span>
+          <div class="map-legend" aria-label="Regional load legend">
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-normal-bg);"></span>Lower 50%</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-mod-bg);"></span>50–75th</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-high-bg);"></span>75–90th</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: var(--risk-severe-bg);"></span>Top 10%</span>
           </div>
         </div>
 
         <aside class="card ranking-card">
           <div class="panel-head">
-            <h3>Regional Risk vs. County Avg</h3>
-            <button class="reset-btn" type="button" id="resetMapBtn">Reset view</button>
+            <div style="display:flex;align-items:center;gap:0.2rem;">
+              <h3>Regional Accident Forecast</h3>
+              <span class="info-tip tip-left" tabindex="0" aria-label="Explain Total Load vs Per 100M km">i
+                <span class="info-bubble" role="tooltip"><strong>Total Load:</strong> Expected daily accidents for emergency callout staffing.<br><strong>Per 100M km:</strong> Expected accidents per 100 million driven vehicle-km so drivers can compare road risk across small and large counties.</span>
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <div class="lens-toggle" role="group" aria-label="Display metric lens">
+                <button class="lens-btn active" type="button" data-lens="load">Total Load</button>
+                <button class="lens-btn" type="button" data-lens="rate">Per 100M km</button>
+              </div>
+              <button class="reset-btn" type="button" id="resetMapBtn">Reset</button>
+            </div>
           </div>
           <div class="county-scroll" id="countyList"></div>
         </aside>
@@ -1123,52 +1257,81 @@ def build_risk_map(
       <div class="card track-card">
         <div class="panel-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
           <h3>30-Day Live Winter Verification Progress</h3>
-          <span class="meta-date">{evaluated_days} / {target_days} days ({progress_pct}%)</span>
+          <span class="meta-date">{total_polled_days} / {target_days} days collected ({progress_pct}%)</span>
         </div>
         <div class="progress-track" aria-label="30-day data collection progress">
           <div class="progress-fill" style="width: {progress_pct}%;"></div>
         </div>
         <p style="margin: 0.6rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
-          Tracks how closely daily Poisson predictions match actual Polisen traffic dispatches.
-          Full calibration conclusions lock in once 30+ verified days accumulate.
+          Walk-forward out-of-sample evaluation: each date is predicted strictly using models trained only on earlier days ({evaluated_days} out-of-sample test days scored after warm-up).
         </p>
       </div>
 
       <div class="pokedex-stats">
         <div class="stat-box">
           <div class="stat-value">{deviance_str}</div>
-          <div class="stat-label">Out-of-sample Poisson deviance</div>
+          <div class="stat-label">
+            Out-of-sample Poisson deviance
+            <span class="info-tip tip-right" tabindex="0" aria-label="Explain Poisson deviance">i
+              <span class="info-bubble" role="tooltip">Error score built for rare daily count events (0, 1, 2...). Lower is better; penalizes confident wrong guesses more than mild misses.</span>
+            </span>
+          </div>
         </div>
         <div class="stat-box">
           <div class="stat-value">{rmse_str}</div>
-          <div class="stat-label">County-day RMSE</div>
+          <div class="stat-label">
+            County-day RMSE
+            <span class="info-tip" tabindex="0" aria-label="Explain County-day RMSE">i
+              <span class="info-bubble" role="tooltip">Root Mean Squared Error: typical prediction error per county per day in accident counts. Lower is better and large misses weigh extra heavily.</span>
+            </span>
+          </div>
         </div>
         <div class="stat-box">
           <div class="stat-value">{mae_str}</div>
-          <div class="stat-label">County-day MAE</div>
+          <div class="stat-label">
+            County-day MAE
+            <span class="info-tip" tabindex="0" aria-label="Explain County-day MAE">i
+              <span class="info-bubble" role="tooltip">Mean Absolute Error: average absolute difference between predicted and actual daily accidents in a county (e.g. 0.24 accidents/day).</span>
+            </span>
+          </div>
         </div>
         <div class="stat-box">
           <div class="stat-value">{AUTOMATED_TEST_COUNT} / {AUTOMATED_TEST_COUNT}</div>
-          <div class="stat-label">Automated pytest checks</div>
+          <div class="stat-label">
+            Automated pytest checks
+            <span class="info-tip tip-left" tabindex="0" aria-label="Explain automated tests">i
+              <span class="info-bubble" role="tooltip">Offline unit tests verifying fetchers, feature store leakage guards, Poisson offset scaling, and UI generation.</span>
+            </span>
+          </div>
         </div>
       </div>
 
       <div class="card track-card">
         <div class="panel-head">
-          <h3>Daily Sweden Total: Predicted vs. Observed Dispatches</h3>
+          <div style="display:flex;align-items:center;gap:0.2rem;">
+            <h3>Out-of-Sample Walk-Forward: Predicted vs. Observed Accidents</h3>
+            <span class="info-tip tip-left" tabindex="0" aria-label="Explain walk-forward chart">i
+              <span class="info-bubble" role="tooltip">Every point on this chart is predicted strictly before seeing that day's Polisen events (no in-sample fitting). The shaded band marks the 10–90% expected daily spread.</span>
+            </span>
+          </div>
           <span class="meta-date">Poisson 10–90% band</span>
         </div>
         <div class="chart-wrap" id="trackChart"></div>
         <div class="chart-legend">
-          <span><span style="display:inline-block;width:12px;height:2px;background:var(--accent);vertical-align:middle;margin-right:5px;"></span>Model predicted</span>
+          <span><span style="display:inline-block;width:12px;height:2px;background:var(--accent);vertical-align:middle;margin-right:5px;"></span>Out-of-sample predicted</span>
           <span><span style="display:inline-block;width:10px;height:10px;background:var(--accent-soft);border:1px solid var(--border);vertical-align:middle;margin-right:5px;"></span>10–90% uncertainty</span>
-          <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--text);vertical-align:middle;margin-right:5px;"></span>Observed Polisen events</span>
+          <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--text);vertical-align:middle;margin-right:5px;"></span>Observed Polisen accidents</span>
         </div>
       </div>
 
       <div class="card track-card">
         <div class="panel-head">
-          <h3>Top Model Feature Drivers</h3>
+          <div style="display:flex;align-items:center;gap:0.2rem;">
+            <h3>Top Model Feature Drivers</h3>
+            <span class="info-tip tip-right" tabindex="0" aria-label="Explain feature drivers">i
+              <span class="info-bubble" role="tooltip">Signals the LightGBM trees rely on most (county coordinates are hidden to prevent location memorization). Hover each driver for details.</span>
+            </span>
+          </div>
           <span class="meta-date">Normalized LightGBM gain</span>
         </div>
         <div id="featureDriversList"></div>
@@ -1176,8 +1339,8 @@ def build_risk_map(
 
       <div class="card track-card">
         <div class="panel-head">
-          <h3>County Prediction vs. Observed Totals</h3>
-          <span class="meta-date">{evaluated_days}-day window</span>
+          <h3>County Out-of-Sample Predicted vs. Observed Totals</h3>
+          <span class="meta-date">{evaluated_days}-day holdout sum</span>
         </div>
         <div style="overflow-x: auto;">
           <table class="data-table" id="trackCountyTable">
@@ -1196,7 +1359,7 @@ def build_risk_map(
       </div>
     </section>
 
-    <!-- VIEW 3: Observed Crash Profile (Polisen Editorial NLP) -->
+    <!-- VIEW 3: Observed Crash Profile (Polisen NLP + Historical Vehicle Shares) -->
     <section id="view-crash-profile" class="is-hidden">
       <div class="pokedex-stats">
         <div class="stat-box">
@@ -1219,8 +1382,8 @@ def build_risk_map(
 
       <div class="card track-card">
         <div class="panel-head">
-          <h3>Observed Vehicle &amp; Road-User Involvement</h3>
-          <span class="meta-date">Full-text Polisen NLP extraction</span>
+          <h3>Observed Vehicle &amp; Road-User Involvement (Live Polisen Articles)</h3>
+          <span class="meta-date">Full-text Swedish NLP</span>
         </div>
         <div style="overflow-x: auto;">
           <table class="data-table" id="crashProfileTable">
@@ -1237,25 +1400,52 @@ def build_risk_map(
           </table>
         </div>
       </div>
+
+      <div class="card track-card">
+        <div class="panel-head">
+          <div style="display:flex;align-items:center;gap:0.2rem;">
+            <h3>10-Year County Road Crash Mode Shares (2015–2025)</h3>
+            <span class="info-tip tip-right" tabindex="0" aria-label="Explain historical crash mode shares">i
+              <span class="info-bubble" role="tooltip">Computed from 2015–2025 county casualty tables with non-vehicle pedestrian sidewalk slips excluded and light + heavy trucks combined into one Trucks category.</span>
+            </span>
+          </div>
+          <span class="meta-date">Sidewalk slips excluded</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="historicalSharesTable">
+            <thead>
+              <tr>
+                <th>County</th>
+                <th class="num-col">Road Casualties</th>
+                <th class="num-col">Passenger Car</th>
+                <th class="num-col">Trucks (Light+Heavy)</th>
+                <th class="num-col">Cyclist / Ped / MC</th>
+                <th class="num-col">Severe (ISS 9+)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <details class="card method-details">
       <summary>
-        <span>How all-cause regional risk is modeled &amp; decomposed</span>
+        <span>How the 5-pillar model estimates accident load</span>
         <span class="meta-date">DuckDB · dbt · LightGBM Poisson</span>
       </summary>
       <div class="method-grid">
         <div>
-          <h4>1. Fleet &amp; Exposure Offset</h4>
-          <p>Active vehicles across passenger cars, heavy trucks, buses, two-wheelers, and tractors set each county's exposure offset (<code>exp(raw_score + init_score)</code>) so predictions compare risk fairly across sizes.</p>
+          <h4>1. Driven Vehicle-Km Anchor</h4>
+          <p>Each county's starting baseline scales proportionally with real daily driven vehicle-kilometers (active fleet mix × Trafikanalys county mileage) so expected load matches real road traffic volume.</p>
         </div>
         <div>
-          <h4>2. Daylight, Mobility &amp; Wildlife</h4>
-          <p>Astronomical sunrise/sunset math tracks rush-hour darkness across Sweden's latitude span alongside payday/holiday calendars and pre-2026 county wildlife collision priors.</p>
+          <h4>2. Coordinate-Free Learning</h4>
+          <p>County latitude/longitude and region labels are hidden from the decision trees, forcing the model to learn from daylight duration, mobility calendars, fleet mix, wildlife priors, and weather.</p>
         </div>
         <div>
-          <h4>3. Conditional Weather Lift</h4>
-          <p>SMHI <code>snow1g</code> hazards are scored against a dry, calm counterfactual on the same date so every county shows both its <strong>overall risk vs. county average</strong> and the isolated <strong>weather multiplier</strong>.</p>
+          <h4>3. Walk-Forward Verification</h4>
+          <p>Historical accuracy is scored strictly out-of-sample (training only on prior dates before predicting the next day), preventing data leakage as the 30-day live sample accumulates.</p>
         </div>
       </div>
     </details>
@@ -1263,7 +1453,7 @@ def build_risk_map(
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Prototype decision-support for Swedish road incident risk · Real open data (SMHI, Polisen, SCB, Trafikanalys, NVR)</span>
+      <span>Prototype decision-support for Swedish road incident load · Real open data (SMHI, Polisen, SCB, Trafikanalys, NVR)</span>
       <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">Source on GitHub ↗</a>
     </div>
   </footer>
@@ -1277,8 +1467,10 @@ def build_risk_map(
     const trackRecord = {track_record_json_str};
     const featureImportances = {feature_importances_json_str};
     const crashProfile = {crash_profile_json_str};
+    const historicalCrashShares = {historical_shares_json_str};
 
     let activeDate = "{initial_date}";
+    let activeLens = "load"; // "load" (accidents/day) | "rate" (per 100M vehicle-km)
     let map = null;
     let tileLayer = null;
     let geojsonLayer = null;
@@ -1297,23 +1489,26 @@ def build_risk_map(
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }}
 
-    function formatPct(pct) {{
-      if (pct === undefined || pct === null || isNaN(pct)) return '--';
-      const rounded = Math.round(pct);
-      if (rounded > 0) return `+${{rounded}}%`;
-      if (rounded < 0) return `${{rounded}}%`;
-      return '0%';
+    function metricValueForLens(pred) {{
+      if (activeLens === 'rate') {{
+        return Number(pred.accidents_per_100m_vkt ?? 0);
+      }}
+      return Number(pred.predicted_incidents ?? 0);
     }}
 
-    function rowRiskPct(pred) {{
-      return Number(pred.overall_risk_pct ?? pred.risk_pct_change ?? pred.weather_effect_pct ?? 0);
+    function computeDateCutoffs() {{
+      const datePreds = Object.values(byDatePredictions[activeDate] || {{}});
+      const vals = datePreds.map(metricValueForLens).sort((a, b) => a - b);
+      if (!vals.length) return {{ p50: 0, p75: 0, p90: 0 }};
+      const pick = (q) => vals[Math.min(vals.length - 1, Math.floor(q * (vals.length - 1)))];
+      return {{ p50: pick(0.50), p75: pick(0.75), p90: pick(0.90) }};
     }}
 
-    function styleTokensForPct(pct) {{
-      if (pct > 40) return {{ bg: cssVar('--risk-severe-bg'), fg: cssVar('--risk-severe-text'), label: 'High Risk' }};
-      if (pct > 20) return {{ bg: cssVar('--risk-high-bg'), fg: cssVar('--risk-high-text'), label: 'Elevated' }};
-      if (pct > 5) return {{ bg: cssVar('--risk-mod-bg'), fg: cssVar('--risk-mod-text'), label: 'Guarded' }};
-      return {{ bg: cssVar('--risk-normal-bg'), fg: cssVar('--risk-normal-text'), label: 'Normal' }};
+    function styleTokensForValue(val, cutoffs) {{
+      if (val > cutoffs.p90 && val > 0) return {{ bg: cssVar('--risk-severe-bg'), fg: cssVar('--risk-severe-text'), label: 'Top 10%' }};
+      if (val > cutoffs.p75 && val > 0) return {{ bg: cssVar('--risk-high-bg'), fg: cssVar('--risk-high-text'), label: '75–90th' }};
+      if (val > cutoffs.p50 && val > 0) return {{ bg: cssVar('--risk-mod-bg'), fg: cssVar('--risk-mod-text'), label: '50–75th' }};
+      return {{ bg: cssVar('--risk-normal-bg'), fg: cssVar('--risk-normal-text'), label: 'Lower 50%' }};
     }}
 
     function applyTheme(theme, persist) {{
@@ -1376,8 +1571,9 @@ def build_risk_map(
     function getFeatureStyle(feature) {{
       const cname = feature.properties.name || '';
       const pred = (byDatePredictions[activeDate] || {{}})[cname] || {{}};
-      const pct = rowRiskPct(pred);
-      const tokens = styleTokensForPct(pct);
+      const cutoffs = computeDateCutoffs();
+      const val = metricValueForLens(pred);
+      const tokens = styleTokensForValue(val, cutoffs);
       return {{
         fillColor: tokens.bg,
         weight: 1.1,
@@ -1409,10 +1605,12 @@ def build_risk_map(
 
           layer.bindTooltip(() => {{
             const pred = (byDatePredictions[activeDate] || {{}})[cname] || {{}};
-            const pct = rowRiskPct(pred);
-            const incidents = pred.predicted_incidents !== undefined ? pred.predicted_incidents : '--';
-            const temp = pred.avg_temp_c !== undefined ? `${{pred.avg_temp_c}}°C` : '--';
-            return `<strong>${{cname}}</strong> · ${{formatPct(pct)}} vs avg · ${{incidents}}/d · ${{temp}}`;
+            const acc = pred.predicted_incidents !== undefined ? Number(pred.predicted_incidents).toFixed(2) : '--';
+            const rate = pred.accidents_per_100m_vkt !== undefined ? Number(pred.accidents_per_100m_vkt).toFixed(2) : '--';
+            if (activeLens === 'rate') {{
+              return `<strong>${{cname}}</strong> · ${{rate}} / 100M km (${{acc}} acc./d)`;
+            }}
+            return `<strong>${{cname}}</strong> · ${{acc}} estimated accidents`;
           }}, {{ sticky: true, direction: 'auto' }});
         }}
       }}).addTo(map);
@@ -1421,27 +1619,32 @@ def build_risk_map(
     function showPopup(feature, latlng) {{
       const cname = feature.properties.name || '';
       const pred = (byDatePredictions[activeDate] || {{}})[cname] || {{}};
-      const overallPct = rowRiskPct(pred);
-      const ctxPct = Number(pred.baseline_context_pct ?? 0);
-      const wxPct = Number(pred.weather_effect_pct ?? 0);
-      const tokens = styleTokensForPct(overallPct);
-      const incidents = pred.predicted_incidents !== undefined ? pred.predicted_incidents : '--';
-      const baseline = pred.daily_baseline !== undefined ? pred.daily_baseline : '--';
-      const daylight = pred.daylight_hours !== undefined ? `${{Number(pred.daylight_hours).toFixed(1)}}h daylight` : '';
-      const temp = pred.avg_temp_c !== undefined ? `${{pred.avg_temp_c}}°C` : '--';
+      const cutoffs = computeDateCutoffs();
+      const val = metricValueForLens(pred);
+      const tokens = styleTokensForValue(val, cutoffs);
+
+      const incidents = pred.predicted_incidents !== undefined ? Number(pred.predicted_incidents).toFixed(2) : '--';
+      const p10 = pred.p10_incidents !== undefined ? pred.p10_incidents : 0;
+      const p90 = pred.p90_incidents !== undefined ? pred.p90_incidents : 1;
+      const blockages = pred.expected_blockages !== undefined ? Number(pred.expected_blockages).toFixed(2) : '--';
+      const rate100m = pred.accidents_per_100m_vkt !== undefined ? Number(pred.accidents_per_100m_vkt).toFixed(2) : '--';
+      const vktM = pred.daily_million_vkt !== undefined ? `${{Number(pred.daily_million_vkt).toFixed(1)}}M km/d` : '--';
+      const daylight = pred.daylight_hours !== undefined ? `${{Number(pred.daylight_hours).toFixed(1)}}h` : '--';
       const precip = pred.precip_mm !== undefined ? `${{pred.precip_mm}} mm` : '--';
-      const wind = pred.wind_gust_ms !== undefined ? `${{pred.wind_gust_ms}} m/s` : '--';
       const halka = pred.halka_transition === 1 ? 'Freeze–thaw (0°C)' : 'Normal';
+
+      const badgeText = activeLens === 'rate' ? `${{rate100m}} / 100M km` : `${{incidents}} acc.`;
 
       const content = `
         <div class="popup-head">
           <span>${{cname}}</span>
-          <span class="effect-pill" style="background:${{tokens.bg}};color:${{tokens.fg}};min-width:auto;">${{formatPct(overallPct)}}</span>
+          <span class="effect-pill" style="background:${{tokens.bg}};color:${{tokens.fg}};">${{badgeText}}</span>
         </div>
-        <div class="popup-row"><span>Expected vs. county avg:</span><span>${{incidents}} vs ${{baseline}} / day (${{formatPct(overallPct)}})</span></div>
-        <div class="popup-row"><span>Calendar, daylight &amp; wildlife:</span><span>${{formatPct(ctxPct)}}${{daylight ? ' (' + daylight + ')' : ''}}</span></div>
-        <div class="popup-row"><span>Weather multiplier:</span><span>${{formatPct(wxPct)}} (${{temp}}, ${{precip}})</span></div>
-        <div class="popup-row"><span>Peak wind / road:</span><span>${{wind}} · ${{halka}}</span></div>
+        <div class="popup-row"><span>Expected accidents:</span><span>${{incidents}} (range ${{p10}}–${{p90}})</span></div>
+        <div class="popup-row"><span>Estimated blockages:</span><span>${{blockages}}</span></div>
+        <div class="popup-row"><span>Rate per 100M driven km:</span><span>${{rate100m}}</span></div>
+        <div class="popup-row"><span>Daily driven distance:</span><span>${{vktM}}</span></div>
+        <div class="popup-row"><span>Daylight / precip / road:</span><span>${{daylight}} · ${{precip}} · ${{halka}}</span></div>
       `;
 
       L.popup().setLatLng(latlng).setContent(content).openOn(map);
@@ -1449,10 +1652,11 @@ def build_risk_map(
 
     function renderCountyList() {{
       const datePreds = byDatePredictions[activeDate] || {{}};
+      const cutoffs = computeDateCutoffs();
       const sorted = Object.values(datePreds).sort((a, b) => {{
-        const pa = rowRiskPct(a);
-        const pb = rowRiskPct(b);
-        if (pb !== pa) return pb - pa;
+        const va = metricValueForLens(a);
+        const vb = metricValueForLens(b);
+        if (vb !== va) return vb - va;
         return Number(b.predicted_incidents ?? 0) - Number(a.predicted_incidents ?? 0);
       }});
 
@@ -1460,16 +1664,28 @@ def build_risk_map(
       listContainer.innerHTML = '';
 
       sorted.forEach(c => {{
-        const pct = rowRiskPct(c);
-        const tokens = styleTokensForPct(pct);
+        const val = metricValueForLens(c);
+        const tokens = styleTokensForValue(val, cutoffs);
         const row = document.createElement('div');
         row.className = 'county-row';
-        const incTxt = c.predicted_incidents !== undefined ? `${{Number(c.predicted_incidents).toFixed(2)}}/d` : '--';
-        const tempTxt = c.avg_temp_c !== undefined ? `${{Number(c.avg_temp_c).toFixed(1)}}°C` : '';
+
+        let subTxt = '';
+        let pillTxt = '';
+        if (activeLens === 'rate') {{
+          const vktTxt = c.daily_million_vkt !== undefined ? `${{Number(c.daily_million_vkt).toFixed(1)}}M km/d` : '--';
+          subTxt = vktTxt;
+          pillTxt = `${{val.toFixed(1)}} / 100M km`;
+        }} else {{
+          const p10 = c.p10_incidents !== undefined ? c.p10_incidents : 0;
+          const p90 = c.p90_incidents !== undefined ? c.p90_incidents : 1;
+          subTxt = `${{p10}}–${{p90}} range`;
+          pillTxt = `${{val.toFixed(2)}} acc.`;
+        }}
+
         row.innerHTML = `
           <span class="county-name">${{c.county_name}}</span>
-          <span class="county-sub">${{incTxt}}${{tempTxt ? ' · ' + tempTxt : ''}}</span>
-          <span class="effect-pill" style="background:${{tokens.bg}};color:${{tokens.fg}};">${{formatPct(pct)}}</span>
+          <span class="county-sub">${{subTxt}}</span>
+          <span class="effect-pill" style="background:${{tokens.bg}};color:${{tokens.fg}};">${{pillTxt}}</span>
         `;
         row.onclick = () => {{
           if (!geojsonLayer) return;
@@ -1487,26 +1703,25 @@ def build_risk_map(
     function updateDashboard() {{
       const kpis = dateKpis[activeDate] || {{
         total_incidents: 0,
-        total_baseline: 0,
-        national_overall_pct: 0,
-        elevated_count: 0,
+        nat_p10: 0,
+        nat_p90: 1,
+        total_blockages: 0,
         halka_count: 0,
-        min_daylight: null,
         peak_county: '--',
-        peak_pct: 0,
         peak_pred: 0,
-        peak_base: 0,
+        peak_p10: 0,
+        peak_p90: 1,
       }};
 
       const shortDate = activeDate.split(' ')[0];
       document.getElementById('activeDateMeta').innerText = `Forecast date · ${{shortDate}}`;
-      document.getElementById('kpiExpectedTotal').innerText = `${{Number(kpis.total_incidents).toFixed(1)}} / day`;
-      document.getElementById('kpiExpectedSub').innerText = `${{formatPct(kpis.national_overall_pct)}} vs. avg (${{Number(kpis.total_baseline).toFixed(1)}}/d)`;
-      document.getElementById('kpiElevated').innerText = `${{kpis.elevated_count}} / 21`;
-      document.getElementById('kpiPeak').innerText = formatPct(kpis.peak_pct);
-      document.getElementById('kpiPeakLabel').innerText = `${{kpis.peak_county}} · ${{kpis.peak_pred}} vs ${{kpis.peak_base}}/d`;
-      const dlText = kpis.min_daylight !== null ? `${{kpis.min_daylight}}h min` : '--';
-      document.getElementById('kpiHazards').innerText = `${{kpis.halka_count}} · ${{dlText}}`;
+      document.getElementById('kpiExpectedTotal').innerText = `${{Number(kpis.total_incidents).toFixed(1)}} accidents`;
+      document.getElementById('kpiExpectedRange').innerText = `Range: ${{kpis.nat_p10}}–${{kpis.nat_p90}} accidents`;
+      document.getElementById('kpiPeak').innerText = `${{Number(kpis.peak_pred).toFixed(2)}} accidents`;
+      document.getElementById('kpiPeakLabel').innerText = `Highest load · ${{kpis.peak_county}}`;
+      document.getElementById('kpiPeakRange').innerText = `Range: ${{kpis.peak_p10}}–${{kpis.peak_p90}} today`;
+      document.getElementById('kpiBlockages').innerText = `~${{Number(kpis.total_blockages).toFixed(1)}} blockages`;
+      document.getElementById('kpiHalka').innerText = `${{kpis.halka_count}} of 21 counties`;
 
       renderCountyList();
       if (geojsonLayer) geojsonLayer.setStyle(getFeatureStyle);
@@ -1522,8 +1737,7 @@ def build_risk_map(
         btn.className = `date-pill ${{d === activeDate ? 'active' : ''}}`;
         const shortDate = d.split(' ')[0].slice(5);
         const dayLabel = idx === 0 ? 'Today' : `D+${{idx}}`;
-        const hasSpike = (dateKpis[d]?.spike_count || 0) > 0;
-        btn.innerHTML = `${{dayLabel}} · ${{shortDate}}${{hasSpike ? '<span class="spike-dot" title="County risk > +20%"></span>' : ''}}`;
+        btn.innerText = `${{dayLabel}} · ${{shortDate}}`;
         btn.onclick = () => {{
           activeDate = d;
           document.querySelectorAll('.date-pill').forEach(el => el.classList.remove('active'));
@@ -1539,7 +1753,7 @@ def build_risk_map(
       const chartEl = document.getElementById('trackChart');
 
       if (!series.length) {{
-        chartEl.innerHTML = '<p style="color:var(--text-faint);font-size:0.85rem;">No historical verification series logged yet.</p>';
+        chartEl.innerHTML = '<p style="color:var(--text-faint);font-size:0.85rem;">No out-of-sample walk-forward series logged yet.</p>';
       }} else {{
         const w = 780, h = 230, padL = 36, padR = 16, padT = 16, padB = 28;
         const plotW = w - padL - padR;
@@ -1572,14 +1786,14 @@ def build_risk_map(
         const dotsSvg = series.map((d, i) => {{
           const cx = xAt(i).toFixed(1);
           const cy = yAt(d.actual_total).toFixed(1);
-          return `<circle cx="${{cx}}" cy="${{cy}}" r="3.6" fill="var(--text)"><title>${{d.date}}: Observed ${{d.actual_total}} vs Predicted ${{d.predicted_total}}</title></circle>`;
+          return `<circle cx="${{cx}}" cy="${{cy}}" r="3.6" fill="var(--text)"><title>${{d.date}}: Observed ${{d.actual_total}} vs OOS Predicted ${{d.predicted_total}}</title></circle>`;
         }}).join('');
 
         const labelIdx = [0, Math.floor((series.length - 1) / 2), series.length - 1].filter((v, i, a) => a.indexOf(v) === i);
         const xLabels = labelIdx.map(i => `<text x="${{xAt(i).toFixed(1)}}" y="${{h - 6}}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--text-faint)">${{series[i].date.slice(5)}}</text>`).join('');
 
         chartEl.innerHTML = `
-          <svg viewBox="0 0 ${{w}} ${{h}}" style="width:100%;height:auto;display:block;" role="img" aria-label="Predicted vs Observed daily dispatches">
+          <svg viewBox="0 0 ${{w}} ${{h}}" style="width:100%;height:auto;display:block;" role="img" aria-label="Out-of-sample Predicted vs Observed daily accidents">
             ${{gridSvg}}
             <path d="${{bandPath}}" fill="var(--accent-soft)" />
             <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${{linePts}}" />
@@ -1596,9 +1810,14 @@ def build_risk_map(
         const maxImp = Math.max(...featureImportances.map(f => Number(f.importance_pct || 0)), 1);
         driversEl.innerHTML = featureImportances.map(f => {{
           const wPct = Math.min(100, (Number(f.importance_pct || 0) / maxImp) * 100).toFixed(1);
+          const label = f.label || f.feature;
+          const desc = f.description || '';
+          const tipHtml = desc
+            ? `<span class="info-tip tip-right" tabindex="0" aria-label="Explain ${{label}}">i<span class="info-bubble" role="tooltip">${{desc}}</span></span>`
+            : '';
           return `
             <div class="driver-row">
-              <span class="driver-name" title="${{f.feature}}">${{f.feature}}</span>
+              <span class="driver-name">${{label}}${{tipHtml}}</span>
               <div class="driver-bar-track"><div class="driver-bar-fill" style="width:${{wPct}}%;"></div></div>
               <span class="meta-date" style="text-align:right;">${{Number(f.importance_pct).toFixed(1)}}%</span>
             </div>
@@ -1639,18 +1858,50 @@ def build_risk_map(
       const breakdown = crashProfile.vehicle_breakdown || [];
       if (!breakdown.length) {{
         tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-faint);">No Polisen article vehicle breakdown available yet.</td></tr>';
-        return;
+      }} else {{
+        breakdown.forEach(item => {{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${{item.label}}</td>
+            <td class="num-col">${{item.incident_count}}</td>
+            <td class="num-col">${{Number(item.share_pct).toFixed(1)}}%</td>
+            <td class="num-col">${{Number(item.injury_rate_pct).toFixed(1)}}%</td>
+            <td class="num-col">${{Number(item.blockage_rate_pct).toFixed(1)}}%</td>
+          `;
+          tbody.appendChild(tr);
+        }});
       }}
-      breakdown.forEach(item => {{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${{item.label}}</td>
-          <td class="num-col">${{item.incident_count}}</td>
-          <td class="num-col">${{Number(item.share_pct).toFixed(1)}}%</td>
-          <td class="num-col">${{Number(item.injury_rate_pct).toFixed(1)}}%</td>
-          <td class="num-col">${{Number(item.blockage_rate_pct).toFixed(1)}}%</td>
-        `;
-        tbody.appendChild(tr);
+
+      const histBody = document.querySelector('#historicalSharesTable tbody');
+      histBody.innerHTML = '';
+      if (!historicalCrashShares.length) {{
+        histBody.innerHTML = '<tr><td colspan="6" style="color:var(--text-faint);">Historical county crash mode shares not generated yet.</td></tr>';
+      }} else {{
+        historicalCrashShares.forEach(r => {{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${{r.county_name}}</td>
+            <td class="num-col">${{Number(r.road_casualties_2015_2025).toLocaleString()}}</td>
+            <td class="num-col">${{(Number(r.hist_car_crash_share) * 100).toFixed(1)}}%</td>
+            <td class="num-col">${{(Number(r.hist_truck_crash_share) * 100).toFixed(1)}}%</td>
+            <td class="num-col">${{(Number(r.hist_vru_crash_share) * 100).toFixed(1)}}%</td>
+            <td class="num-col">${{(Number(r.hist_severe_iss9_share) * 100).toFixed(1)}}%</td>
+          `;
+          histBody.appendChild(tr);
+        }});
+      }}
+    }}
+
+    function initLensToggle() {{
+      const btns = document.querySelectorAll('.lens-btn[data-lens]');
+      btns.forEach(btn => {{
+        btn.addEventListener('click', () => {{
+          activeLens = btn.getAttribute('data-lens');
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCountyList();
+          if (geojsonLayer) geojsonLayer.setStyle(getFeatureStyle);
+        }});
       }});
     }}
 
@@ -1701,6 +1952,7 @@ def build_risk_map(
 
     window.addEventListener('DOMContentLoaded', () => {{
       initThemeListeners();
+      initLensToggle();
       initViewTabs();
       renderDatePills();
       initMap();

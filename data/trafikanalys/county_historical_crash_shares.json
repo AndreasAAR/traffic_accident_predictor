@@ -1,0 +1,191 @@
+[
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "road_casualties_2015_2025": 72799,
+    "hist_car_crash_share": 0.4097,
+    "hist_truck_crash_share": 0.0321,
+    "hist_vru_crash_share": 0.5296,
+    "hist_severe_iss9_share": 0.0265
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "road_casualties_2015_2025": 12005,
+    "hist_car_crash_share": 0.4129,
+    "hist_truck_crash_share": 0.0303,
+    "hist_vru_crash_share": 0.53,
+    "hist_severe_iss9_share": 0.026
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "road_casualties_2015_2025": 11636,
+    "hist_car_crash_share": 0.4708,
+    "hist_truck_crash_share": 0.0364,
+    "hist_vru_crash_share": 0.468,
+    "hist_severe_iss9_share": 0.0216
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "road_casualties_2015_2025": 19036,
+    "hist_car_crash_share": 0.3539,
+    "hist_truck_crash_share": 0.023,
+    "hist_vru_crash_share": 0.6018,
+    "hist_severe_iss9_share": 0.0275
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "road_casualties_2015_2025": 10728,
+    "hist_car_crash_share": 0.4957,
+    "hist_truck_crash_share": 0.0353,
+    "hist_vru_crash_share": 0.4419,
+    "hist_severe_iss9_share": 0.0346
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "road_casualties_2015_2025": 7170,
+    "hist_car_crash_share": 0.4488,
+    "hist_truck_crash_share": 0.036,
+    "hist_vru_crash_share": 0.4958,
+    "hist_severe_iss9_share": 0.0374
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "road_casualties_2015_2025": 9289,
+    "hist_car_crash_share": 0.4771,
+    "hist_truck_crash_share": 0.0309,
+    "hist_vru_crash_share": 0.4717,
+    "hist_severe_iss9_share": 0.0335
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "road_casualties_2015_2025": 1678,
+    "hist_car_crash_share": 0.5215,
+    "hist_truck_crash_share": 0.0399,
+    "hist_vru_crash_share": 0.4172,
+    "hist_severe_iss9_share": 0.0107
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "road_casualties_2015_2025": 5440,
+    "hist_car_crash_share": 0.4241,
+    "hist_truck_crash_share": 0.0228,
+    "hist_vru_crash_share": 0.5252,
+    "hist_severe_iss9_share": 0.0265
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "road_casualties_2015_2025": 64431,
+    "hist_car_crash_share": 0.3038,
+    "hist_truck_crash_share": 0.0202,
+    "hist_vru_crash_share": 0.6522,
+    "hist_severe_iss9_share": 0.0435
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "road_casualties_2015_2025": 16508,
+    "hist_car_crash_share": 0.3222,
+    "hist_truck_crash_share": 0.0242,
+    "hist_vru_crash_share": 0.6323,
+    "hist_severe_iss9_share": 0.0377
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "road_casualties_2015_2025": 56297,
+    "hist_car_crash_share": 0.4072,
+    "hist_truck_crash_share": 0.0299,
+    "hist_vru_crash_share": 0.5234,
+    "hist_severe_iss9_share": 0.039
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "road_casualties_2015_2025": 10754,
+    "hist_car_crash_share": 0.4767,
+    "hist_truck_crash_share": 0.039,
+    "hist_vru_crash_share": 0.4495,
+    "hist_severe_iss9_share": 0.0427
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "road_casualties_2015_2025": 9235,
+    "hist_car_crash_share": 0.4956,
+    "hist_truck_crash_share": 0.0389,
+    "hist_vru_crash_share": 0.4361,
+    "hist_severe_iss9_share": 0.0379
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "road_casualties_2015_2025": 13693,
+    "hist_car_crash_share": 0.4308,
+    "hist_truck_crash_share": 0.0294,
+    "hist_vru_crash_share": 0.5133,
+    "hist_severe_iss9_share": 0.0369
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "road_casualties_2015_2025": 11591,
+    "hist_car_crash_share": 0.4773,
+    "hist_truck_crash_share": 0.0365,
+    "hist_vru_crash_share": 0.4326,
+    "hist_severe_iss9_share": 0.0447
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "road_casualties_2015_2025": 5340,
+    "hist_car_crash_share": 0.5459,
+    "hist_truck_crash_share": 0.0545,
+    "hist_vru_crash_share": 0.3599,
+    "hist_severe_iss9_share": 0.0423
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "road_casualties_2015_2025": 9254,
+    "hist_car_crash_share": 0.5038,
+    "hist_truck_crash_share": 0.0491,
+    "hist_vru_crash_share": 0.3964,
+    "hist_severe_iss9_share": 0.032
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "road_casualties_2015_2025": 4228,
+    "hist_car_crash_share": 0.5038,
+    "hist_truck_crash_share": 0.0556,
+    "hist_vru_crash_share": 0.3555,
+    "hist_severe_iss9_share": 0.0499
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "road_casualties_2015_2025": 12314,
+    "hist_car_crash_share": 0.3607,
+    "hist_truck_crash_share": 0.0367,
+    "hist_vru_crash_share": 0.5516,
+    "hist_severe_iss9_share": 0.0335
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "road_casualties_2015_2025": 6315,
+    "hist_car_crash_share": 0.5351,
+    "hist_truck_crash_share": 0.0673,
+    "hist_vru_crash_share": 0.3322,
+    "hist_severe_iss9_share": 0.0374
+  }
+]

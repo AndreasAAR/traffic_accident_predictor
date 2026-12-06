@@ -18,11 +18,15 @@ def test_build_risk_map(tmp_path):
     assert "prefers-color-scheme: dark" in html
     assert "data-theme" in html
     assert "data-embed" in html
-    assert "10-Day Incident Risk" in html
+    assert "10-Day Incident Forecast" in html
     assert "Forecast vs. Actual Track Record" in html
     assert "Observed Crash Profile" in html
+    assert "info-tip" in html
+    assert "accidents" in html
+    assert "blockages" in html
     assert "Work in Progress" in html
     assert "strada" not in html.lower()
+    assert "centroid_lat" not in html
 
 
 def test_export_manifest(tmp_path):
