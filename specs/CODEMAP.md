@@ -60,15 +60,16 @@ weather_traffic_incident_prediction_sweden/
 * `data/lakehouse.duckdb`: In-process analytical DuckDB database reading Parquet and JSON partitions.
 * [`dbt_project/seeds/county_centroids.csv`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/seeds/county_centroids.csv): Spatial baseline seed mapping 21 Swedish counties, capitals, coordinates, and police regions.
 * `dbt_project/models/staging/`:
-  * `stg_polisen_events.sql`: Cleansed, deduplicated police dispatches categorized into traffic accidents/hazards.
-  * `stg_polisen_articles.sql`: Full Polisen editorial articles with NLP flags (`has_injury`, `has_road_blockage`, `extracted_roads`, `vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`).
-  * `stg_smhi_forecasts.sql`: Unnested hourly weather parameters from 10-day `snow1g` forecasts with lead-time calculation.
+  * `stg_polisen_events.sql`: Cleansed, deduplicated police dispatches normalizing possessive `-s län` county names with GPS nearest-centroid fallback and including all `Trafikolycka%` subtypes.
+  * `stg_polisen_articles.sql`: Full Polisen editorial articles with singular county normalization + GPS fallback and NLP flags (`has_injury`, `has_road_blockage`, `extracted_roads`, `vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`).
+  * `stg_smhi_forecasts.sql`: Unnested hourly weather parameters from 10-day `snow1g` forecasts (`forecasts_*T*Z.json.gz`, year-agnostic) with lead-time calculation.
+  * `stg_swedish_calendar.sql`: Deterministic Swedish calendar, regional school breaks, holidays/*klämdagar*, banking paydays, commute solar darkness/glare, and `calendar_vkt_multiplier`.
   * `stg_viltolyckor.sql`: Historical wildlife accident records (~395,000 rows) normalized to county centroids.
   * `stg_vehicle_exposure.sql`: Multi-class active vehicle fleet exposure (`log_registered_vehicles`, heavy freight, two-wheeler, tractor shares) joined with SCB county population.
   * `stg_strada_monthly_accidents.sql`: Official STRADA multi-year monthly casualty matrix (2007–2025+) unnested and typed.
 * `dbt_project/models/intermediate/`:
-  * `int_county_weather_incidents.sql`: Spatio-temporal joins matching daily aggregated weather with elapsed incident counts.
-  * `int_county_wildlife_prior.sql`: Pre-2026 historical county-month wildlife crash rate & moose-share priors.
+  * `int_county_weather_incidents.sql`: Gap-safe 24h weather lags, complete-day Polisen filter (`>=30` daily events), and spatio-temporal joins.
+  * `int_county_wildlife_prior.sql`: Pre-2026 historical county × ISO-week wildlife crash rate, moose, roe deer, and wild boar shares (with monthly fallback).
   * `int_county_monthly_baseline.sql`: Dynamically calculates 19-year monthly baseline means, daily baseline rates, and seasonal multipliers from continuous STRADA lakehouse data.
 * `dbt_project/models/marts/`:
   * `mart_strada_monthly_kpis.sql`: Continuous official road casualty macro KPIs with YoY growth, 12-month trailing sums, and vehicle-normalized rates.
@@ -131,6 +132,7 @@ Every implementation file is matched with dedicated fast-running unit tests:
 | [`visualization/export_static_map.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/export_static_map.py) | [`tests/test_visualization.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_visualization.py) | Standalone Leaflet Executive Showcase HTML generation, date scrubber, dynamic KPI cards, manifest.json contract export. |
 | [`.github/workflows/polisen_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/polisen_fetcher.yml) & [`.github/workflows/smhi_forecast_fetcher.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/smhi_forecast_fetcher.yml) | [`tests/test_github_workflows.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_github_workflows.py) | Scheduled GitHub Actions workflows (2h Polisen, 3h SMHI) with concurrency locking and local task cleanup verification. |
 | [`tests/conftest.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/conftest.py) | Automatic verification | Audits every pytest session finish to `data/ingestion_metadata.db`. |
+| [`scripts/build_swedish_calendar_seed.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/build_swedish_calendar_seed.py) | [`tests/test_calendar.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_calendar.py) | Deterministic Swedish holidays, *klämdagar*, *sportlov*, banking paydays, commute darkness/glare, and dynamic VKT scaling. |
 
 ---
 

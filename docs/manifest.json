@@ -28,18 +28,18 @@
   "metrics": {
     "model_family": "LightGBM Poisson Regressor",
     "evaluation_metric": "Walk-Forward Poisson Deviance",
-    "test_deviance": 0.4515,
-    "rmse": 0.54,
+    "test_deviance": 1.2276,
+    "rmse": 1.076,
     "counties_covered": 21,
     "forecast_horizon_days": 11,
-    "evaluated_days": 8,
+    "evaluated_days": 7,
     "target_benchmark_days": 30,
     "anti_leakage_layers": 4,
-    "automated_test_count": 57,
+    "automated_test_count": 63,
     "synthetic_data": false
   },
   "forecast_metadata": {
-    "generated_at": "2026-12-06T14:13:55.711997",
+    "generated_at": "2026-12-06T19:00:20.760232",
     "dates_available": [
       "2026-12-06 00:00:00",
       "2026-12-07 00:00:00",
@@ -55,90 +55,90 @@
     ],
     "date_summaries": {
       "2026-12-06 00:00:00": {
-        "total_predicted_incidents": 1.94,
-        "total_expected_blockages": 0.37,
-        "severe_counties": 6,
+        "total_predicted_incidents": 6.05,
+        "total_expected_blockages": 1.11,
+        "severe_counties": 0,
         "high_counties": 0,
         "halka_alerts": 8,
         "county_count": 21
       },
       "2026-12-07 00:00:00": {
-        "total_predicted_incidents": 3.39,
-        "total_expected_blockages": 0.61,
-        "severe_counties": 9,
-        "high_counties": 2,
+        "total_predicted_incidents": 16.08,
+        "total_expected_blockages": 2.97,
+        "severe_counties": 6,
+        "high_counties": 3,
         "halka_alerts": 11,
         "county_count": 21
       },
       "2026-12-08 00:00:00": {
-        "total_predicted_incidents": 2.3,
-        "total_expected_blockages": 0.43,
-        "severe_counties": 4,
-        "high_counties": 1,
+        "total_predicted_incidents": 14.13,
+        "total_expected_blockages": 2.61,
+        "severe_counties": 0,
+        "high_counties": 3,
         "halka_alerts": 18,
         "county_count": 21
       },
       "2026-12-09 00:00:00": {
-        "total_predicted_incidents": 2.15,
-        "total_expected_blockages": 0.4,
-        "severe_counties": 5,
-        "high_counties": 1,
-        "halka_alerts": 9,
-        "county_count": 21
-      },
-      "2026-12-10 00:00:00": {
-        "total_predicted_incidents": 2.22,
-        "total_expected_blockages": 0.43,
-        "severe_counties": 4,
+        "total_predicted_incidents": 14.92,
+        "total_expected_blockages": 2.76,
+        "severe_counties": 3,
         "high_counties": 3,
         "halka_alerts": 9,
         "county_count": 21
       },
-      "2026-12-11 00:00:00": {
-        "total_predicted_incidents": 2.17,
-        "total_expected_blockages": 0.4,
-        "severe_counties": 4,
+      "2026-12-10 00:00:00": {
+        "total_predicted_incidents": 13.45,
+        "total_expected_blockages": 2.48,
+        "severe_counties": 0,
         "high_counties": 2,
+        "halka_alerts": 9,
+        "county_count": 21
+      },
+      "2026-12-11 00:00:00": {
+        "total_predicted_incidents": 14.73,
+        "total_expected_blockages": 2.73,
+        "severe_counties": 1,
+        "high_counties": 4,
         "halka_alerts": 8,
         "county_count": 21
       },
       "2026-12-12 00:00:00": {
-        "total_predicted_incidents": 1.79,
-        "total_expected_blockages": 0.33,
-        "severe_counties": 3,
+        "total_predicted_incidents": 6.05,
+        "total_expected_blockages": 1.14,
+        "severe_counties": 0,
         "high_counties": 0,
         "halka_alerts": 4,
         "county_count": 21
       },
       "2026-12-13 00:00:00": {
-        "total_predicted_incidents": 2.16,
-        "total_expected_blockages": 0.39,
-        "severe_counties": 4,
+        "total_predicted_incidents": 6.74,
+        "total_expected_blockages": 1.26,
+        "severe_counties": 0,
         "high_counties": 0,
         "halka_alerts": 0,
         "county_count": 21
       },
       "2026-12-14 00:00:00": {
-        "total_predicted_incidents": 3.06,
-        "total_expected_blockages": 0.58,
-        "severe_counties": 9,
-        "high_counties": 4,
+        "total_predicted_incidents": 16.64,
+        "total_expected_blockages": 3.07,
+        "severe_counties": 7,
+        "high_counties": 2,
         "halka_alerts": 3,
         "county_count": 21
       },
       "2026-12-15 00:00:00": {
-        "total_predicted_incidents": 1.94,
-        "total_expected_blockages": 0.36,
-        "severe_counties": 4,
-        "high_counties": 2,
+        "total_predicted_incidents": 13.72,
+        "total_expected_blockages": 2.52,
+        "severe_counties": 0,
+        "high_counties": 4,
         "halka_alerts": 3,
         "county_count": 21
       },
       "2026-12-16 00:00:00": {
-        "total_predicted_incidents": 2.15,
-        "total_expected_blockages": 0.38,
-        "severe_counties": 5,
-        "high_counties": 2,
+        "total_predicted_incidents": 13.11,
+        "total_expected_blockages": 2.41,
+        "severe_counties": 0,
+        "high_counties": 3,
         "halka_alerts": 9,
         "county_count": 21
       }

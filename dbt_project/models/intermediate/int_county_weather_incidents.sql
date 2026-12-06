@@ -24,6 +24,23 @@ WITH daily_weather AS (
     GROUP BY county_code, forecast_date
 ),
 
+daily_weather_with_lags AS (
+    SELECT
+        dw.*,
+        LAG(dw.incident_date, 1) OVER (PARTITION BY dw.county_code ORDER BY dw.incident_date) AS prev_weather_date,
+        LAG(dw.avg_temperature_c, 1) OVER (PARTITION BY dw.county_code ORDER BY dw.incident_date) AS raw_prev_temp_c,
+        LAG(dw.total_precipitation_mm, 1) OVER (PARTITION BY dw.county_code ORDER BY dw.incident_date) AS raw_prev_precip_mm
+    FROM daily_weather dw
+),
+
+complete_polisen_days AS (
+    SELECT event_date
+    FROM {{ ref('stg_polisen_events') }}
+    WHERE event_date IS NOT NULL
+    GROUP BY event_date
+    HAVING count(*) >= 30
+),
+
 daily_police AS (
     SELECT 
         county_code,
@@ -84,12 +101,30 @@ SELECT
     w.wind_gust_hazard_hours,
     w.near_freezing_humidity_hours,
     w.is_freezing_transition,
-    -- 24h Weather Memory & Transitions (Lags)
-    COALESCE(LAG(w.avg_temperature_c, 1) OVER (PARTITION BY w.county_code ORDER BY w.incident_date), w.avg_temperature_c) AS prev_day_temp_c,
-    ROUND(w.avg_temperature_c - COALESCE(LAG(w.avg_temperature_c, 1) OVER (PARTITION BY w.county_code ORDER BY w.incident_date), w.avg_temperature_c), 2) AS temp_change_24h,
-    COALESCE(LAG(w.total_precipitation_mm, 1) OVER (PARTITION BY w.county_code ORDER BY w.incident_date), 0.0) AS prev_day_precip_mm,
+    -- 24h Weather Memory & Transitions (Gap-safe Lags)
+    CASE
+        WHEN w.prev_weather_date IS NOT NULL AND date_diff('day', w.prev_weather_date, w.incident_date) = 1
+        THEN COALESCE(w.raw_prev_temp_c, w.avg_temperature_c)
+        ELSE w.avg_temperature_c
+    END AS prev_day_temp_c,
+    CASE
+        WHEN w.prev_weather_date IS NOT NULL AND date_diff('day', w.prev_weather_date, w.incident_date) = 1
+        THEN ROUND(w.avg_temperature_c - COALESCE(w.raw_prev_temp_c, w.avg_temperature_c), 2)
+        ELSE 0.0
+    END AS temp_change_24h,
+    CASE
+        WHEN w.prev_weather_date IS NOT NULL AND date_diff('day', w.prev_weather_date, w.incident_date) = 1
+        THEN COALESCE(w.raw_prev_precip_mm, 0.0)
+        ELSE 0.0
+    END AS prev_day_precip_mm,
     CASE 
-        WHEN COALESCE(LAG(w.avg_temperature_c, 1) OVER (PARTITION BY w.county_code ORDER BY w.incident_date), w.avg_temperature_c) <= 0.0 
+        WHEN (
+            CASE
+                WHEN w.prev_weather_date IS NOT NULL AND date_diff('day', w.prev_weather_date, w.incident_date) = 1
+                THEN COALESCE(w.raw_prev_temp_c, w.avg_temperature_c)
+                ELSE w.avg_temperature_c
+            END
+        ) <= 0.0 
          AND w.min_temperature_c <= 0.0 THEN 1 
         ELSE 0 
     END AS is_ground_freeze_retention,
@@ -102,7 +137,7 @@ SELECT
     COALESCE(wl.count_moose_accidents, 0) AS count_moose_accidents,
     COALESCE(wl.count_deer_accidents, 0) AS count_deer_accidents,
     COALESCE(wl.count_wild_boar_accidents, 0) AS count_wild_boar_accidents
-FROM daily_weather w
+FROM daily_weather_with_lags w
 JOIN {{ ref('county_centroids') }} c ON w.county_code = c.county_code
 LEFT JOIN {{ ref('stg_vehicle_exposure') }} v ON w.county_code = v.county_code
 LEFT JOIN daily_police p 
@@ -113,4 +148,4 @@ LEFT JOIN daily_wildlife wl
  AND w.incident_date = wl.incident_date
 WHERE w.incident_date < CURRENT_DATE
   AND w.incident_date <= (SELECT MAX(event_date) FROM {{ ref('stg_polisen_events') }})
-  AND w.incident_date IN (SELECT DISTINCT event_date FROM {{ ref('stg_polisen_events') }} WHERE event_date IS NOT NULL)
+  AND w.incident_date IN (SELECT event_date FROM complete_polisen_days)

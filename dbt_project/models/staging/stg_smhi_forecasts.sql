@@ -5,7 +5,7 @@ WITH raw_snapshots AS (
         TRY_CAST(fetched_at AS TIMESTAMP) AS fetched_at,
         TRY_CAST(reference_time AS TIMESTAMP) AS reference_time,
         forecasts::JSON AS forecasts_json
-    FROM read_json('../data/smhi/forecasts/forecasts_20261*.json.gz', columns={fetched_at: 'VARCHAR', reference_time: 'VARCHAR', forecasts: 'JSON'})
+    FROM read_json('../data/smhi/forecasts/forecasts_*T*Z.json.gz', columns={fetched_at: 'VARCHAR', reference_time: 'VARCHAR', forecasts: 'JSON'})
 ),
 
 county_forecasts AS (

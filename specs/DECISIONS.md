@@ -188,6 +188,21 @@ This document tracks significant architectural decisions, constraints, trade-off
   2. Anchor `init_score = compute_log_vkt_rate(...) + log_daily_vkt`, remove `centroid_lat`/`centroid_lon` from `FEATURE_COLUMNS`, filter `int_county_weather_incidents.sql` strictly to dates with active Polisen polling, and score the Track Record tab via strict expanding-window walk-forward folds.
   3. Lead the UI with `Estimated Sweden accidents` (with `10–90%` range), `Estimated road-blockage callouts`, `Total Load` vs. `Per 100M km` map lenses, and accessible `ⓘ` tooltips across metrics and drivers.
 
+---
+
+## ADR-015: Polisen Target Recovery, Gap-Safe Weather Lags, & Deterministic Swedish Calendar/Solar Layer
+* **Date:** 2026-12-06
+* **Status:** Accepted
+* **Context:**
+  1. Polisen's API uses possessive `-s län` suffixes for 16 consonant-ending counties (`Stockholms län`), which failed exact joins against canonical `county_centroids.csv` names (`Stockholm`), silently zeroing out 16 counties (and omitting `Trafikolycka, *` subtypes dropped another ~26% of dispatches).
+  2. Multi-week polling gaps allowed row-based `LAG()` in `int_county_weather_incidents.sql` to copy Oct 28 temperatures onto Dec 5, while partial boundary dates (`< 30` Polisen events/day) and a `forecasts_20261*` file glob introduced truncation and 2027 rollover risks.
+  3. Flat annual `daily_million_vkt` and coarse monthly daylight/holiday flags missed Swedish weekday/weekend traffic shifts, *klämdagar*, county-specific *sportlov* weeks, evening vs. morning commute darkness/glare, and ISO-week wildlife species shifts.
+* **Decision:**
+  1. Normalize Polisen county names in `stg_polisen_events.sql` and `stg_polisen_articles.sql` by stripping `-s` suffixes with a nearest GPS centroid fallback, include `Trafikolycka%` subtypes, exclude partial boundary days (`< 30` total Polisen events), guard `LAG()` with `date_diff('day', prev_weather_date, incident_date) = 1`, and widen SMHI globs to `forecasts_*T*Z.json.gz`.
+  2. **Reject synthetic accident backfilling** for missed polling gaps (per project rule against invented accident counts and to keep walk-forward Poisson deviance honest).
+  3. Add [`scripts/build_swedish_calendar_seed.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/build_swedish_calendar_seed.py) (`stg_swedish_calendar.sql`), ISO-week wildlife priors (`roe_deer_share`, `wild_boar_share`), commute-hour solar angles, and `calendar_vkt_multiplier`-scaled `daily_million_vkt`/`log_daily_vkt` across both training and inference marts (dropping monotonic `day_of_year`).
+
+
 
 
 

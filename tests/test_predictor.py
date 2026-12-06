@@ -11,6 +11,9 @@ from models.feature_store import load_training_data, load_forecast_features, FEA
 def test_feature_store_excludes_strada_and_coordinates():
     assert "centroid_lat" not in FEATURE_COLUMNS
     assert "centroid_lon" not in FEATURE_COLUMNS
+    assert "day_of_year" not in FEATURE_COLUMNS
+    for col in ("morning_rush_dark_share", "is_county_school_break", "roe_deer_share"):
+        assert col in FEATURE_COLUMNS
     _, _, _, train_meta = load_training_data(target="traffic_accidents")
     _, _, forecast_meta = load_forecast_features()
     for col in ("daily_baseline_rate", "seasonal_multiplier"):
