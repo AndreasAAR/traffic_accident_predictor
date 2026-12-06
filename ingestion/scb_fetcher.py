@@ -5,16 +5,14 @@ import json
 import requests
 from ingestion.db_logger import log_fetch
 
-SCB_API_URL = "https://api.scb.se/OV0104/v1/doris/en/ssd/BE/BE0101/BE0101A/BefolkningNy"
+SCB_API_URL = "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101A/BefolkManadCKM"
 SOURCE_NAME = "SCB Population"
 
 def fetch_population_data(output_dir="data/scb"):
     """
     Fetches the latest population data by county from Statistics Sweden (SCB).
     """
-    # Query for all counties (codes 01 to 25, though some numbers are skipped)
-    # Using wildcard '*' for Region to get all available regions,
-    # and filtering later for 2-digit county codes.
+    # Query for all regions and filter strictly for 2-digit county codes (excluding "00" Riket).
     query = {
       "query": [
         {
@@ -25,17 +23,24 @@ def fetch_population_data(output_dir="data/scb"):
           }
         },
         {
+          "code": "Alder",
+          "selection": {
+            "filter": "item",
+            "values": ["TotSA"]
+          }
+        },
+        {
           "code": "ContentsCode",
           "selection": {
             "filter": "item",
-            "values": ["BE0101N1"]
+            "values": ["000007SF"]
           }
         },
         {
           "code": "Tid",
           "selection": {
             "filter": "top",
-            "values": ["1"]  # Get the most recent year
+            "values": ["1"]  # Get the most recent period
           }
         }
       ],
@@ -45,7 +50,7 @@ def fetch_population_data(output_dir="data/scb"):
     }
 
     try:
-        response = requests.post(SCB_API_URL, json=query, timeout=10)
+        response = requests.post(SCB_API_URL, json=query, timeout=15)
         response.raise_for_status()
         
         response_data = response.json()
@@ -55,13 +60,15 @@ def fetch_population_data(output_dir="data/scb"):
             keys = item.get("key", [])
             values = item.get("values", [])
             
-            if len(keys) >= 3 and len(values) >= 1:
+            if len(keys) >= 2 and len(values) >= 1:
                 region_code = keys[0]
-                year = keys[2]
-                population = int(values[0])
-                
-                # We only want counties (Län) which have 2-digit codes in SCB
-                if len(region_code) == 2 and region_code.isdigit():
+                year = keys[-1]
+                # We only want counties (Län) which have 2-digit codes in SCB (excluding "00" Riket)
+                if len(region_code) == 2 and region_code.isdigit() and region_code != "00":
+                    try:
+                        population = int(values[0])
+                    except (ValueError, TypeError):
+                        continue
                     parsed_data.append({
                         "county_code": region_code,
                         "population": population,

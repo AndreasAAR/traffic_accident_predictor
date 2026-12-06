@@ -29,14 +29,28 @@ FEATURE_COLUMNS = [
     "temp_change_24h",
     "prev_day_precip_mm",
     "is_ground_freeze_retention",
-    # Temporal & calendar
+    # Daylight & astronomical twilight
+    "daylight_hours",
+    "rush_hour_darkness_index",
+    # Temporal & Swedish mobility calendar
     "day_of_week",
     "is_weekend",
     "is_friday_rush",
+    "is_monday_morning",
+    "is_payday_window",
+    "is_holiday_travel_window",
     "day_of_year",
     "sin_doy",
     "cos_doy",
     "is_wildlife_rutting_season",
+    # Multi-class fleet & exposure structure
+    "heavy_freight_share",
+    "two_wheeler_share",
+    "tractor_share",
+    "vehicles_per_capita",
+    # Pre-2026 historical wildlife prior
+    "wildlife_rate_per_10k_veh",
+    "moose_crash_share",
     # Spatial coordinates
     "centroid_lat",
     "centroid_lon",
@@ -126,3 +140,90 @@ def load_forecast_features(
     ]].copy()
 
     return X_forecast, exposure_offset, metadata
+
+
+VEHICLE_LABELS = {
+    "passenger_car": "Passenger Car",
+    "heavy_truck": "Heavy Truck",
+    "bicycle_scooter": "Bicycle / E-Scooter",
+    "motorcycle_moped": "MC / Moped",
+    "tractor_work_vehicle": "Tractor / A-Traktor",
+    "pedestrian": "Pedestrian",
+    "bus": "Bus",
+    "rail": "Rail / Tram",
+}
+
+
+def load_observed_crash_profile(db_path: str = DEFAULT_DB_PATH) -> dict:
+    """
+    Aggregates observed vehicle-type involvement and injury/blockage rates from
+    scraped Polisen editorial articles in stg_polisen_articles.
+    """
+    con = get_db_connection(db_path)
+    try:
+        summary_row = con.execute("""
+            SELECT
+                COUNT(*) AS total_articles,
+                MIN(event_date) AS date_min,
+                MAX(event_date) AS date_max,
+                AVG(CASE WHEN has_injury THEN 1.0 ELSE 0.0 END) AS injury_share,
+                AVG(CASE WHEN has_road_blockage THEN 1.0 ELSE 0.0 END) AS blockage_share,
+                AVG(CASE WHEN is_multi_vehicle_type THEN 1.0 ELSE 0.0 END) AS multi_share
+            FROM stg_polisen_articles
+            WHERE has_traffic_incident = TRUE OR event_type LIKE 'Trafikolycka%'
+        """).fetchone()
+
+        total_articles = int(summary_row[0] or 0) if summary_row else 0
+        if total_articles == 0:
+            return {
+                "total_articles": 0,
+                "date_min": "",
+                "date_max": "",
+                "injury_share_pct": 0.0,
+                "blockage_share_pct": 0.0,
+                "multi_vehicle_share_pct": 0.0,
+                "vehicle_breakdown": [],
+            }
+
+        rows = con.execute("""
+            SELECT
+                vt AS vehicle_class,
+                COUNT(*) AS incident_count,
+                AVG(CASE WHEN has_injury THEN 1.0 ELSE 0.0 END) AS injury_rate,
+                AVG(CASE WHEN has_road_blockage THEN 1.0 ELSE 0.0 END) AS blockage_rate
+            FROM (
+                SELECT
+                    UNNEST(vehicle_types) AS vt,
+                    has_injury,
+                    has_road_blockage
+                FROM stg_polisen_articles
+                WHERE (has_traffic_incident = TRUE OR event_type LIKE 'Trafikolycka%')
+                  AND vehicle_types IS NOT NULL
+            ) t
+            GROUP BY vt
+            ORDER BY incident_count DESC, vt ASC
+        """).fetchall()
+    finally:
+        con.close()
+
+    vehicle_breakdown = []
+    for v_class, cnt, inj_rate, blk_rate in rows:
+        cnt_int = int(cnt or 0)
+        vehicle_breakdown.append({
+            "vehicle_class": str(v_class),
+            "label": VEHICLE_LABELS.get(str(v_class), str(v_class).replace("_", " ").title()),
+            "incident_count": cnt_int,
+            "share_pct": round((cnt_int / total_articles) * 100.0, 1),
+            "injury_rate_pct": round(float(inj_rate or 0.0) * 100.0, 1),
+            "blockage_rate_pct": round(float(blk_rate or 0.0) * 100.0, 1),
+        })
+
+    return {
+        "total_articles": total_articles,
+        "date_min": str(summary_row[1] or "")[:10],
+        "date_max": str(summary_row[2] or "")[:10],
+        "injury_share_pct": round(float(summary_row[3] or 0.0) * 100.0, 1),
+        "blockage_share_pct": round(float(summary_row[4] or 0.0) * 100.0, 1),
+        "multi_vehicle_share_pct": round(float(summary_row[5] or 0.0) * 100.0, 1),
+        "vehicle_breakdown": vehicle_breakdown,
+    }

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from typing import Dict, Any, Optional
 
-from models.feature_store import load_forecast_features, FEATURE_COLUMNS
+from models.feature_store import load_forecast_features, load_observed_crash_profile, FEATURE_COLUMNS
 from models.train_predictor import predict_with_offset
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -124,39 +124,51 @@ def run_inference(
     print(f"Loaded {model_type} for target '{target}'")
     X_forecast, exposure_offset, meta = load_forecast_features()
 
-    # Inference with exposure offset + calm-weather counterfactual
+    # Inference with exposure offset + calm-weather counterfactual + county typical baseline
     init_score = exposure_offset.values - mean_exp_train
     raw_preds = predict_with_offset(model, model_type, X_forecast, init_score)
     calm_raw_preds = predict_with_offset(
         model, model_type, build_calm_weather_features(X_forecast), init_score
     )
 
-    # Apply adaptive calibration multipliers consistently to forecast and calm baseline
+    typical_map = bundle.get("county_typical_baselines", {}) or {}
+    typical_raw_base = np.array([
+        float(typical_map.get(str(int(c)), calm_val))
+        for c, calm_val in zip(meta["county_code"], calm_raw_preds)
+    ])
+
+    # Apply adaptive calibration multipliers consistently across forecast, calm, and typical baseline
     calibrations = load_online_calibration() if enable_calibration else {}
     calib_multipliers = np.array([
         calibrations.get(str(c), 1.0) for c in meta["county_code"]
     ])
     final_preds = raw_preds * calib_multipliers
     calm_final_preds = calm_raw_preds * calib_multipliers
+    typical_final_base = typical_raw_base * calib_multipliers
 
-    # Unrounded ratio avoids quantization noise on low-count counties
-    ratios = raw_preds / np.clip(calm_raw_preds, 1e-4, None)
-    weather_effect_pct = np.round((ratios - 1.0) * 100.0, 1)
-    tiers = [map_weather_effect_to_tier(float(pct)) for pct in weather_effect_pct]
+    # Overall all-cause risk vs. county typical average, decomposed into calendar/daylight + weather
+    overall_ratios = raw_preds / np.clip(typical_raw_base, 1e-4, None)
+    overall_risk_pct = np.round((overall_ratios - 1.0) * 100.0, 1)
+    baseline_context_pct = np.round((calm_raw_preds / np.clip(typical_raw_base, 1e-4, None) - 1.0) * 100.0, 1)
+    weather_effect_pct = np.round((raw_preds / np.clip(calm_raw_preds, 1e-4, None) - 1.0) * 100.0, 1)
+    tiers = [map_weather_effect_to_tier(float(pct)) for pct in overall_risk_pct]
 
     results = meta.copy()
     results["raw_predicted_incidents"] = np.round(raw_preds, 2)
     results["calibration_multiplier"] = np.round(calib_multipliers, 2)
     results["predicted_incidents"] = np.round(final_preds, 2)
     results["calm_weather_baseline"] = np.round(calm_final_preds, 2)
-    results["daily_baseline"] = results["calm_weather_baseline"]
-    results["relative_risk_ratio"] = np.round(ratios, 2)
+    results["daily_baseline"] = np.round(typical_final_base, 2)
+    results["relative_risk_ratio"] = np.round(overall_ratios, 2)
+    results["overall_risk_pct"] = overall_risk_pct
+    results["baseline_context_pct"] = baseline_context_pct
     results["weather_effect_pct"] = weather_effect_pct
-    results["risk_pct_change"] = weather_effect_pct
+    results["risk_pct_change"] = overall_risk_pct
     results["risk_tier"] = tiers
     results["target"] = target
 
-    # Weather preview fields for UI cards and map popups
+    # Weather & daylight preview fields for UI cards and map popups
+    results["daylight_hours"] = X_forecast["daylight_hours"].values
     results["avg_temp_c"] = X_forecast["avg_temperature_c"].values
     results["min_temp_c"] = X_forecast["min_temperature_c"].values
     results["precip_mm"] = X_forecast["total_precipitation_mm"].values
@@ -168,11 +180,17 @@ def run_inference(
 
     if output_json:
         os.makedirs(os.path.dirname(output_json), exist_ok=True)
+        try:
+            crash_profile = load_observed_crash_profile()
+        except Exception:
+            crash_profile = {"total_articles": 0, "vehicle_breakdown": []}
         payload = {
             "model_target": target,
             "generated_at": pd.Timestamp.now().isoformat(),
             "metrics": bundle.get("metrics", {}),
             "track_record": bundle.get("validation_history", {}),
+            "feature_importances": bundle.get("feature_importances", []),
+            "crash_profile": crash_profile,
             "predictions": results.to_dict(orient="records"),
         }
         with open(output_json, "w", encoding="utf-8") as f:

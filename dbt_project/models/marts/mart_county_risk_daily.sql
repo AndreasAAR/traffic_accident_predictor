@@ -1,7 +1,15 @@
 {{ config(materialized='table') }}
 
 WITH base_int AS (
-    SELECT * FROM {{ ref('int_county_weather_incidents') }}
+    SELECT
+        i.*,
+        ROUND(
+            (24.0 / pi()) * acos(GREATEST(-1.0, LEAST(1.0,
+                -tan(radians(i.centroid_lat)) * tan(0.40928 * sin(2.0 * pi() * (dayofyear(i.incident_date) - 81) / 365.25))
+            ))),
+            2
+        ) AS daylight_hours
+    FROM {{ ref('int_county_weather_incidents') }} i
 )
 
 SELECT 
@@ -14,15 +22,35 @@ SELECT
     i.police_region,
     i.registered_passenger_cars,
     i.log_registered_vehicles,
+    i.heavy_freight_share,
+    i.two_wheeler_share,
+    i.tractor_share,
+    i.vehicles_per_capita,
+
+    -- Historical Pre-2026 Wildlife Prior
+    COALESCE(wp.wildlife_daily_rate_per_10k_veh, 0.25) AS wildlife_rate_per_10k_veh,
+    COALESCE(wp.moose_crash_share, 0.15) AS moose_crash_share,
     
-    -- Historical 19-Year STRADA Monthly Baseline Anchor
+    -- Historical 19-Year STRADA Monthly Baseline Anchor (retained in mart only for Horizon B audit)
     COALESCE(b.daily_baseline_rate, 2.0) AS daily_baseline_rate,
     COALESCE(b.seasonal_multiplier, 1.0) AS seasonal_multiplier,
 
-    -- Calendar & temporal features
+    -- Astronomical Daylight & Twilight
+    i.daylight_hours,
+    ROUND(GREATEST(0.0, LEAST(1.0, (10.5 - i.daylight_hours) / 6.5)), 3) AS rush_hour_darkness_index,
+
+    -- Calendar & Swedish mobility features
     dayofweek(i.incident_date) AS day_of_week,
     CASE WHEN dayofweek(i.incident_date) IN (0, 6) THEN 1 ELSE 0 END AS is_weekend,
     CASE WHEN dayofweek(i.incident_date) = 5 THEN 1 ELSE 0 END AS is_friday_rush,
+    CASE WHEN dayofweek(i.incident_date) = 1 THEN 1 ELSE 0 END AS is_monday_morning,
+    CASE WHEN day(i.incident_date) BETWEEN 24 AND 28 THEN 1 ELSE 0 END AS is_payday_window,
+    CASE 
+        WHEN (month(i.incident_date) = 12 AND day(i.incident_date) >= 20)
+          OR (month(i.incident_date) = 1 AND day(i.incident_date) <= 6)
+          OR weekofyear(i.incident_date) IN (7, 8, 9, 44)
+        THEN 1 ELSE 0 
+    END AS is_holiday_travel_window,
     dayofyear(i.incident_date) AS day_of_year,
     round(sin(2.0 * pi() * dayofyear(i.incident_date) / 365.25), 4) AS sin_doy,
     round(cos(2.0 * pi() * dayofyear(i.incident_date) / 365.25), 4) AS cos_doy,
@@ -70,3 +98,6 @@ FROM base_int i
 LEFT JOIN {{ ref('int_county_monthly_baseline') }} b
   ON i.county_code = b.county_code
  AND month(i.incident_date) = b.month
+LEFT JOIN {{ ref('int_county_wildlife_prior') }} wp
+  ON i.county_code = wp.county_code
+ AND month(i.incident_date) = wp.month

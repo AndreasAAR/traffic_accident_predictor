@@ -64,10 +64,11 @@ weather_traffic_incident_prediction_sweden/
   * `stg_polisen_articles.sql`: Full Polisen editorial articles with NLP flags (`has_injury`, `has_road_blockage`, `extracted_roads`, `vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`).
   * `stg_smhi_forecasts.sql`: Unnested hourly weather parameters from 10-day `snow1g` forecasts with lead-time calculation.
   * `stg_viltolyckor.sql`: Historical wildlife accident records (~395,000 rows) normalized to county centroids.
-  * `stg_vehicle_exposure.sql`: Vehicle registration exposure offset (`log_registered_vehicles`).
+  * `stg_vehicle_exposure.sql`: Multi-class active vehicle fleet exposure (`log_registered_vehicles`, heavy freight, two-wheeler, tractor shares) joined with SCB county population.
   * `stg_strada_monthly_accidents.sql`: Official STRADA multi-year monthly casualty matrix (2007–2025+) unnested and typed.
 * `dbt_project/models/intermediate/`:
-  * `int_county_weather_incidents.sql`: Spatio-temporal joins matching daily aggregated weather with incident counts.
+  * `int_county_weather_incidents.sql`: Spatio-temporal joins matching daily aggregated weather with elapsed incident counts.
+  * `int_county_wildlife_prior.sql`: Pre-2026 historical county-month wildlife crash rate & moose-share priors.
   * `int_county_monthly_baseline.sql`: Dynamically calculates 19-year monthly baseline means, daily baseline rates, and seasonal multipliers from continuous STRADA lakehouse data.
 * `dbt_project/models/marts/`:
   * `mart_strada_monthly_kpis.sql`: Continuous official road casualty macro KPIs with YoY growth, 12-month trailing sums, and vehicle-normalized rates.
@@ -81,8 +82,9 @@ weather_traffic_incident_prediction_sweden/
 ### Predictive Modeling Subsystem (`models/`)
 *Scoped documentation:* [`models/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md)
 * [`models/feature_store.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/feature_store.py):
-  * `load_training_data(target)`: Extracts feature matrix $X$, target series $y$, and log-exposure offset from DuckDB marts.
-  * `load_forecast_features()`: Extracts forward 10-day NWP features for forward inference.
+  * `load_training_data(target)`: Extracts 5-pillar feature matrix $X$, target series $y$, and log-exposure offset from DuckDB marts.
+  * `load_forecast_features()`: Extracts forward 10-day NWP, daylight, mobility, fleet, and wildlife prior features for inference.
+  * `load_observed_crash_profile()`: Aggregates observed vehicle-type and severity breakdown from `stg_polisen_articles`.
 * [`models/evaluate.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/evaluate.py):
   * `poisson_deviance(y_true, y_pred)`: Evaluates Poisson loss deviance.
   * `compute_numerical_metrics(y_true, y_pred)`: Computes deviance, RMSE, and MAE.

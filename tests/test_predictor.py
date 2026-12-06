@@ -40,7 +40,10 @@ def test_train_and_inference_pipeline(tmp_path):
     assert os.path.exists(pred_json)
     assert "predicted_incidents" in df_preds.columns
     assert "calm_weather_baseline" in df_preds.columns
+    assert "overall_risk_pct" in df_preds.columns
+    assert "baseline_context_pct" in df_preds.columns
     assert "weather_effect_pct" in df_preds.columns
+    assert "daylight_hours" in df_preds.columns
     assert "risk_tier" in df_preds.columns
     assert "daily_baseline" in df_preds.columns
     assert "relative_risk_ratio" in df_preds.columns
@@ -50,6 +53,8 @@ def test_train_and_inference_pipeline(tmp_path):
     assert (df_preds["predicted_incidents"] >= 0).all()
     assert (df_preds["calm_weather_baseline"] >= 0).all()
     assert (df_preds["relative_risk_ratio"] >= 0).all()
+    assert (df_preds["daylight_hours"] >= 0).all()
+    assert (df_preds["daylight_hours"] <= 24.0).all()
     first_date = df_preds["forecast_date"].iloc[0]
     day_df = df_preds[df_preds["forecast_date"] == first_date].set_index("county_name")
     assert day_df.loc["Stockholm", "calm_weather_baseline"] > day_df.loc["Gotland", "calm_weather_baseline"]
@@ -58,7 +63,7 @@ def test_train_and_inference_pipeline(tmp_path):
     valid_tiers = {"LOW", "MODERATE", "HIGH", "SEVERE"}
     assert set(df_preds["risk_tier"].unique()).issubset(valid_tiers)
 
-    # Check track_record and metrics exported in JSON
+    # Check track_record, metrics, feature_importances, and crash_profile exported in JSON
     with open(pred_json, "r", encoding="utf-8") as f:
         payload = json.load(f)
     assert "track_record" in payload
@@ -66,6 +71,10 @@ def test_train_and_inference_pipeline(tmp_path):
     assert "daily_series" in payload["track_record"]
     assert "county_breakdown" in payload["track_record"]
     assert "metrics" in payload
+    assert "feature_importances" in payload
+    assert len(payload["feature_importances"]) > 0
+    assert "crash_profile" in payload
+    assert "vehicle_breakdown" in payload["crash_profile"]
 
     # Verify calm-weather counterfactual yields 0% weather effect against itself
     import joblib

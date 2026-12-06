@@ -50,6 +50,23 @@ forecasts_with_lags AS (
             ELSE 0 
         END AS is_ground_freeze_retention
     FROM daily_forecast_agg f
+),
+
+forecasts_with_daylight AS (
+    SELECT
+        f.*,
+        c.capital,
+        c.centroid_lat,
+        c.centroid_lon,
+        c.police_region,
+        ROUND(
+            (24.0 / pi()) * acos(GREATEST(-1.0, LEAST(1.0,
+                -tan(radians(c.centroid_lat)) * tan(0.40928 * sin(2.0 * pi() * (dayofyear(f.forecast_date) - 81) / 365.25))
+            ))),
+            2
+        ) AS daylight_hours
+    FROM forecasts_with_lags f
+    JOIN {{ ref('county_centroids') }} c ON f.county_code = c.county_code
 )
 
 SELECT 
@@ -57,23 +74,43 @@ SELECT
     f.forecast_date,
     f.min_lead_hours,
     f.max_lead_hours,
-    c.county_code,
-    c.county_name,
-    c.capital,
-    c.centroid_lat,
-    c.centroid_lon,
-    c.police_region,
+    f.county_code,
+    f.county_name,
+    f.capital,
+    f.centroid_lat,
+    f.centroid_lon,
+    f.police_region,
     v.registered_passenger_cars,
     v.log_registered_vehicles,
+    v.heavy_freight_share,
+    v.two_wheeler_share,
+    v.tractor_share,
+    v.vehicles_per_capita,
+
+    -- Historical Pre-2026 Wildlife Prior
+    COALESCE(wp.wildlife_daily_rate_per_10k_veh, 0.25) AS wildlife_rate_per_10k_veh,
+    COALESCE(wp.moose_crash_share, 0.15) AS moose_crash_share,
     
-    -- Historical 19-Year STRADA Monthly Baseline Anchor
+    -- Historical 19-Year STRADA Monthly Baseline Anchor (retained in mart only for Horizon B audit)
     COALESCE(b.daily_baseline_rate, 2.0) AS daily_baseline_rate,
     COALESCE(b.seasonal_multiplier, 1.0) AS seasonal_multiplier,
 
-    -- Calendar & temporal features
+    -- Astronomical Daylight & Twilight
+    f.daylight_hours,
+    ROUND(GREATEST(0.0, LEAST(1.0, (10.5 - f.daylight_hours) / 6.5)), 3) AS rush_hour_darkness_index,
+
+    -- Calendar & Swedish mobility features
     dayofweek(f.forecast_date) AS day_of_week,
     CASE WHEN dayofweek(f.forecast_date) IN (0, 6) THEN 1 ELSE 0 END AS is_weekend,
     CASE WHEN dayofweek(f.forecast_date) = 5 THEN 1 ELSE 0 END AS is_friday_rush,
+    CASE WHEN dayofweek(f.forecast_date) = 1 THEN 1 ELSE 0 END AS is_monday_morning,
+    CASE WHEN day(f.forecast_date) BETWEEN 24 AND 28 THEN 1 ELSE 0 END AS is_payday_window,
+    CASE 
+        WHEN (month(f.forecast_date) = 12 AND day(f.forecast_date) >= 20)
+          OR (month(f.forecast_date) = 1 AND day(f.forecast_date) <= 6)
+          OR weekofyear(f.forecast_date) IN (7, 8, 9, 44)
+        THEN 1 ELSE 0 
+    END AS is_holiday_travel_window,
     dayofyear(f.forecast_date) AS day_of_year,
     round(sin(2.0 * pi() * dayofyear(f.forecast_date) / 365.25), 4) AS sin_doy,
     round(cos(2.0 * pi() * dayofyear(f.forecast_date) / 365.25), 4) AS cos_doy,
@@ -108,10 +145,12 @@ SELECT
     CASE WHEN f.total_precipitation_mm >= 5.0 AND f.avg_temperature_c <= 0.0 THEN 1 ELSE 0 END AS is_heavy_snow_alert,
     CASE WHEN f.max_wind_gust_ms >= 15.0 THEN 1 ELSE 0 END AS is_high_wind_alert,
     CASE WHEN f.min_visibility_km <= 2.0 THEN 1 ELSE 0 END AS is_low_visibility_alert
-FROM forecasts_with_lags f
-JOIN {{ ref('county_centroids') }} c ON f.county_code = c.county_code
+FROM forecasts_with_daylight f
 LEFT JOIN {{ ref('stg_vehicle_exposure') }} v ON f.county_code = v.county_code
 LEFT JOIN {{ ref('int_county_monthly_baseline') }} b
   ON f.county_code = b.county_code
  AND month(f.forecast_date) = b.month
-ORDER BY f.forecast_date, c.county_code
+LEFT JOIN {{ ref('int_county_wildlife_prior') }} wp
+  ON f.county_code = wp.county_code
+ AND month(f.forecast_date) = wp.month
+ORDER BY f.forecast_date, f.county_code

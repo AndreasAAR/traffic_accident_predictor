@@ -61,6 +61,10 @@ SELECT
     c.police_region,
     v.registered_passenger_cars,
     v.log_registered_vehicles,
+    v.heavy_freight_share,
+    v.two_wheeler_share,
+    v.tractor_share,
+    v.vehicles_per_capita,
     w.avg_temperature_c,
     w.min_temperature_c,
     w.max_temperature_c,
@@ -100,3 +104,5 @@ LEFT JOIN daily_police p
 LEFT JOIN daily_wildlife wl 
   ON w.county_code = wl.county_code 
  AND w.incident_date = wl.incident_date
+WHERE w.incident_date < CURRENT_DATE
+  AND w.incident_date <= (SELECT MAX(event_date) FROM {{ ref('stg_polisen_events') }})

@@ -66,12 +66,12 @@
 ## Phase 7: All-Cause Traffic Incident Pivot & Vehicle-Type Intelligence (ADR-013)
 - [x] Audit Polisen stream vehicle-type coverage (91.2% overall / 94.5% non-wildlife in full articles vs. 44.4% in API summaries).
 - [x] Add Swedish vehicle & road-user NLP extraction (`vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`) to `ingestion/polisen_article_fetcher.py`, backfill all cached articles offline, and expose in `stg_polisen_articles.sql`.
-- [ ] **Pillar 2 & 3 (Zero-API Feature Upgrades in dbt):**
+- [x] **Pillar 2 & 3 (Zero-API Feature Upgrades in dbt):**
   - Add county-latitude astronomical **daylight duration, sunrise/sunset, and rush-hour darkness** features for all 21 centroids.
-  - Add **Swedish Mobility Calendar** features (`is_red_day`, `is_school_holiday`, `is_payday_weekend` / *löningshelg*, `is_friday_commute`).
-- [ ] **Pillar 1 (Multi-Class Fleet Exposure):** Extend `ingestion/trafikanalys_fetcher.py` and `stg_vehicle_exposure.sql` to include county-level heavy trucks, buses, motorcycles/mopeds, and A-traktorer alongside passenger cars.
-- [ ] **Driver-Decomposed Scoring & UI Reframe:**
-  - Upgrade `models/inference.py` and `visualization/export_static_map.py` to present **Total Relative Risk vs. County Normal** decomposed into **Calendar/Daylight vs. Weather** contributions (preserving county-normalized scales so large counties do not dominate).
+  - Add **Swedish Mobility Calendar** features (`is_monday_morning`, `is_payday_window` / *löningshelg*, `is_holiday_travel_window`, `is_friday_rush`, `is_weekend`).
+- [x] **Pillar 1 (Multi-Class Fleet Exposure):** Extend `ingestion/trafikanalys_fetcher.py` and `stg_vehicle_exposure.sql` to include county-level heavy trucks, light trucks, buses, motorcycles/mopeds, tractors, and SCB monthly population alongside passenger cars.
+- [x] **Driver-Decomposed Scoring & UI Reframe:**
+  - Upgrade `models/inference.py` and `visualization/export_static_map.py` to present **Total Relative Risk vs. County Normal** decomposed into **Calendar/Daylight/Wildlife vs. Weather** contributions (preserving county-normalized scales so large counties do not dominate).
   - Add an observed **Vehicle-Type & Severity Breakdown** view (`heavy_truck` blockage rate, vulnerable-road-user injury rate) from `stg_polisen_articles`.
 - [ ] **Automated Daily Showcase Deployment:** Add a GitHub Actions workflow to rebuild `dbt` → inference → `docs/index.html` and keep GitHub Pages updated automatically.
 - [ ] **Multi-Segment Predictive Sub-Models (60–90+ Day Gate):** Once continuous Polisen ingestion passes ~60–90 days, train dedicated Poisson sub-models for **Passenger Cars**, **Heavy Freight (`heavy_truck`/`bus`)**, and **Vulnerable Road Users (`bicycle_scooter`/`pedestrian`/`motorcycle_moped`)**.

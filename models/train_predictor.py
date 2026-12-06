@@ -37,7 +37,10 @@ def train_lightgbm_poisson(
         "learning_rate": 0.03,
         "max_depth": 4,
         "num_leaves": 15,
-        "min_child_samples": 5,
+        "min_child_samples": 8,
+        "colsample_bytree": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1,
         "n_estimators": 100,
         "random_state": 42,
         "verbose": -1,
@@ -166,8 +169,37 @@ def run_training(
 
     # Historical Predicted vs. Observed Track Record across all collected dates
     init_score_all = df_all["exposure"].values - mean_exp_train
-    df_history = df_all[["incident_date", "county_name", "y"]].copy()
+    df_history = df_all[["incident_date", "county_code", "county_name", "y"]].copy()
     df_history["y_pred"] = predict_with_offset(model, model_type, df_all[FEATURE_COLUMNS], init_score_all)
+
+    county_typical_baselines = {
+        str(int(c)): round(float(grp["y_pred"].mean()), 4)
+        for c, grp in df_history.groupby("county_code")
+    }
+
+    # Top 10 global feature drivers normalized to 100%
+    if model_type == "lightgbm" and hasattr(model, "booster_"):
+        raw_imp = np.array(model.booster_.feature_importance(importance_type="gain"), dtype=float)
+        if raw_imp.sum() <= 0:
+            raw_imp = np.array(model.feature_importances_, dtype=float)
+    elif hasattr(model, "coef_"):
+        raw_imp = np.abs(np.array(model.coef_, dtype=float))
+    else:
+        raw_imp = np.zeros(len(FEATURE_COLUMNS), dtype=float)
+
+    total_imp = float(raw_imp.sum())
+    feature_importances = []
+    if total_imp > 0:
+        pairs = sorted(
+            zip(FEATURE_COLUMNS, (raw_imp / total_imp) * 100.0),
+            key=lambda x: x[1],
+            reverse=True,
+        )[:10]
+        feature_importances = [
+            {"feature": col, "importance_pct": round(float(pct), 1)}
+            for col, pct in pairs
+            if pct > 0
+        ]
 
     daily_series = []
     for d, grp in df_history.groupby("incident_date", sort=True):
@@ -217,6 +249,8 @@ def run_training(
         "thresholds": thresholds,
         "metrics": metrics,
         "validation_history": validation_history,
+        "county_typical_baselines": county_typical_baselines,
+        "feature_importances": feature_importances,
         "mean_exposure_train": mean_exp_train,
     }
     joblib.dump(bundle, artifact_path)

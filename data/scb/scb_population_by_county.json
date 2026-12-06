@@ -1,1 +1,107 @@
-[]
+[
+  {
+    "county_code": "01",
+    "population": 2498302,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "03",
+    "population": 411860,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "04",
+    "population": 299536,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "05",
+    "population": 473203,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "06",
+    "population": 369609,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "07",
+    "population": 202580,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "08",
+    "population": 244595,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "09",
+    "population": 60867,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "10",
+    "population": 156138,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "12",
+    "population": 1435906,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "13",
+    "population": 346631,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "14",
+    "population": 1781454,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "17",
+    "population": 283047,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "18",
+    "population": 308324,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "19",
+    "population": 281055,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "20",
+    "population": 285681,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "21",
+    "population": 282396,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "22",
+    "population": 239865,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "23",
+    "population": 132593,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "24",
+    "population": 278543,
+    "year": "2026M09"
+  },
+  {
+    "county_code": "25",
+    "population": 249536,
+    "year": "2026M09"
+  }
+]
