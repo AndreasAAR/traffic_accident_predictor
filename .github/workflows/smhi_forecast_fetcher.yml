@@ -40,11 +40,18 @@ jobs:
         run: |
           python ingestion/smhi_forecast_fetcher.py
 
-      - name: Commit and push updated SMHI forecast snapshots
+      - name: Run Trafikverket road-state fetcher (if API key configured)
+        env:
+          TRAFIKVERKET_API_KEY: ${{ secrets.TRAFIKVERKET_API_KEY }}
+        run: |
+          python ingestion/trafikverket_fetcher.py
+
+      - name: Commit and push updated SMHI and Trafikverket snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/smhi/forecasts/ data/ingestion_metadata.db
+          if [ -d data/trafikverket ]; then git add data/trafikverket/; fi
           if git diff --staged --quiet; then
             echo "No new SMHI forecast snapshot to commit."
           else

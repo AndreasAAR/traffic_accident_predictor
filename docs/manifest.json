@@ -35,7 +35,7 @@
     "evaluated_days": 7,
     "target_benchmark_days": 30,
     "anti_leakage_layers": 4,
-    "automated_test_count": 63,
+    "automated_test_count": 68,
     "synthetic_data": false
   },
   "forecast_metadata": {

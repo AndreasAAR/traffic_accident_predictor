@@ -202,6 +202,17 @@ This document tracks significant architectural decisions, constraints, trade-off
   2. **Reject synthetic accident backfilling** for missed polling gaps (per project rule against invented accident counts and to keep walk-forward Poisson deviance honest).
   3. Add [`scripts/build_swedish_calendar_seed.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/build_swedish_calendar_seed.py) (`stg_swedish_calendar.sql`), ISO-week wildlife priors (`roe_deer_share`, `wild_boar_share`), commute-hour solar angles, and `calendar_vkt_multiplier`-scaled `daily_million_vkt`/`log_daily_vkt` across both training and inference marts (dropping monotonic `day_of_year`).
 
+---
+
+## ADR-016: Compact Trafikverket Road-State Archival Without Immediate Feature Coupling
+* **Date:** 2026-12-06
+* **Status:** Accepted
+* **Context:** Live probing of `https://api.trafikinfo.trafikverket.se/v2/data.json` showed: (1) `WeatherMeasurepoint` (v2.1) exposes ~835 RWIS roadside stations with asphalt surface temperature and grip (frequently showing sub-zero black-ice conditions even when air temp > 0°C), (2) `RoadCondition` (v1.2) covers ~825 *väglag* segments across all 21 counties, (3) `Situation` (`road.trafficinfo` v1.6) provides scheduled `Vägarbete` (past $T+10$) and `Hinder` while deleting `Olycka` as soon as cleared, and (4) `TrafficFlow` covers only Stockholm and Västra Götaland. Storing raw 835-station / 2,500-situation JSONs every 3h would bloat Git, and zero archived days exist yet for training.
+* **Decision:**
+  1. Archive only pre-aggregated **21-county snapshots** (`~11–12 KB`/snapshot) in [`ingestion/trafikverket_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/trafikverket_fetcher.py) partitioned monthly (`data/trafikverket/trafikverket_road_state_YYYY_MM.json`) and piggybacked onto the existing 3-hour SMHI GitHub Action (gracefully skipped when `TRAFIKVERKET_API_KEY` is unset).
+  2. Exclude Trafikverket from LightGBM `FEATURE_COLUMNS` until 30+ days of paired Polisen + Trafikverket snapshots accumulate, keeping forward `Situation` (`Vägarbete`) and $T+0..T+1$ RWIS/*väglag* cleanly separated by horizon.
+
+
 
 
 

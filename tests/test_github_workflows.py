@@ -26,7 +26,9 @@ def test_smhi_forecast_github_action_workflow():
     assert "workflow_dispatch:" in content
     assert "group: lakehouse-data-ingestion" in content
     assert "python ingestion/smhi_forecast_fetcher.py" in content
+    assert "python ingestion/trafikverket_fetcher.py" in content
     assert "git add data/smhi/forecasts/ data/ingestion_metadata.db" in content
+    assert "data/trafikverket/" in content
 
 
 def test_unregister_local_tasks_script_exists():

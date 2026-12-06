@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "source_id": "trafikverket_road_state",
+      "source_name": "Trafikverket Open API",
+      "script": "ingestion/trafikverket_fetcher.py",
+      "critical": false,
+      "freshness": {
+        "min_interval_hours": 3,
+        "max_age_hours": 6
+      },
+      "schedule": {
+        "enabled": true,
+        "interval_hours": 3,
+        "cron": "0 */3 * * *"
+      },
+      "backfill": {
+        "possible": false,
+        "window": null,
+        "notes": "WeatherMeasurepoint and RoadCondition reflect live operational state and cannot be backfilled."
+      }
+    }
+  ]
+}

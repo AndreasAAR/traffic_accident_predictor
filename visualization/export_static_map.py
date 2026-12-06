@@ -27,7 +27,7 @@ TIER_LABELS = {
     "SEVERE": "Top 10% Regional Load",
 }
 
-AUTOMATED_TEST_COUNT = 63
+AUTOMATED_TEST_COUNT = 68
 
 
 def export_manifest(
