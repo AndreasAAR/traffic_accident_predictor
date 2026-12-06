@@ -4,7 +4,7 @@
 
 This document defines the mathematical formulation, feature store architecture, model selection, evaluation criteria, and MLOps continuous improvement lifecycle for predicting traffic incidents across Sweden.
 
-The system correlates meteorological forecasts (SMHI), real-time police incident dispatches (Polisen), historical road trauma records (Trafikanalys/STRADA), wildlife collisions (Nationella Viltolycksrådet), and exposure demographics (SCB & Trafa).
+The system predicts **all-cause regional traffic incident risk** across Sweden's 21 counties by combining four additive risk pillars (see **ADR-013**): (1) Regional exposure & multi-class vehicle fleet mix (Trafikanalys & SCB), (2) Swedish mobility & calendar dynamics (*röda dagar*, school breaks, *löningshelg*), (3) County-latitude astronomical daylight & twilight duration, and (4) SMHI `snow1g` meteorological hazards as a conditional multiplier — anchored to Polisen real-time incident dispatches with full-article vehicle-type & severity NLP labels (`91.2%` overall / `94.5%` non-wildlife coverage), plus NVR wildlife collisions and STRADA macro history.
 
 ---
 
@@ -65,11 +65,12 @@ The system deploys two distinct predictive horizons tailored to operational vs. 
 └──────────────────────────────────────┴───────────────────────────────────────┘
 ```
 
-### 3.1 Horizon A: Tactical 24h–72h Incident Forecaster (Operational)
-* **Objective:** Predict expected acute traffic accidents and classify risk tiers per county for the upcoming 24h, 48h, and 72h.
+### 3.1 Horizon A: Tactical 10-Day All-Cause Incident Forecaster (Operational)
+* **Objective:** Predict expected acute traffic accidents and county-normalized relative risk tiers per county up to 10 days ahead, decomposing expected risk into **Calendar/Daylight vs. Weather** contributions.
 * **Target Variable ($y_{i,t}$):** Count of Swedish Police incident dispatches with `type in ('Trafikolycka', 'Trafikhinder')` for county $i$ on day $t$.
-* **Primary Inputs:** SMHI 10-day Point Forecasts (`snow1g` endpoint) joined with exposure denominators (vehicles, population).
-* **Serving:** Real-time Sweden risk map with forward-looking timeline slider.
+* **Planned Multi-Segment Targets (60–90+ Day Gate, ADR-013):** Leveraging Polisen full-article `vehicle_types` extraction (`91.2%` coverage), extend from **All Incidents** & **Passenger Cars** to dedicated Poisson sub-models for **Heavy Freight (`heavy_truck`/`bus`)** and **Vulnerable Road Users (`bicycle_scooter`/`pedestrian`/`motorcycle_moped`)**.
+* **Primary Inputs:** 4 feature pillars — multi-class Trafikanalys fleet exposure offsets, Swedish mobility calendar, county-latitude astronomical daylight/twilight, and SMHI 10-day Point Forecasts (`snow1g` endpoint).
+* **Serving:** Real-time Sweden risk map with forward-looking timeline slider, driver decomposition, and observed vehicle-type/severity analytics.
 
 ### 3.2 Horizon B: Macro Monthly Incident & Wildlife Forecaster (Strategic)
 * **Objective:** Predict monthly county accident totals (Trafikanalys/STRADA) and wildlife collision volume (NVR Viltolyckor).

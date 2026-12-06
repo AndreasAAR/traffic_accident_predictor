@@ -1,9 +1,17 @@
 # System Architecture & Technical Blueprint
 
 ## 1. Executive Summary & Purpose
-The **Swedish Traffic Incident Risk & Weather Forecast Lakehouse** is an end-to-end analytical and machine learning platform predicting regional road incident risk across Sweden ($T+1$ to $T+10$ days) based on meteorological forecasts from the Swedish Meteorological and Hydrological Institute (SMHI).
+The **Swedish Regional Traffic Incident Predictor** (`AndreasAAR/traffic_accident_predictor`) is an end-to-end analytical and machine learning platform predicting **all-cause regional road incident risk** across Sweden's 21 counties ($T+1$ to $T+10$ days).
 
-Designed as a decision-support prototype for emergency services (*Räddningstjänsten*, *Polisen*, *Ambulanssjukvården*), the system predicts acute accident surges (e.g. black ice /*halka*, sudden sub-zero transitions, freezing rain) to enable proactive regional staffing and vehicle preparedness.
+Per **ADR-013**, meteorological forecasts from SMHI are treated as **one of four risk pillars** rather than the sole driver:
+1. **Regional Exposure & Multi-Class Fleet Mix:** Trafikanalys county vehicle fleets (passenger cars, heavy trucks, buses, motorcycles/mopeds, A-traktorer) and SCB population.
+2. **Swedish Mobility & Calendar Dynamics:** Day-of-week, Swedish public holidays (*röda dagar*), school holidays (*höstlov*, *sportlov*, *jultrafik*), and payday weekends (*löningshelg*).
+3. **County-Latitude Daylight & Twilight:** Pure astronomical sunrise/sunset and rush-hour darkness duration across Sweden's steep north–south latitude gradient.
+4. **Meteorological Hazards (Conditional Multiplier):** SMHI `snow1g` 10-day forecasts (*halka*/black ice, freezing transitions, snow intensity, freezing rain, wind gusts).
+
+On the incident ground-truth side, full Polisen editorial articles are parsed for **vehicle & road-user types** (`vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`), injury severity, road blockage, and highway identifiers (`E4`, `E6`, etc.), supporting segmented analytics today and multi-target sub-models (Passenger Cars, Heavy Freight, Vulnerable Road Users) as history accumulates.
+
+Designed as a decision-support prototype for emergency services (*Räddningstjänsten*, *Polisen*, *Ambulanssjukvården*), the system outputs per-county **relative risk vs. county normal** decomposed by driver (Calendar/Daylight vs. Weather) so dispatchers can plan total load on both calm and storm days.
 
 ---
 

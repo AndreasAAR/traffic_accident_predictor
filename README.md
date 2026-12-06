@@ -1,8 +1,14 @@
-# Swedish Traffic Incident Risk & Weather Forecast Lakehouse
+# Swedish Regional Traffic Incident Predictor
 
 ## Project State
-**Status:** In Development
-This project aims to build an end-to-end data platform predicting traffic incident probabilities across Sweden based on SMHI meteorological forecasts.
+**Status:** In Development (WIP — Pivoting to All-Cause Traffic Incident Prediction; see [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md) ADR-013)
+This project is an end-to-end analytical data lakehouse predicting **all-cause regional traffic incident risk** across Sweden's 21 counties up to 10 days ahead. Rather than modeling weather in isolation, risk is decomposed across four pillars:
+1. **Regional Exposure & Multi-Class Fleet Mix** (Trafikanalys registered vehicles by class + SCB demographics)
+2. **Swedish Mobility & Calendar Dynamics** (weekday/weekend, *röda dagar*, school breaks, payday weekends/*löningshelg*)
+3. **County-Latitude Daylight & Twilight** (astronomical sunrise/sunset & rush-hour darkness across Sweden's latitudes)
+4. **Meteorological Hazards** (SMHI `snow1g` 10-day forecasts as a conditional risk multiplier: *halka*, snow, freezing rain, wind gusts)
+
+In addition, full scraped Polisen articles extract **vehicle & road-user types** (`passenger_car`, `heavy_truck`, `bus`, `motorcycle_moped`, `tractor_work_vehicle`, `bicycle_scooter`, `pedestrian`, `rail` — 91.2% overall / 94.5% non-wildlife coverage), enabling heavy-vehicle vs. vulnerable-road-user analytics and future multi-segment risk forecasting.
 
 ## Tech Stack
 * **Storage / Lake:** Structured Parquet & JSON partitioned data lake (`data/`)

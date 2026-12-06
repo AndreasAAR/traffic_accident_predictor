@@ -21,6 +21,71 @@ SWEDISH_NUMBER_WORDS = {
     "elva": 11, "tolv": 12, "tretton": 13, "fjorton": 14, "femton": 15
 }
 
+VEHICLE_TYPE_PATTERNS = {
+    "passenger_car": re.compile(
+        r"\b(personbil\w*|bilar\w*|bil\b|bilen\b|bilens\b|bilist\w*|bilförar\w*|skåpbil\w*|paketbil\w*|taxi\w*|husbil\w*|pickup\w*|kombi\b|suv\b|suven\b|elbil\w*|lätt\s+lastbil\w*|lätta\s+lastbil\w*)",
+        re.I,
+    ),
+    "heavy_truck": re.compile(
+        r"(?<!lätt\s)(?<!lätta\s)\b(lastbil\w*|långtradare\w*|timmerbil\w*|tankbil\w*|dragbil\w*|tungt\s+fordon|tunga\s+fordon|kranbil\w*|sopbil\w*|plogbil\w*|flisbil\w*|betongbil\w*|grusbil\w*|lastbilssläp\w*|ekipage\w*)",
+        re.I,
+    ),
+    "bus": re.compile(
+        r"\b(buss\b|bussen\b|bussar\w*|busschaufför\w*|bussförar\w*|skolbuss\w*|stadsbuss\w*|linjebuss\w*)",
+        re.I,
+    ),
+    "motorcycle_moped": re.compile(
+        r"\b(motorcyk\w*|mc\b|mc-|moped\w*|fyrhjuling\w*|snöskoter\w*|skoter\w*)",
+        re.I,
+    ),
+    "tractor_work_vehicle": re.compile(
+        r"\b(a-traktor\w*|epa-traktor\w*|epa\b|traktor\w*|hjullastare\w*|grävmaskin\w*|arbetsfordon\w*|truck\b|trucken\b)",
+        re.I,
+    ),
+    "bicycle_scooter": re.compile(
+        r"(?<!motor)\b(cykel\b|cykeln\b|cyklar\w*|cyklist\w*|elcyk\w*|elsparkcyk\w*|sparkcyk\w*)",
+        re.I,
+    ),
+    "pedestrian": re.compile(
+        r"\b(fotgängar\w*|gående\b|gångtrafikant\w*)",
+        re.I,
+    ),
+    "rail": re.compile(
+        r"\b(tåg\b|tåget\b|persontåg\w*|godståg\w*|pendeltåg\w*|spårvagn\w*|tunnelban\w*)",
+        re.I,
+    ),
+}
+
+HEAVY_VEHICLE_CATEGORIES = {"heavy_truck", "bus"}
+VULNERABLE_ROAD_USER_CATEGORIES = {"bicycle_scooter", "pedestrian", "motorcycle_moped"}
+
+
+def extract_vehicle_signals(text: str) -> dict:
+    """
+    Extracts normalized English snake_case vehicle and road-user categories from Swedish
+    Polisen incident text while avoiding place-name false positives (e.g. busshållplats,
+    cykelbana, övergångsställe).
+    """
+    if not text:
+        return {
+            "vehicle_types": [],
+            "has_heavy_vehicle": False,
+            "has_vulnerable_road_user": False,
+            "is_multi_vehicle_type": False,
+        }
+
+    detected = sorted(
+        category
+        for category, pattern in VEHICLE_TYPE_PATTERNS.items()
+        if pattern.search(text)
+    )
+    return {
+        "vehicle_types": detected,
+        "has_heavy_vehicle": any(cat in HEAVY_VEHICLE_CATEGORIES for cat in detected),
+        "has_vulnerable_road_user": any(cat in VULNERABLE_ROAD_USER_CATEGORIES for cat in detected),
+        "is_multi_vehicle_type": len(detected) >= 2,
+    }
+
 def extract_article_payload(html_content: str) -> dict:
     """
     Extracts clean editorial text, title, metadata, and domain signals from a Polisen event webpage.
@@ -107,6 +172,9 @@ def extract_article_payload(html_content: str) -> dict:
         if traffic_pattern.search(sentence):
             snippets.append(sentence.strip())
 
+    # 12. Vehicle & Road-User Type Extraction
+    vehicle_signals = extract_vehicle_signals(combined_text)
+
     return {
         "title": title,
         "preamble": preamble,
@@ -119,7 +187,11 @@ def extract_article_payload(html_content: str) -> dict:
         "mentions_weather": mentions_weather,
         "viltolyckor_mentioned": vilt_count,
         "extracted_roads": extracted_roads,
-        "traffic_snippets": snippets
+        "traffic_snippets": snippets,
+        "vehicle_types": vehicle_signals["vehicle_types"],
+        "has_heavy_vehicle": vehicle_signals["has_heavy_vehicle"],
+        "has_vulnerable_road_user": vehicle_signals["has_vulnerable_road_user"],
+        "is_multi_vehicle_type": vehicle_signals["is_multi_vehicle_type"],
     }
 
 
@@ -231,6 +303,16 @@ def fetch_and_save_articles(
                     dt_raw = ev.get("datetime", "")
                     event_date = dt_raw[:10] if len(dt_raw) >= 10 else ""
 
+                    # Combine event summary + full article text for vehicle extraction
+                    summary_plus_article = "\n".join([
+                        ev.get("name", ""),
+                        ev.get("summary", ""),
+                        payload["title"],
+                        payload["preamble"],
+                        payload["body_text"],
+                    ])
+                    vehicle_signals = extract_vehicle_signals(summary_plus_article)
+
                     article_record = {
                         "parent_event_id": parent_id,
                         "parent_event_name": ev.get("name", ""),
@@ -252,6 +334,10 @@ def fetch_and_save_articles(
                         "viltolyckor_mentioned": payload["viltolyckor_mentioned"],
                         "extracted_roads": payload["extracted_roads"],
                         "traffic_snippets": payload["traffic_snippets"],
+                        "vehicle_types": vehicle_signals["vehicle_types"],
+                        "has_heavy_vehicle": vehicle_signals["has_heavy_vehicle"],
+                        "has_vulnerable_road_user": vehicle_signals["has_vulnerable_road_user"],
+                        "is_multi_vehicle_type": vehicle_signals["is_multi_vehicle_type"],
                         "scraped_at": datetime.datetime.now(datetime.timezone.utc).isoformat()
                     }
                     existing_articles[parent_id] = article_record
@@ -284,6 +370,75 @@ def fetch_and_save_articles(
         "target_events_count": len(target_events),
         "new_articles_saved": total_new,
         "already_cached_skipped": total_skipped
+    }
+
+
+def enrich_cached_articles(data_dir: str = DEFAULT_OUTPUT_DIR) -> dict:
+    """
+    Idempotently enriches already-cached polisen_articles_*.json partitions offline
+    with vehicle & road-user signals (zero HTTP requests). Joins event summaries from
+    matching polisen_events_*.json files when available for maximum coverage.
+    """
+    event_summaries = {}
+    for ef in sorted(glob.glob(os.path.join(data_dir, "polisen_events_*.json"))):
+        try:
+            with open(ef, "r", encoding="utf-8") as f:
+                for ev in json.load(f):
+                    if isinstance(ev, dict) and ev.get("id") is not None:
+                        try:
+                            event_summaries[int(ev["id"])] = ev.get("summary", "") or ""
+                        except (ValueError, TypeError):
+                            event_summaries[ev["id"]] = ev.get("summary", "") or ""
+        except Exception:
+            pass
+
+    files_updated = 0
+    records_updated = 0
+    total_records = 0
+
+    for af in sorted(glob.glob(os.path.join(data_dir, "polisen_articles_*.json"))):
+        with open(af, "r", encoding="utf-8") as f:
+            articles = json.load(f)
+
+        file_changed = False
+        for rec in articles:
+            if not isinstance(rec, dict):
+                continue
+            total_records += 1
+            p_id = rec.get("parent_event_id")
+            try:
+                lookup_id = int(p_id) if p_id is not None else None
+            except (ValueError, TypeError):
+                lookup_id = p_id
+
+            combined_text = "\n".join([
+                rec.get("parent_event_name", "") or "",
+                event_summaries.get(lookup_id, ""),
+                rec.get("title", "") or "",
+                rec.get("preamble", "") or "",
+                rec.get("body_text", "") or "",
+            ])
+            signals = extract_vehicle_signals(combined_text)
+
+            record_changed = False
+            for field, val in signals.items():
+                if rec.get(field) != val:
+                    rec[field] = val
+                    record_changed = True
+
+            if record_changed:
+                file_changed = True
+                records_updated += 1
+
+        if file_changed:
+            with open(af, "w", encoding="utf-8") as f:
+                json.dump(articles, f, ensure_ascii=False, indent=2)
+            files_updated += 1
+
+    return {
+        "files_updated": files_updated,
+        "records_updated": records_updated,
+        "total_records": total_records,
     }
 
 

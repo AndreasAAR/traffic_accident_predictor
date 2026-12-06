@@ -31,9 +31,14 @@ weather_traffic_incident_prediction_sweden/
 ### Ingestion Subsystem (`ingestion/`)
 *Scoped documentation:* [`ingestion/README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/README.md)
 * [`ingestion/polisen_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_fetcher.py):
-  * `fetch_polisen_events(limit)`: Polls live Polisen REST API for incident dispatches.
+  * `fetch_polisen_events(limit)`: Polls live Polisen REST API for incident dispatches and triggers full article extraction.
   * `deduplicate_events(new_events, existing_events)`: Strict ID deduplication preventing duplicate rows.
   * `save_events(events, output_path)`: Writes partitioned JSON/Parquet snapshots.
+* [`ingestion/polisen_article_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_article_fetcher.py):
+  * `extract_vehicle_signals(text)`: Extracts normalized English snake_case `vehicle_types` (`passenger_car`, `heavy_truck`, `bus`, `motorcycle_moped`, `tractor_work_vehicle`, `bicycle_scooter`, `pedestrian`, `rail`), `has_heavy_vehicle`, `has_vulnerable_road_user`, and `is_multi_vehicle_type` with place-name false-positive guards.
+  * `extract_article_payload(html_content)`: Parses Polisen editorial HTML for traffic, injury, road blockage, weather, wildlife, highway, and vehicle-type signals.
+  * `fetch_and_save_articles(events, output_dir)`: Idempotently scrapes and stores new articles with combined summary+article vehicle-type extraction.
+  * `enrich_cached_articles(data_dir)`: Offline, zero-HTTP idempotent enrichment of cached `polisen_articles_*.json` partitions.
 * [`ingestion/smhi_forecast_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/smhi_forecast_fetcher.py):
   * `fetch_point_forecast(lat, lon)`: Fetches 10-day NWP point forecasts via `snow1g` endpoint v1.
   * `is_forecast_unchanged(new_payload, last_file)`: MD5/content hash comparison to skip redundant snapshots.
@@ -56,6 +61,7 @@ weather_traffic_incident_prediction_sweden/
 * [`dbt_project/seeds/county_centroids.csv`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/seeds/county_centroids.csv): Spatial baseline seed mapping 21 Swedish counties, capitals, coordinates, and police regions.
 * `dbt_project/models/staging/`:
   * `stg_polisen_events.sql`: Cleansed, deduplicated police dispatches categorized into traffic accidents/hazards.
+  * `stg_polisen_articles.sql`: Full Polisen editorial articles with NLP flags (`has_injury`, `has_road_blockage`, `extracted_roads`, `vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`).
   * `stg_smhi_forecasts.sql`: Unnested hourly weather parameters from 10-day `snow1g` forecasts with lead-time calculation.
   * `stg_viltolyckor.sql`: Historical wildlife accident records (~395,000 rows) normalized to county centroids.
   * `stg_vehicle_exposure.sql`: Vehicle registration exposure offset (`log_registered_vehicles`).

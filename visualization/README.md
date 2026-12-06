@@ -1,7 +1,7 @@
 # Visualization & Decision-Support UI (`visualization/`)
 
 ## 1. Overview & Purpose
-This module houses the interactive front-end application and the static GitHub Pages map exporter. It translates model risk predictions into actionable geospatial intelligence for emergency services and recruiters.
+This module houses the interactive front-end application and the static GitHub Pages map exporter. It translates all-cause regional risk predictions (decomposed across calendar/daylight baseline and weather hazards — see **ADR-013**) and Polisen vehicle-type/severity profiles into actionable geospatial intelligence for emergency services and recruiters.
 
 ## Module Documentation Hub
 * [`visualization/mission.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/mission.md) — Scope, UI mission, and decision-support goals.

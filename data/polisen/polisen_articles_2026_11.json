@@ -22,7 +22,11 @@
     "traffic_snippets": [
       "Polis och ambulans kallas till en verksamhet i Kerstinboda, Katrineholm, där en person blivit påkörd av en lastmaskin och fått vissa sårskador, men är i övrigt vaken och talbar"
     ],
-    "scraped_at": "2026-12-05T21:30:22.030691+00:00"
+    "scraped_at": "2026-12-05T21:30:22.030691+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661279,
@@ -45,7 +49,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:22.414418+00:00"
+    "scraped_at": "2026-12-05T21:30:22.414418+00:00",
+    "vehicle_types": [
+      "bicycle_scooter",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661278,
@@ -68,7 +79,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:22.163628+00:00"
+    "scraped_at": "2026-12-05T21:30:22.163628+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661267,
@@ -97,7 +114,14 @@
       "05:49 Trafikolycka Riksväg 32\nEn personbil frontalkrockar med en lastbil på Riksväg 32 vid Marbäck, Aneby kommun",
       "05:28 Trafikolycka länsväg 133\nSingelolycka där en bil voltat ner i diket och landat på taket på länsväg 133 vid Adelöv i Tranås kommun"
     ],
-    "scraped_at": "2026-12-05T21:30:22.586038+00:00"
+    "scraped_at": "2026-12-05T21:30:22.586038+00:00",
+    "vehicle_types": [
+      "heavy_truck",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661268,
@@ -124,7 +148,13 @@
     "traffic_snippets": [
       "05:37 Trafikolycka E4\nEn lastbil har hamnat i diket på E4 norrut i höjd med Väderstad i Mjölby kommun"
     ],
-    "scraped_at": "2026-12-05T21:30:22.709116+00:00"
+    "scraped_at": "2026-12-05T21:30:22.709116+00:00",
+    "vehicle_types": [
+      "heavy_truck"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661269,
@@ -151,7 +181,13 @@
     "traffic_snippets": [
       "23:43 Trafikolycka E20\nEn bil har kört in i mitträcket och därefter voltat ner i diket vid E20 i höjd med Folkesta, Eskilstuna"
     ],
-    "scraped_at": "2026-12-05T21:30:22.816301+00:00"
+    "scraped_at": "2026-12-05T21:30:22.816301+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661254,
@@ -177,7 +213,13 @@
       "LÄNSVÄG98"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:22.934263+00:00"
+    "scraped_at": "2026-12-05T21:30:22.934263+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661256,
@@ -200,7 +242,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.047645+00:00"
+    "scraped_at": "2026-12-05T21:30:23.047645+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661258,
@@ -223,7 +269,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.177801+00:00"
+    "scraped_at": "2026-12-05T21:30:23.177801+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661266,
@@ -249,7 +299,14 @@
       "LÄNSVÄG762"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:22.464737+00:00"
+    "scraped_at": "2026-12-05T21:30:22.464737+00:00",
+    "vehicle_types": [
+      "heavy_truck",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661265,
@@ -272,7 +329,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.291210+00:00"
+    "scraped_at": "2026-12-05T21:30:23.291210+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661264,
@@ -302,7 +363,15 @@
       "Kumla\n06.27: På E20 i Byrsta inträffar en trafikolycka mellan två personbilar och en plogbil",
       "Ett körfält ska vara öppet i riktning mot Kumla från motorvägen"
     ],
-    "scraped_at": "2026-12-05T21:30:22.293066+00:00"
+    "scraped_at": "2026-12-05T21:30:22.293066+00:00",
+    "vehicle_types": [
+      "bus",
+      "heavy_truck",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661263,
@@ -325,7 +394,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.565309+00:00"
+    "scraped_at": "2026-12-05T21:30:20.565309+00:00",
+    "vehicle_types": [
+      "heavy_truck",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661262,
@@ -351,7 +427,13 @@
       "Arvika\n01.03: Det kommer in samtal till polisen med anledning av att två personer i övre tonåren kommit in till sjukhuset med skador efter en trafikolycka där de färdats som passagerare",
       "Sunne\n04.56: En trafikolycka inträffar i Torsberg där en bil kör in i en betongsugga och därefter hamnar fordonet på tågrälsen"
     ],
-    "scraped_at": "2026-12-05T21:30:23.403980+00:00"
+    "scraped_at": "2026-12-05T21:30:23.403980+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661261,
@@ -374,7 +456,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.452727+00:00"
+    "scraped_at": "2026-12-05T21:30:23.452727+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661260,
@@ -397,7 +483,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.565728+00:00"
+    "scraped_at": "2026-12-05T21:30:23.565728+00:00",
+    "vehicle_types": [
+      "bicycle_scooter",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661259,
@@ -420,7 +513,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.673985+00:00"
+    "scraped_at": "2026-12-05T21:30:23.673985+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661257,
@@ -443,7 +540,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.784152+00:00"
+    "scraped_at": "2026-12-05T21:30:23.784152+00:00",
+    "vehicle_types": [
+      "bicycle_scooter",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661255,
@@ -466,7 +570,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:23.895837+00:00"
+    "scraped_at": "2026-12-05T21:30:23.895837+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661253,
@@ -489,7 +597,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.006290+00:00"
+    "scraped_at": "2026-12-05T21:30:24.006290+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661252,
@@ -514,7 +626,13 @@
       "LÄNSVÄG943"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.111486+00:00"
+    "scraped_at": "2026-12-05T21:30:24.111486+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661604,
@@ -537,7 +655,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.286935+00:00"
+    "scraped_at": "2026-12-05T21:30:17.286935+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661602,
@@ -560,7 +682,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.397583+00:00"
+    "scraped_at": "2026-12-05T21:30:17.397583+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661603,
@@ -583,7 +709,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.523189+00:00"
+    "scraped_at": "2026-12-05T21:30:17.523189+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661601,
@@ -606,7 +736,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.566664+00:00"
+    "scraped_at": "2026-12-05T21:30:17.566664+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661599,
@@ -629,7 +763,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.681818+00:00"
+    "scraped_at": "2026-12-05T21:30:17.681818+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661597,
@@ -652,7 +790,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.173248+00:00"
+    "scraped_at": "2026-12-05T21:30:17.173248+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661596,
@@ -675,7 +819,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.805484+00:00"
+    "scraped_at": "2026-12-05T21:30:17.805484+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661595,
@@ -698,7 +846,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:17.987728+00:00"
+    "scraped_at": "2026-12-05T21:30:17.987728+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661594,
@@ -721,7 +873,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.115684+00:00"
+    "scraped_at": "2026-12-05T21:30:18.115684+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661593,
@@ -744,7 +900,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.168850+00:00"
+    "scraped_at": "2026-12-05T21:30:18.168850+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661592,
@@ -767,7 +927,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.275547+00:00"
+    "scraped_at": "2026-12-05T21:30:18.275547+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661591,
@@ -790,7 +956,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.402834+00:00"
+    "scraped_at": "2026-12-05T21:30:18.402834+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661590,
@@ -813,7 +983,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.514611+00:00"
+    "scraped_at": "2026-12-05T21:30:18.514611+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661589,
@@ -840,7 +1016,13 @@
     "traffic_snippets": [
       "Anmälan gällande smitning från trafikolycka samt vållande till kroppsskada är upprättad"
     ],
-    "scraped_at": "2026-12-05T21:30:17.935849+00:00"
+    "scraped_at": "2026-12-05T21:30:17.935849+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661583,
@@ -863,7 +1045,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.755334+00:00"
+    "scraped_at": "2026-12-05T21:30:18.755334+00:00",
+    "vehicle_types": [
+      "bus"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661582,
@@ -886,7 +1074,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.869136+00:00"
+    "scraped_at": "2026-12-05T21:30:18.869136+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661581,
@@ -909,7 +1103,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.634123+00:00"
+    "scraped_at": "2026-12-05T21:30:18.634123+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661580,
@@ -932,7 +1132,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:18.976261+00:00"
+    "scraped_at": "2026-12-05T21:30:18.976261+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661553,
@@ -955,7 +1159,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.269282+00:00"
+    "scraped_at": "2026-12-05T21:30:19.269282+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661579,
@@ -978,7 +1186,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.706108+00:00"
+    "scraped_at": "2026-12-05T21:30:19.706108+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661577,
@@ -1001,7 +1213,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.814340+00:00"
+    "scraped_at": "2026-12-05T21:30:19.814340+00:00",
+    "vehicle_types": [
+      "bicycle_scooter",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661576,
@@ -1024,7 +1243,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.925400+00:00"
+    "scraped_at": "2026-12-05T21:30:19.925400+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661575,
@@ -1047,7 +1272,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.040887+00:00"
+    "scraped_at": "2026-12-05T21:30:20.040887+00:00",
+    "vehicle_types": [
+      "bicycle_scooter",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661574,
@@ -1075,7 +1307,11 @@
       "En älg har blivit påkörd och hamnat i mitträcket på E22 vid trafikplats Mossebo",
       "17:51 Polisen har avlivat älgen och den är flyttad så att den inte ligger i vägbanan."
     ],
-    "scraped_at": "2026-12-05T21:30:19.203433+00:00"
+    "scraped_at": "2026-12-05T21:30:19.203433+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661568,
@@ -1098,7 +1334,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.085303+00:00"
+    "scraped_at": "2026-12-05T21:30:19.085303+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661549,
@@ -1121,7 +1361,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.315039+00:00"
+    "scraped_at": "2026-12-05T21:30:19.315039+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661547,
@@ -1146,7 +1392,13 @@
       "E18"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.266357+00:00"
+    "scraped_at": "2026-12-05T21:30:20.266357+00:00",
+    "vehicle_types": [
+      "heavy_truck"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661541,
@@ -1171,7 +1423,11 @@
       "E45"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.317170+00:00"
+    "scraped_at": "2026-12-05T21:30:20.317170+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661539,
@@ -1196,7 +1452,13 @@
       "LV769"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.446721+00:00"
+    "scraped_at": "2026-12-05T21:30:19.446721+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661538,
@@ -1223,7 +1485,14 @@
       "VÄG151"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:19.561948+00:00"
+    "scraped_at": "2026-12-05T21:30:19.561948+00:00",
+    "vehicle_types": [
+      "heavy_truck",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661514,
@@ -1248,7 +1517,13 @@
       "E16"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.697954+00:00"
+    "scraped_at": "2026-12-05T21:30:20.697954+00:00",
+    "vehicle_types": [
+      "heavy_truck"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661507,
@@ -1271,7 +1546,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.810428+00:00"
+    "scraped_at": "2026-12-05T21:30:20.810428+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661480,
@@ -1294,7 +1573,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.931127+00:00"
+    "scraped_at": "2026-12-05T21:30:20.931127+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661458,
@@ -1321,7 +1604,13 @@
     "traffic_snippets": [
       "Det är en singelolycka med en lastbil"
     ],
-    "scraped_at": "2026-12-05T21:30:20.154199+00:00"
+    "scraped_at": "2026-12-05T21:30:20.154199+00:00",
+    "vehicle_types": [
+      "heavy_truck"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661456,
@@ -1346,7 +1635,11 @@
       "E4"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:20.443381+00:00"
+    "scraped_at": "2026-12-05T21:30:20.443381+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661450,
@@ -1369,7 +1662,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.167850+00:00"
+    "scraped_at": "2026-12-05T21:30:21.167850+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661448,
@@ -1397,7 +1694,13 @@
       "LÄNSVÄG729"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.212849+00:00"
+    "scraped_at": "2026-12-05T21:30:21.212849+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661447,
@@ -1420,7 +1723,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.332237+00:00"
+    "scraped_at": "2026-12-05T21:30:21.332237+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661444,
@@ -1445,7 +1752,13 @@
       "LÄNSVÄG814"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.379942+00:00"
+    "scraped_at": "2026-12-05T21:30:21.379942+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661443,
@@ -1470,7 +1783,13 @@
       "LÄNSVÄG373"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.050171+00:00"
+    "scraped_at": "2026-12-05T21:30:21.050171+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661403,
@@ -1495,7 +1814,13 @@
     "traffic_snippets": [
       "Enligt de första uppgifterna är det en singelolycka med en lastbil"
     ],
-    "scraped_at": "2026-12-05T21:30:21.431701+00:00"
+    "scraped_at": "2026-12-05T21:30:21.431701+00:00",
+    "vehicle_types": [
+      "heavy_truck"
+    ],
+    "has_heavy_vehicle": true,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661428,
@@ -1520,7 +1845,13 @@
       "LÄNSVÄG151"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.903633+00:00"
+    "scraped_at": "2026-12-05T21:30:21.903633+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661421,
@@ -1543,7 +1874,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.546589+00:00"
+    "scraped_at": "2026-12-05T21:30:21.546589+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661404,
@@ -1568,7 +1905,13 @@
       "E4"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.786938+00:00"
+    "scraped_at": "2026-12-05T21:30:21.786938+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661233,
@@ -1593,7 +1936,14 @@
     "traffic_snippets": [
       "01:54, Trafikolycka, Luleå\nInnerstaden, en a-traktor och en personbil har kolliderat"
     ],
-    "scraped_at": "2026-12-05T21:30:25.941706+00:00"
+    "scraped_at": "2026-12-05T21:30:25.941706+00:00",
+    "vehicle_types": [
+      "passenger_car",
+      "tractor_work_vehicle"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661232,
@@ -1616,7 +1966,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.056454+00:00"
+    "scraped_at": "2026-12-05T21:30:26.056454+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661231,
@@ -1639,7 +1995,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.174643+00:00"
+    "scraped_at": "2026-12-05T21:30:26.174643+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661230,
@@ -1662,7 +2022,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.284780+00:00"
+    "scraped_at": "2026-12-05T21:30:26.284780+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661229,
@@ -1687,7 +2053,11 @@
     "traffic_snippets": [
       "Polis och räddningstjänst larmas till Blåkullagatan med anledning av en bilbrand på en boendeparkering"
     ],
-    "scraped_at": "2026-12-05T21:30:25.822923+00:00"
+    "scraped_at": "2026-12-05T21:30:25.822923+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661228,
@@ -1710,7 +2080,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.394559+00:00"
+    "scraped_at": "2026-12-05T21:30:26.394559+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661227,
@@ -1733,7 +2107,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.503687+00:00"
+    "scraped_at": "2026-12-05T21:30:26.503687+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661226,
@@ -1756,7 +2134,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.634123+00:00"
+    "scraped_at": "2026-12-05T21:30:26.634123+00:00",
+    "vehicle_types": [
+      "tractor_work_vehicle"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661225,
@@ -1779,7 +2163,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.746505+00:00"
+    "scraped_at": "2026-12-05T21:30:26.746505+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661224,
@@ -1802,7 +2192,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.862013+00:00"
+    "scraped_at": "2026-12-05T21:30:26.862013+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661215,
@@ -1825,7 +2219,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.047439+00:00"
+    "scraped_at": "2026-12-05T21:30:27.047439+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661214,
@@ -1848,7 +2246,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.155898+00:00"
+    "scraped_at": "2026-12-05T21:30:27.155898+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661217,
@@ -1871,7 +2273,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.267910+00:00"
+    "scraped_at": "2026-12-05T21:30:27.267910+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661223,
@@ -1894,7 +2300,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.314097+00:00"
+    "scraped_at": "2026-12-05T21:30:27.314097+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661222,
@@ -1917,7 +2327,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.359097+00:00"
+    "scraped_at": "2026-12-05T21:30:27.359097+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661221,
@@ -1940,7 +2354,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.613790+00:00"
+    "scraped_at": "2026-12-05T21:30:25.613790+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661218,
@@ -1963,7 +2381,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.591742+00:00"
+    "scraped_at": "2026-12-05T21:30:27.591742+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661220,
@@ -1986,7 +2408,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.710635+00:00"
+    "scraped_at": "2026-12-05T21:30:27.710635+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661219,
@@ -2009,7 +2435,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.761614+00:00"
+    "scraped_at": "2026-12-05T21:30:27.761614+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661216,
@@ -2032,7 +2464,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:27.877891+00:00"
+    "scraped_at": "2026-12-05T21:30:27.877891+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661213,
@@ -2057,7 +2493,13 @@
     "traffic_snippets": [
       "Polis larmas till en singelolycka på Österleden"
     ],
-    "scraped_at": "2026-12-05T21:30:28.001337+00:00"
+    "scraped_at": "2026-12-05T21:30:28.001337+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661211,
@@ -2080,7 +2522,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.118388+00:00"
+    "scraped_at": "2026-12-05T21:30:28.118388+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661210,
@@ -2103,7 +2551,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.165574+00:00"
+    "scraped_at": "2026-12-05T21:30:28.165574+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661209,
@@ -2126,7 +2578,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.292013+00:00"
+    "scraped_at": "2026-12-05T21:30:28.292013+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661249,
@@ -2149,7 +2605,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.327177+00:00"
+    "scraped_at": "2026-12-05T21:30:24.327177+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661248,
@@ -2172,7 +2632,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.442803+00:00"
+    "scraped_at": "2026-12-05T21:30:24.442803+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661247,
@@ -2195,7 +2659,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.550885+00:00"
+    "scraped_at": "2026-12-05T21:30:24.550885+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661246,
@@ -2220,7 +2690,13 @@
     "traffic_snippets": [
       "Polis skickas till Hålarpsvägen med anledning av en singelolycka"
     ],
-    "scraped_at": "2026-12-05T21:30:24.219121+00:00"
+    "scraped_at": "2026-12-05T21:30:24.219121+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661245,
@@ -2243,7 +2719,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.659867+00:00"
+    "scraped_at": "2026-12-05T21:30:24.659867+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661243,
@@ -2266,7 +2746,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.777141+00:00"
+    "scraped_at": "2026-12-05T21:30:24.777141+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661244,
@@ -2289,7 +2773,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:24.892912+00:00"
+    "scraped_at": "2026-12-05T21:30:24.892912+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661242,
@@ -2312,7 +2800,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.116255+00:00"
+    "scraped_at": "2026-12-05T21:30:25.116255+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661241,
@@ -2335,7 +2829,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.232379+00:00"
+    "scraped_at": "2026-12-05T21:30:25.232379+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661240,
@@ -2362,7 +2860,13 @@
     "traffic_snippets": [
       "Olyckan ska ha inträffat i norrgående körfält"
     ],
-    "scraped_at": "2026-12-05T21:30:25.001883+00:00"
+    "scraped_at": "2026-12-05T21:30:25.001883+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661239,
@@ -2385,7 +2889,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.340871+00:00"
+    "scraped_at": "2026-12-05T21:30:25.340871+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661238,
@@ -2408,7 +2916,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.451923+00:00"
+    "scraped_at": "2026-12-05T21:30:25.451923+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661237,
@@ -2431,7 +2943,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.663559+00:00"
+    "scraped_at": "2026-12-05T21:30:25.663559+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661236,
@@ -2456,7 +2972,14 @@
       "RIKSVÄG90"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:25.773613+00:00"
+    "scraped_at": "2026-12-05T21:30:25.773613+00:00",
+    "vehicle_types": [
+      "passenger_car",
+      "tractor_work_vehicle"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661235,
@@ -2483,7 +3006,13 @@
     "traffic_snippets": [
       "Trafikanter ombeds iaktta försiktighet och sänka hastigheten då det kommer finns räddningspersonal på vägbanan och så att följdolycka inte inträffar"
     ],
-    "scraped_at": "2026-12-05T21:30:25.497417+00:00"
+    "scraped_at": "2026-12-05T21:30:25.497417+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661212,
@@ -2506,7 +3035,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:21.661825+00:00"
+    "scraped_at": "2026-12-05T21:30:21.661825+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661171,
@@ -2529,7 +3062,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.624405+00:00"
+    "scraped_at": "2026-12-05T21:30:30.624405+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661170,
@@ -2552,7 +3091,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.734818+00:00"
+    "scraped_at": "2026-12-05T21:30:30.734818+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661169,
@@ -2575,7 +3120,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.855878+00:00"
+    "scraped_at": "2026-12-05T21:30:30.855878+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661168,
@@ -2598,7 +3149,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.964019+00:00"
+    "scraped_at": "2026-12-05T21:30:30.964019+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661162,
@@ -2623,7 +3180,14 @@
     "traffic_snippets": [
       "23:39 – Smitningsolycka, Linköping\nEn person på elsparkcykel ska ha blivit påkörd av en bilist i Gottfridsberg i Linköping"
     ],
-    "scraped_at": "2026-12-05T21:30:30.500137+00:00"
+    "scraped_at": "2026-12-05T21:30:30.500137+00:00",
+    "vehicle_types": [
+      "bicycle_scooter",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661160,
@@ -2646,7 +3210,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.076795+00:00"
+    "scraped_at": "2026-12-05T21:30:31.076795+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661167,
@@ -2669,7 +3237,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.192800+00:00"
+    "scraped_at": "2026-12-05T21:30:31.192800+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661166,
@@ -2692,7 +3264,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.306143+00:00"
+    "scraped_at": "2026-12-05T21:30:31.306143+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661161,
@@ -2715,7 +3291,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.420327+00:00"
+    "scraped_at": "2026-12-05T21:30:31.420327+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661165,
@@ -2738,7 +3318,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.533854+00:00"
+    "scraped_at": "2026-12-05T21:30:31.533854+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661164,
@@ -2761,7 +3345,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.650974+00:00"
+    "scraped_at": "2026-12-05T21:30:31.650974+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661163,
@@ -2784,7 +3374,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.785460+00:00"
+    "scraped_at": "2026-12-05T21:30:31.785460+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661159,
@@ -2812,7 +3406,13 @@
       "Polis, räddningstjänst och ambulans larmas till en trafikolycka på länsväg 710,  strax norr om Kättilstorp",
       "Enligt initiala uppgifter rör det sig om en singelolycka med en personbil som kört av vägen och kolliderat med ett träd"
     ],
-    "scraped_at": "2026-12-05T21:30:30.386925+00:00"
+    "scraped_at": "2026-12-05T21:30:30.386925+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661158,
@@ -2835,7 +3435,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:31.896191+00:00"
+    "scraped_at": "2026-12-05T21:30:31.896191+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661156,
@@ -2861,7 +3465,13 @@
       "22:37, trafikolycka – Borås\nPolis och räddningstjänst larmas till en trafikolycka på Artavägen i Fristad",
       "Det rör sig om en singelolycka där en personbil kört av vägen i halt väglag"
     ],
-    "scraped_at": "2026-12-05T21:30:32.016096+00:00"
+    "scraped_at": "2026-12-05T21:30:32.016096+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661157,
@@ -2884,7 +3494,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.146176+00:00"
+    "scraped_at": "2026-12-05T21:30:32.146176+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661155,
@@ -2907,7 +3523,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.276430+00:00"
+    "scraped_at": "2026-12-05T21:30:32.276430+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661154,
@@ -2930,7 +3550,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.404387+00:00"
+    "scraped_at": "2026-12-05T21:30:32.404387+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661153,
@@ -2953,7 +3577,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.527125+00:00"
+    "scraped_at": "2026-12-05T21:30:32.527125+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661152,
@@ -2976,7 +3606,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.649016+00:00"
+    "scraped_at": "2026-12-05T21:30:32.649016+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661151,
@@ -2999,7 +3635,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.777170+00:00"
+    "scraped_at": "2026-12-05T21:30:32.777170+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661150,
@@ -3025,7 +3667,13 @@
       "Polis, räddningstjänst och ambulans larmas till Österleden med anledning av en trafikolycka",
       "Enligt initiala uppgifter rör det sig om en singelolycka med en personbil som kolliderat med ett träd"
     ],
-    "scraped_at": "2026-12-05T21:30:32.946592+00:00"
+    "scraped_at": "2026-12-05T21:30:32.946592+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661149,
@@ -3048,7 +3696,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:32.996906+00:00"
+    "scraped_at": "2026-12-05T21:30:32.996906+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661207,
@@ -3075,7 +3727,13 @@
     "traffic_snippets": [
       "Det är i nuläget oklart om det rör sig om en trafikolycka eller ett sjukdomsfall"
     ],
-    "scraped_at": "2026-12-05T21:30:27.467867+00:00"
+    "scraped_at": "2026-12-05T21:30:27.467867+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661206,
@@ -3098,7 +3756,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.411505+00:00"
+    "scraped_at": "2026-12-05T21:30:28.411505+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661205,
@@ -3121,7 +3783,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.526800+00:00"
+    "scraped_at": "2026-12-05T21:30:28.526800+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661204,
@@ -3144,7 +3810,14 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.755763+00:00"
+    "scraped_at": "2026-12-05T21:30:28.755763+00:00",
+    "vehicle_types": [
+      "motorcycle_moped",
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": true,
+    "is_multi_vehicle_type": true
   },
   {
     "parent_event_id": 661203,
@@ -3167,7 +3840,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:26.912401+00:00"
+    "scraped_at": "2026-12-05T21:30:26.912401+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661202,
@@ -3190,7 +3867,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.869914+00:00"
+    "scraped_at": "2026-12-05T21:30:28.869914+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661201,
@@ -3213,7 +3894,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.645359+00:00"
+    "scraped_at": "2026-12-05T21:30:28.645359+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661200,
@@ -3236,7 +3921,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:28.986178+00:00"
+    "scraped_at": "2026-12-05T21:30:28.986178+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661194,
@@ -3263,7 +3952,13 @@
     "traffic_snippets": [
       "Polis skickas till E4:an strax norr om Lagan med anledning av en singelolycka"
     ],
-    "scraped_at": "2026-12-05T21:30:29.095771+00:00"
+    "scraped_at": "2026-12-05T21:30:29.095771+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661193,
@@ -3286,7 +3981,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.215635+00:00"
+    "scraped_at": "2026-12-05T21:30:29.215635+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661191,
@@ -3309,7 +4008,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.389184+00:00"
+    "scraped_at": "2026-12-05T21:30:29.389184+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661192,
@@ -3332,7 +4035,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.441657+00:00"
+    "scraped_at": "2026-12-05T21:30:29.441657+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661190,
@@ -3358,7 +4065,13 @@
       "Polis larmas till Dalaplan/Södra Förstadsgatan med anledning av en trafikolycka",
       "Enligt initiala uppgifter rör det sig om en kollision mellan två personbilar, ingen uppgift om personskador."
     ],
-    "scraped_at": "2026-12-05T21:30:29.557968+00:00"
+    "scraped_at": "2026-12-05T21:30:29.557968+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661189,
@@ -3385,7 +4098,13 @@
     "traffic_snippets": [
       "Övriga trafikanter ombeds sänka hastigheten så att följdolyckor inte uppstår samt att det kommer befinna sig räddningspersonal på vägbanan"
     ],
-    "scraped_at": "2026-12-05T21:30:29.265433+00:00"
+    "scraped_at": "2026-12-05T21:30:29.265433+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661188,
@@ -3408,7 +4127,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.722554+00:00"
+    "scraped_at": "2026-12-05T21:30:29.722554+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661187,
@@ -3431,7 +4154,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.769131+00:00"
+    "scraped_at": "2026-12-05T21:30:29.769131+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661186,
@@ -3454,7 +4183,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.892158+00:00"
+    "scraped_at": "2026-12-05T21:30:29.892158+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661185,
@@ -3477,7 +4210,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.993920+00:00"
+    "scraped_at": "2026-12-05T21:30:29.993920+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661184,
@@ -3503,7 +4240,13 @@
       "LÄNSVÄG512"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.043588+00:00"
+    "scraped_at": "2026-12-05T21:30:30.043588+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661183,
@@ -3528,7 +4271,13 @@
       "E20"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.604301+00:00"
+    "scraped_at": "2026-12-05T21:30:29.604301+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661181,
@@ -3551,7 +4300,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:29.940863+00:00"
+    "scraped_at": "2026-12-05T21:30:29.940863+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661180,
@@ -3574,7 +4329,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.159461+00:00"
+    "scraped_at": "2026-12-05T21:30:30.159461+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661179,
@@ -3597,7 +4358,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:30.272438+00:00"
+    "scraped_at": "2026-12-05T21:30:30.272438+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661147,
@@ -3620,7 +4385,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.069883+00:00"
+    "scraped_at": "2026-12-05T21:30:33.069883+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661145,
@@ -3643,7 +4412,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.202071+00:00"
+    "scraped_at": "2026-12-05T21:30:33.202071+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661146,
@@ -3666,7 +4439,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.329453+00:00"
+    "scraped_at": "2026-12-05T21:30:33.329453+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661144,
@@ -3689,7 +4466,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.459246+00:00"
+    "scraped_at": "2026-12-05T21:30:33.459246+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661141,
@@ -3712,7 +4493,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.763166+00:00"
+    "scraped_at": "2026-12-05T21:30:33.763166+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661140,
@@ -3735,7 +4520,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.904583+00:00"
+    "scraped_at": "2026-12-05T21:30:33.904583+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661139,
@@ -3758,7 +4547,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.040588+00:00"
+    "scraped_at": "2026-12-05T21:30:34.040588+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661138,
@@ -3781,7 +4574,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:33.629309+00:00"
+    "scraped_at": "2026-12-05T21:30:33.629309+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661137,
@@ -3804,7 +4601,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.089357+00:00"
+    "scraped_at": "2026-12-05T21:30:34.089357+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661136,
@@ -3827,7 +4628,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.210005+00:00"
+    "scraped_at": "2026-12-05T21:30:34.210005+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661135,
@@ -3850,7 +4657,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.473229+00:00"
+    "scraped_at": "2026-12-05T21:30:34.473229+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661134,
@@ -3873,7 +4686,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.669348+00:00"
+    "scraped_at": "2026-12-05T21:30:34.669348+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661133,
@@ -3898,7 +4715,13 @@
       "LÄNSVÄG744"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.784252+00:00"
+    "scraped_at": "2026-12-05T21:30:34.784252+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661132,
@@ -3921,7 +4744,13 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:34.896494+00:00"
+    "scraped_at": "2026-12-05T21:30:34.896494+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661131,
@@ -3944,7 +4773,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:35.016570+00:00"
+    "scraped_at": "2026-12-05T21:30:35.016570+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661130,
@@ -3967,7 +4800,11 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:35.130530+00:00"
+    "scraped_at": "2026-12-05T21:30:35.130530+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661129,
@@ -3992,7 +4829,13 @@
       "LÄNSVÄG370"
     ],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:35.250893+00:00"
+    "scraped_at": "2026-12-05T21:30:35.250893+00:00",
+    "vehicle_types": [
+      "passenger_car"
+    ],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   },
   {
     "parent_event_id": 661128,
@@ -4015,6 +4858,10 @@
     "viltolyckor_mentioned": 0,
     "extracted_roads": [],
     "traffic_snippets": [],
-    "scraped_at": "2026-12-05T21:30:35.363891+00:00"
+    "scraped_at": "2026-12-05T21:30:35.363891+00:00",
+    "vehicle_types": [],
+    "has_heavy_vehicle": false,
+    "has_vulnerable_road_user": false,
+    "is_multi_vehicle_type": false
   }
 ]

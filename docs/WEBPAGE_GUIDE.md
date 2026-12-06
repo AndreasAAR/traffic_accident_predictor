@@ -7,9 +7,9 @@
 ## 1. Project Goal & Executive Overview
 
 ### The Mission
-The **Swedish Traffic Incident Risk Lakehouse** (`AndreasAAR/traffic_accident_predictor`) is an end-to-end analytical data platform designed as a decision-support prototype for Swedish emergency services (*Räddningstjänsten*, *Polisen*, *Ambulans*) and commercial logistics fleet managers.
+The **Swedish Regional Traffic Incident Predictor** (`AndreasAAR/traffic_accident_predictor`) is an end-to-end analytical data platform designed as a decision-support prototype for Swedish emergency services (*Räddningstjänsten*, *Polisen*, *Ambulans*) and commercial logistics fleet managers.
 
-It ingests real-time meteorological forecasts from SMHI and predicts **regional traffic incident dispatches and risk levels across all 21 Swedish counties up to 10 days in advance**.
+Per **ADR-013 (All-Cause Pivot)**, it predicts **regional traffic incident dispatches and county-normalized risk levels across all 21 Swedish counties up to 10 days in advance**, combining four risk pillars — **Multi-Class Fleet Exposure**, **Swedish Mobility & Calendar Dynamics**, **County-Latitude Daylight & Twilight**, and **SMHI Meteorological Hazards** — enriched with full-article Polisen **vehicle-type & severity profiling** (91.2% overall / 94.5% non-wildlife coverage).
 
 ### The Core Engineering & Data Science Problem
 * **The Challenge:** Extreme Scandinavian weather events—such as sudden freezing rain, zero-degree "halka" (freeze-thaw black ice transitions), and snow squalls—cause non-linear surges in road accidents and strain emergency response capacity.

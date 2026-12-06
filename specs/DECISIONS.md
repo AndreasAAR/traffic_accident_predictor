@@ -153,6 +153,27 @@ This document tracks significant architectural decisions, constraints, trade-off
   2. Compute Poisson predictions via `predict_with_offset()` (`np.exp(model.predict(X, raw_score=True) + init_score)`) so `log_registered_vehicles` properly scales every county.
   3. Score each forecast row against a calm, dry counterfactual (`build_calm_weather_features()`) to express pure weather effect as a percentage (`weather_effect_pct`), and rebuild `docs/index.html` using `MyWebpage`'s Pokédex editorial tokens, automatic OS light/night mode + CartoDB tile switching, `?embed=1` iframe support, and a dedicated Forecast vs. Actual Track Record tab.
 
+---
+
+## ADR-013: Strategic Pivot to All-Cause Regional Traffic Incident Prediction & Polisen Vehicle-Type Profiling
+* **Date:** 2026-12-06
+* **Status:** Accepted (evolves ADR-012 from weather-only framing to a 4-pillar general traffic risk platform)
+* **Context:**
+  * Restricting the platform's identity to weather-induced risk leaves calm/dry days uninformative (e.g., national weather lift sitting near `+0.2%` across multiple forecast days), even though most Swedish traffic incidents occur in normal weather due to commuter peaks, rush-hour darkness, freight corridors, payday/holiday travel, and wildlife activity.
+  * An audit of the local Polisen stream (`n = 509` `Trafikolycka*` events across 36 days, `2026-10-02`–`2026-12-05`) revealed that while the API summary feed names a specific vehicle/road-user type in only **44.4%** of cases, the full scraped Polisen articles name one in **91.2%** of all accidents and **94.5%** of non-wildlife accidents (`79.2%` passenger cars, `12.0%` heavy trucks, `10.4%` bicycles/e-scooters, `6.9%` MC/moped/A-traktor, `4.5%` pedestrians, `2.9%` buses, `0.6%` rail; `25.1%` multi-type collisions).
+  * The GitHub remote is already named `AndreasAAR/traffic_accident_predictor`.
+* **Decision:**
+  1. **Reframe the Platform to All-Cause Traffic Incident Prediction:** Treat weather as **one of four additive log-rate risk pillars** rather than the sole thesis:
+     * **Pillar 1 — Exposure & Multi-Class Fleet Mix:** Expand Trafikanalys exposure from passenger cars alone to registered vehicle counts by class (passenger cars, heavy trucks, buses, motorcycles/mopeds, A-traktorer).
+     * **Pillar 2 — Swedish Mobility & Calendar Dynamics:** Add deterministic calendar features for weekday/weekend, Swedish public holidays (*röda dagar*), school breaks (*höstlov*, *sportlov*, *jultrafik*), and payday weekends (*löningshelg* around the 25th).
+     * **Pillar 3 — County-Latitude Daylight & Twilight:** Compute astronomical sunrise/sunset, total daylight hours, and rush-hour darkness flags from each of the 21 county centroids' latitude (zero external APIs; major non-weather driver across Sweden's north–south gradient).
+     * **Pillar 4 — Meteorological Hazards (Conditional Multiplier):** Retain SMHI `snow1g` 10-day forecasts and the calm-weather counterfactual so users see **total expected risk vs. county normal** cleanly decomposed into **Calendar/Daylight lift vs. Weather lift**.
+  2. **Continuous Polisen Vehicle-Type Extraction:** Extract normalized English snake_case `vehicle_types` (`passenger_car`, `heavy_truck`, `bus`, `motorcycle_moped`, `tractor_work_vehicle`, `bicycle_scooter`, `pedestrian`, `rail`) plus `has_heavy_vehicle`, `has_vulnerable_road_user`, and `is_multi_vehicle_type` in [`ingestion/polisen_article_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/polisen_article_fetcher.py) (both live on every scheduled GitHub Actions run and offline via `enrich_cached_articles()`), and expose them in [`stg_polisen_articles.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_polisen_articles.sql).
+  3. **Phased Multi-Segment Modeling (Respecting Sample Size):** With 36 days (`509` crashes) currently accumulated, model **Total Incidents** and **Passenger Cars** first while displaying observed **Vehicle-Type & Severity Breakdowns** (`heavy_truck` blockage risk, vulnerable-road-user injury risk). Promote dedicated **Heavy Freight** and **Vulnerable Road User** predictive sub-models once continuous ingestion crosses ~60–90+ days.
+  4. **Guardrails Against Common Pitfalls:**
+     * Never replace county-normalized relative risk with raw counts alone (otherwise Stockholm/Västra Götaland/Skåne stay permanently red).
+     * Keep Trafikverket Open API (active roadworks/*vägarbete*, live traffic flow) strictly as an optional Phase 7+ enhancement so fragile new APIs do not stall the core zero-API feature upgrades.
+
 
 
 

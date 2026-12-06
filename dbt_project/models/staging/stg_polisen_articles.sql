@@ -24,8 +24,12 @@ WITH raw_articles AS (
         mentions_weather,
         viltolyckor_mentioned::INTEGER AS viltolyckor_mentioned,
         extracted_roads,
-        traffic_snippets
-    FROM read_json_auto('../data/polisen/polisen_articles_*.json')
+        traffic_snippets,
+        vehicle_types,
+        has_heavy_vehicle,
+        has_vulnerable_road_user,
+        is_multi_vehicle_type
+    FROM read_json_auto('../data/polisen/polisen_articles_*.json', union_by_name=true)
     QUALIFY ROW_NUMBER() OVER (PARTITION BY parent_event_id::BIGINT ORDER BY TRY_CAST(regexp_replace(event_datetime, ' [+-][0-9]{2}:[0-9]{2}$', '') AS TIMESTAMP) DESC) = 1
 )
 

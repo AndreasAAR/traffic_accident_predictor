@@ -9,11 +9,13 @@
 - [x] Historical police accident backfill fetcher ([`ingestion/historical_accidents_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/historical_accidents_fetcher.py)).
 - [x] Declarative source contract registry and freshness SLA validator ([`ingestion/source_registry.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/source_registry.py)).
 - [x] SQLite operational telemetry logger ([`ingestion/db_logger.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/db_logger.py)).
+- [x] Polisen editorial article vehicle-type & road-user NLP extractor (`vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`) with offline backfill (`enrich_cached_articles()`, 91.2% overall / 94.5% non-wildlife coverage — ADR-013).
 
 ## In Progress / Active
-- [ ] Evaluate Trafikverket road weather sensor network (VViS) for surface temperature validation.
+- [ ] Extend `ingestion/trafikanalys_fetcher.py` to ingest county-level multi-class fleet counts (heavy trucks, buses, motorcycles/mopeds, A-traktorer) alongside passenger cars (ADR-013 Pillar 1).
 - [ ] Add exponential backoff retry wrapper for transient 502/503 HTTP responses from public APIs.
 
 ## Planned Improvements
+- [ ] *(Optional Phase 7.5)* Evaluate Trafikverket Open API for live roadworks (*vägarbete*), traffic flow, and road-weather stations (VViS) once zero-API calendar/daylight pillars are validated.
 - [ ] Automated file watcher for manual CSV drops in `data/raw_manual/` (e.g. STRADA trauma extracts).
 - [ ] Direct Parquet writer option for Polisen events using DuckDB pyarrow conversion.

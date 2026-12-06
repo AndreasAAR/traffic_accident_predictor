@@ -1,9 +1,9 @@
 # Predictive Modeling & Machine Learning (`models/`)
 
 ## 1. Overview & Purpose
-This module contains feature engineering pipelines, model training routines, inference scoring, and explainability sentinels for the Swedish Traffic Incident Forecaster.
+This module contains feature engineering pipelines, model training routines, inference scoring, and explainability sentinels for the **Swedish Regional Traffic Incident Predictor**.
 
-Models predict incident counts and risk tiers across Sweden's 21 counties using Poisson loss formulations to accommodate non-negative, right-skewed count data.
+Models predict **all-cause regional traffic incident counts and county-normalized risk tiers** across Sweden's 21 counties using Poisson loss formulations (`ADR-013`). Risk is structured around four additive log-rate pillars: (1) Multi-class Trafikanalys fleet exposure offsets, (2) Swedish mobility & calendar dynamics, (3) County-latitude astronomical daylight/twilight, and (4) SMHI meteorological hazards as a conditional multiplier. Full Polisen article `vehicle_types` extraction (`91.2%` coverage) enables observed vehicle-segment & severity analytics now and dedicated multi-segment sub-models (Passenger Cars, Heavy Freight, Vulnerable Road Users) once ~60–90+ days of history accumulate.
 
 ## Module Documentation Hub
 * [`models/mission.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/mission.md) — Scope, modeling mission, and performance objectives.

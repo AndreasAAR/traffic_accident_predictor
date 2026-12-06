@@ -75,7 +75,7 @@ def test_process_summary_events_idempotent(tmp_path):
     mock_resp.status_code = 200
     mock_resp.text = SAMPLE_SUMMARY_HTML
 
-    with patch("requests.get", return_value=mock_resp):
+    with patch("requests.Session.get", return_value=mock_resp):
         res = process_summary_events(events, output_dir=str(output_dir))
         assert res["new_summaries_saved"] == 1
 

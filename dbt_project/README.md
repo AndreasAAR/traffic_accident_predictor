@@ -64,3 +64,4 @@ dbt docs serve
 * **Granularity:** Always aggregate to the 21 Swedish County Centroids.
 * **Idempotency:** Models must be strictly idempotent using `view` or `table` materializations.
 * **Zero Nulls on Joins:** Intermediate models must assert valid weather station linkages within a 3-hour temporal window.
+* **4-Pillar All-Cause Feature Direction (ADR-013):** `stg_polisen_articles.sql` now exposes `vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, and `is_multi_vehicle_type`. Next mart upgrades add county-latitude astronomical daylight/twilight, Swedish mobility calendar flags (*röda dagar*, school breaks, *löningshelg*), and multi-class Trafikanalys fleet exposure alongside SMHI weather hazards.

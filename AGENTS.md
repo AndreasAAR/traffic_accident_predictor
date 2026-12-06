@@ -1,8 +1,8 @@
 # Agent Navigation & Operating Instructions
 
 ## 1. Project Identity & Objective
-* **Repository:** `AndreasAAR/traffic_accident_predictor` (Swedish Traffic Incident Risk & Weather Forecast Lakehouse)
-* **Goal:** End-to-end analytical data platform predicting regional road incident probabilities across Sweden based on SMHI meteorological forecasts. Designed as a decision-support prototype for emergency services (*Räddningstjänsten*, *Polisen*, *Ambulans*).
+* **Repository:** `AndreasAAR/traffic_accident_predictor` (**Swedish Regional Traffic Incident Predictor** — formerly weather-only framing; see **ADR-013**)
+* **Goal:** End-to-end analytical data platform predicting **all-cause regional traffic incident risk** across Sweden's 21 counties ($T+1$ to $T+10$ days), decomposing expected risk across **4 pillars**: (1) Regional Exposure & Multi-Class Fleet Mix, (2) Swedish Mobility & Calendar Dynamics, (3) County-Latitude Daylight & Twilight, and (4) SMHI Meteorological Hazards as a conditional multiplier — plus Polisen full-article vehicle-type & severity profiling. Designed as a decision-support prototype for emergency services (*Räddningstjänsten*, *Polisen*, *Ambulans*).
 * **Execution Environment:** Windows local machine (native Python 3.11 environment / WSL2).
 * **Architecture Philosophy:** Lightweight local lakehouse (DuckDB + dbt-duckdb + local Parquet/JSON lake + native OS Task Scheduler + local SQLite for MLflow & ingestion audit). Zero heavy 24/7 background daemons.
 

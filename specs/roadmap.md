@@ -1,4 +1,6 @@
-# Project Roadmap: Traffic Incident Weather Prediction Platform[cite: 1]
+# Project Roadmap: Swedish Regional Traffic Incident Predictor
+
+> **Strategic Direction (ADR-013, 2026-12-06):** Pivoting from a weather-only risk lens to an **all-cause Swedish Regional Traffic Incident Predictor** structured around 4 risk pillars: (1) Multi-class fleet exposure, (2) Swedish mobility & calendar dynamics, (3) County-latitude daylight/twilight, and (4) SMHI weather hazards — plus Polisen vehicle-type & severity profiling.
 
 ## Phase 1: Scaffolding, Documentation & Geospatial Baselines
 - [ ] Initialize modular directories: `/ingestion`, `/dbt_project`, `/models`, `/mlops`, `/scripts`, `/tests`, `/data`.
@@ -60,3 +62,17 @@
   - Implement client-side interactive timeline slider, KPI cards, Leaflet choropleth, and Chart.js/SVG casualty trends consuming pre-rendered JSON.
   - Structure `docs/` with a pluggable `manifest.json` metadata contract so an umbrella GitHub Pages portfolio hub (`username.github.io`) can seamlessly mount and embed this project alongside other portfolio repositories.
 - [ ] Complete end-to-end regression audit, verify SQLite test audit log (`test_runs` table), and publish repository documentation.
+
+## Phase 7: All-Cause Traffic Incident Pivot & Vehicle-Type Intelligence (ADR-013)
+- [x] Audit Polisen stream vehicle-type coverage (91.2% overall / 94.5% non-wildlife in full articles vs. 44.4% in API summaries).
+- [x] Add Swedish vehicle & road-user NLP extraction (`vehicle_types`, `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`) to `ingestion/polisen_article_fetcher.py`, backfill all cached articles offline, and expose in `stg_polisen_articles.sql`.
+- [ ] **Pillar 2 & 3 (Zero-API Feature Upgrades in dbt):**
+  - Add county-latitude astronomical **daylight duration, sunrise/sunset, and rush-hour darkness** features for all 21 centroids.
+  - Add **Swedish Mobility Calendar** features (`is_red_day`, `is_school_holiday`, `is_payday_weekend` / *löningshelg*, `is_friday_commute`).
+- [ ] **Pillar 1 (Multi-Class Fleet Exposure):** Extend `ingestion/trafikanalys_fetcher.py` and `stg_vehicle_exposure.sql` to include county-level heavy trucks, buses, motorcycles/mopeds, and A-traktorer alongside passenger cars.
+- [ ] **Driver-Decomposed Scoring & UI Reframe:**
+  - Upgrade `models/inference.py` and `visualization/export_static_map.py` to present **Total Relative Risk vs. County Normal** decomposed into **Calendar/Daylight vs. Weather** contributions (preserving county-normalized scales so large counties do not dominate).
+  - Add an observed **Vehicle-Type & Severity Breakdown** view (`heavy_truck` blockage rate, vulnerable-road-user injury rate) from `stg_polisen_articles`.
+- [ ] **Automated Daily Showcase Deployment:** Add a GitHub Actions workflow to rebuild `dbt` → inference → `docs/index.html` and keep GitHub Pages updated automatically.
+- [ ] **Multi-Segment Predictive Sub-Models (60–90+ Day Gate):** Once continuous Polisen ingestion passes ~60–90 days, train dedicated Poisson sub-models for **Passenger Cars**, **Heavy Freight (`heavy_truck`/`bus`)**, and **Vulnerable Road Users (`bicycle_scooter`/`pedestrian`/`motorcycle_moped`)**.
+- [ ] *(Optional Phase 7.5)* **Trafikverket Open API Integration:** Evaluate live roadworks (*vägarbete*) and traffic flow/situation feeds as a real-time non-weather operational feature once core zero-API pillars are validated.

@@ -48,7 +48,8 @@ The Polisen ingestion pipeline enforces a multi-tiered deduplication strategy:
    * Automatically triggered on all incoming events.
    * Indexes existing article partitions by integer `parent_event_id`.
    * **Strict zero-redundancy network policy:** If an event article is already stored in `polisen_articles_YYYY_MM.json`, the fetcher immediately skips it without making an outbound HTTP request.
-   * Unbundles multi-incident regional summaries (*Sammanfattning*) and extracts acute accident signals (`has_traffic_incident`, `has_injury`, `has_road_blockage`, `mentions_weather`, `viltolyckor_mentioned`, `extracted_roads`).
+   * Unbundles multi-incident regional summaries (*Sammanfattning*) and extracts acute accident signals (`has_traffic_incident`, `has_injury`, `has_road_blockage`, `mentions_weather`, `viltolyckor_mentioned`, `extracted_roads`) plus normalized English snake_case **vehicle & road-user types** (`vehicle_types`: `passenger_car`, `heavy_truck`, `bus`, `motorcycle_moped`, `tractor_work_vehicle`, `bicycle_scooter`, `pedestrian`, `rail`; `has_heavy_vehicle`, `has_vulnerable_road_user`, `is_multi_vehicle_type`) with place-name false-positive guards (`busshållplats`, `busstorget`, `cykelbana`, `övergångsställe`).
+   * Provides `enrich_cached_articles()` for offline, zero-HTTP idempotent backfill of existing monthly JSON partitions.
 3. **dbt SQL Transformation Layer (`stg_polisen_events.sql` & `stg_polisen_articles.sql`):**
    * Applies `QUALIFY ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY event_timestamp DESC) = 1` inside DuckDB views, providing defense-in-depth against cross-partition duplicates or manual file drops.
 

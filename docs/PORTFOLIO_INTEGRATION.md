@@ -1,6 +1,7 @@
-# Portfolio Integration Guide: Swedish Traffic Incident Risk & Weather Forecast Lakehouse
+# Portfolio Integration Guide: Swedish Regional Traffic Incident Predictor
 
 > **Audience:** This document is authored specifically for the **developer** or **AI coding agent** working in the master portfolio repository (e.g. `username.github.io` or `master-portfolio`). It details how to discover, inspect, link, or embed this project seamlessly.
+> **Strategic Positioning (ADR-013):** All-cause Swedish regional traffic incident risk forecaster across 21 counties combining 4 risk pillars (multi-class fleet exposure, Swedish mobility calendar, county-latitude daylight/twilight, and SMHI weather hazards) plus Polisen vehicle-type & severity profiling (`91.2%` coverage).
 
 ---
 

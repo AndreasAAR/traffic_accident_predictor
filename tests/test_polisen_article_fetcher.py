@@ -4,7 +4,9 @@ import pytest
 from unittest.mock import patch, MagicMock
 from ingestion.polisen_article_fetcher import (
     extract_article_payload,
+    extract_vehicle_signals,
     fetch_and_save_articles,
+    enrich_cached_articles,
     backfill_stored_event_articles
 )
 
@@ -47,6 +49,88 @@ def test_extract_article_payload_traffic_details():
     assert payload["mentions_weather"] is True
     assert "E4" in payload["extracted_roads"]
     assert len(payload["traffic_snippets"]) >= 1
+    assert payload["vehicle_types"] == ["heavy_truck", "passenger_car"]
+    assert payload["has_heavy_vehicle"] is True
+    assert payload["has_vulnerable_road_user"] is False
+    assert payload["is_multi_vehicle_type"] is True
+
+
+def test_extract_vehicle_signals_categories_and_false_positive_guards():
+    # Light truck should map to passenger_car, NOT heavy_truck
+    light_truck = extract_vehicle_signals("Kollision mellan lätt lastbil och cyklist i centrala Uppsala.")
+    assert light_truck["vehicle_types"] == ["bicycle_scooter", "passenger_car"]
+    assert light_truck["has_heavy_vehicle"] is False
+    assert light_truck["has_vulnerable_road_user"] is True
+    assert light_truck["is_multi_vehicle_type"] is True
+
+    # Place names (busshållplats, busstorget, cykelbana, övergångsställe) must not falsely trigger types
+    place_only = extract_vehicle_signals(
+        "Singelolycka i höjd med busstorget vid en busshållplats nära cykelbana och övergångsställe."
+    )
+    assert place_only["vehicle_types"] == []
+    assert place_only["has_heavy_vehicle"] is False
+    assert place_only["has_vulnerable_road_user"] is False
+
+    # A-traktor, moped, pedestrian, bus, rail
+    mixed = extract_vehicle_signals("A-traktor, buss, mopedist, fotgängare och spårvagn inblandade.")
+    assert set(mixed["vehicle_types"]) == {
+        "bus",
+        "motorcycle_moped",
+        "pedestrian",
+        "rail",
+        "tractor_work_vehicle",
+    }
+    assert mixed["has_heavy_vehicle"] is True
+    assert mixed["has_vulnerable_road_user"] is True
+    assert mixed["is_multi_vehicle_type"] is True
+
+
+def test_enrich_cached_articles_offline_idempotent(tmp_path):
+    output_dir = tmp_path / "polisen"
+    output_dir.mkdir()
+
+    events_file = output_dir / "polisen_events_2026_12.json"
+    with open(events_file, "w", encoding="utf-8") as f:
+        json.dump(
+            [
+                {
+                    "id": 2001,
+                    "summary": "Elsparkcyklist påkörd av personbil.",
+                }
+            ],
+            f,
+            ensure_ascii=False,
+        )
+
+    articles_file = output_dir / "polisen_articles_2026_12.json"
+    with open(articles_file, "w", encoding="utf-8") as f:
+        json.dump(
+            [
+                {
+                    "parent_event_id": 2001,
+                    "parent_event_name": "05 december 08.00, Trafikolycka, Malmö",
+                    "title": "05 december 08.00, Trafikolycka, Malmö",
+                    "preamble": "",
+                    "body_text": "Ambulans larmad till platsen.",
+                }
+            ],
+            f,
+            ensure_ascii=False,
+        )
+
+    first = enrich_cached_articles(data_dir=str(output_dir))
+    assert first["files_updated"] == 1
+    assert first["total_records"] == 1
+
+    with open(articles_file, "r", encoding="utf-8") as f:
+        enriched = json.load(f)
+    assert enriched[0]["vehicle_types"] == ["bicycle_scooter", "passenger_car"]
+    assert enriched[0]["has_vulnerable_road_user"] is True
+    assert enriched[0]["is_multi_vehicle_type"] is True
+
+    # Second run is a strict no-op
+    second = enrich_cached_articles(data_dir=str(output_dir))
+    assert second["files_updated"] == 0
 
 
 def test_fetch_and_save_articles_strict_deduplication(tmp_path):
