@@ -27,7 +27,7 @@ TIER_LABELS = {
     "SEVERE": "Top 10% Regional Load",
 }
 
-AUTOMATED_TEST_COUNT = 68
+AUTOMATED_TEST_COUNT = 70
 
 
 def export_manifest(
@@ -177,6 +177,12 @@ def build_risk_map(
         "vehicle_breakdown": [],
     }
     historical_crash_shares = pred_payload.get("historical_crash_shares", []) or []
+    trafikverket_live = pred_payload.get("trafikverket_live", {}) or {}
+    trafikverket_gate = pred_payload.get("trafikverket_gate", {}) or {
+        "active": False,
+        "archived_days": 0,
+        "min_days": 35,
+    }
 
     all_dates = sorted(list({p["forecast_date"] for p in preds_list}))
     initial_date = target_date if target_date in all_dates else all_dates[0]
@@ -221,6 +227,14 @@ def build_risk_map(
     deviance_str = f"{float(model_metrics.get('poisson_deviance', 0.0)):.3f}" if "poisson_deviance" in model_metrics else "--"
     rmse_str = f"{float(model_metrics.get('rmse', 0.0)):.2f}" if "rmse" in model_metrics else "--"
     mae_str = f"{float(model_metrics.get('mae', 0.0)):.2f}" if "mae" in model_metrics else "--"
+    tv_archived_days = int(trafikverket_gate.get("archived_days", 0))
+    tv_min_days = int(trafikverket_gate.get("min_days", 35))
+    tv_gate_active = bool(trafikverket_gate.get("active", False))
+    tv_gate_status_text = (
+        f"ACTIVE ({tv_archived_days} / {tv_min_days} days archived)"
+        if tv_gate_active
+        else f"Accumulating ({tv_archived_days} / {tv_min_days} days archived — excluded until {tv_min_days} days)"
+    )
     short_updated = generated_at.replace("T", " ")[:16] if generated_at else "Latest run"
 
     geo_json_str = json.dumps(geo_data)
@@ -231,6 +245,7 @@ def build_risk_map(
     feature_importances_json_str = json.dumps(feature_importances)
     crash_profile_json_str = json.dumps(crash_profile)
     historical_shares_json_str = json.dumps(historical_crash_shares)
+    trafikverket_live_json_str = json.dumps(trafikverket_live)
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -1265,6 +1280,9 @@ def build_risk_map(
         <p style="margin: 0.6rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
           Walk-forward out-of-sample evaluation: each date is predicted strictly using models trained only on earlier days ({evaluated_days} out-of-sample test days scored after warm-up).
         </p>
+        <p style="margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--text-faint);">
+          35-Day Trafikverket Road-State Auto-Gate: <strong style="color: var(--text-muted);">{tv_gate_status_text}</strong>
+        </p>
       </div>
 
       <div class="pokedex-stats">
@@ -1468,6 +1486,7 @@ def build_risk_map(
     const featureImportances = {feature_importances_json_str};
     const crashProfile = {crash_profile_json_str};
     const historicalCrashShares = {historical_shares_json_str};
+    const trafikverketLive = {trafikverket_live_json_str};
 
     let activeDate = "{initial_date}";
     let activeLens = "load"; // "load" (accidents/day) | "rate" (per 100M vehicle-km)
@@ -1635,6 +1654,31 @@ def build_risk_map(
 
       const badgeText = activeLens === 'rate' ? `${{rate100m}} / 100M km` : `${{incidents}} acc.`;
 
+      const tv = (trafikverketLive.by_county || {{}})[cname];
+      let tvHtml = '';
+      if (tv) {{
+        const surfT = tv.rwis_mean_asphalt_temp_c !== null && tv.rwis_mean_asphalt_temp_c !== undefined
+          ? `${{Number(tv.rwis_mean_asphalt_temp_c).toFixed(1)}}°C` : '--';
+        const airT = tv.rwis_mean_air_temp_c !== null && tv.rwis_mean_air_temp_c !== undefined
+          ? `${{Number(tv.rwis_mean_air_temp_c).toFixed(1)}}°C` : '--';
+        const blackIce = (tv.rwis_mean_asphalt_temp_c !== null && tv.rwis_mean_air_temp_c !== null
+          && Number(tv.rwis_mean_asphalt_temp_c) <= 0 && Number(tv.rwis_mean_air_temp_c) > 0)
+          || Number(tv.rwis_subzero_asphalt_stations || 0) > 0;
+        const iceTag = blackIce
+          ? ' <span class="effect-pill" style="background:rgba(220,38,38,0.14);color:#b91c1c;padding:0.05rem 0.35rem;font-size:0.7rem;">Black-Ice Alert</span>'
+          : '';
+        const vaglagPct = `${{Math.round(Number(tv.rc_hazard_share || 0) * 100)}}% difficult/ice-snow`;
+        const roadworks = `${{Number(tv.severe_roadworks_count || 0)}} severe`;
+        tvHtml = `
+          <div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid var(--border);font-size:0.78rem;">
+            <div style="font-weight:600;margin-bottom:0.2rem;">Live Road State (Trafikverket)${{iceTag}}</div>
+            <div class="popup-row"><span>Asphalt vs. air temp:</span><span>${{surfT}} vs ${{airT}}</span></div>
+            <div class="popup-row"><span>Väglag hazardous:</span><span>${{vaglagPct}}</span></div>
+            <div class="popup-row"><span>Active roadworks:</span><span>${{roadworks}}</span></div>
+          </div>
+        `;
+      }}
+
       const content = `
         <div class="popup-head">
           <span>${{cname}}</span>
@@ -1645,6 +1689,7 @@ def build_risk_map(
         <div class="popup-row"><span>Rate per 100M driven km:</span><span>${{rate100m}}</span></div>
         <div class="popup-row"><span>Daily driven distance:</span><span>${{vktM}}</span></div>
         <div class="popup-row"><span>Daylight / precip / road:</span><span>${{daylight}} · ${{precip}} · ${{halka}}</span></div>
+        ${{tvHtml}}
       `;
 
       L.popup().setLatLng(latlng).setContent(content).openOn(map);

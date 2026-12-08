@@ -12,7 +12,10 @@ from models.feature_store import (
     load_forecast_features,
     load_observed_crash_profile,
     load_historical_crash_shares,
+    load_latest_trafikverket_snapshot,
     FEATURE_COLUMNS,
+    TRAFIKVERKET_MIN_ARCHIVED_DAYS,
+    TRAFIKVERKET_FEATURE_COLUMNS,
 )
 from models.train_predictor import predict_with_offset
 
@@ -106,6 +109,9 @@ def build_calm_weather_features(X_df: pd.DataFrame) -> pd.DataFrame:
         "temp_change_24h": 0.0,
         "prev_day_precip_mm": 0.0,
         "is_ground_freeze_retention": 0,
+        "tv_asphalt_minus_air_c": 0.0,
+        "tv_subzero_asphalt_share": 0.0,
+        "tv_rc_hazard_share": 0.0,
     }
     for col, val in calm_defaults.items():
         if col in X_calm.columns:
@@ -141,9 +147,10 @@ def run_inference(
     model = bundle["model"]
     model_type = bundle.get("model_type", "lightgbm")
     target = bundle.get("target", "traffic_accidents")
+    active_features = bundle.get("feature_columns", FEATURE_COLUMNS)
 
     print(f"Loaded {model_type} for target '{target}'")
-    X_forecast, exposure_offset, meta = load_forecast_features()
+    X_forecast, exposure_offset, meta = load_forecast_features(feature_columns=active_features)
 
     # Exact exposure + base-rate anchor (with backward compatibility fallback)
     if "log_base_rate" in bundle:
@@ -225,6 +232,13 @@ def run_inference(
     if output_json:
         os.makedirs(os.path.dirname(output_json), exist_ok=True)
         hist_shares = load_historical_crash_shares()
+        trafikverket_live = load_latest_trafikverket_snapshot()
+        default_gate = {
+            "active": False,
+            "archived_days": 0,
+            "min_days": TRAFIKVERKET_MIN_ARCHIVED_DAYS,
+            "features": list(TRAFIKVERKET_FEATURE_COLUMNS),
+        }
         payload = {
             "model_target": target,
             "generated_at": pd.Timestamp.now().isoformat(),
@@ -233,6 +247,8 @@ def run_inference(
             "feature_importances": bundle.get("feature_importances", []),
             "crash_profile": crash_profile,
             "historical_crash_shares": hist_shares,
+            "trafikverket_gate": bundle.get("trafikverket_gate", default_gate),
+            "trafikverket_live": trafikverket_live,
             "predictions": results.to_dict(orient="records"),
         }
         with open(output_json, "w", encoding="utf-8") as f:

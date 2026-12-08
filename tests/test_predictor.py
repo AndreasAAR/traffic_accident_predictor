@@ -5,7 +5,13 @@ import numpy as np
 import pandas as pd
 from models.train_predictor import run_training, predict_with_offset
 from models.inference import run_inference, build_calm_weather_features
-from models.feature_store import load_training_data, load_forecast_features, FEATURE_COLUMNS
+from models.feature_store import (
+    load_training_data,
+    load_forecast_features,
+    resolve_active_features,
+    FEATURE_COLUMNS,
+    TRAFIKVERKET_FEATURE_COLUMNS,
+)
 
 
 def test_feature_store_excludes_strada_and_coordinates():
@@ -117,3 +123,27 @@ def test_online_calibration_update(tmp_path):
     loaded = load_online_calibration(calib_file)
     assert "01" in loaded
     assert loaded["01"] == alpha
+
+
+def test_trafikverket_35_day_auto_gate():
+    dates_short = pd.date_range("2026-12-01", periods=10, freq="D")
+    df_short = pd.DataFrame({
+        "incident_date": dates_short,
+        "tv_has_observation": [1] * len(dates_short),
+        **{col: [0.0] * len(dates_short) for col in TRAFIKVERKET_FEATURE_COLUMNS},
+    })
+    cols_short, gate_short = resolve_active_features(df_short, min_tv_days=35)
+    assert gate_short["active"] is False
+    assert gate_short["archived_days"] == 10
+    assert cols_short == list(FEATURE_COLUMNS)
+
+    dates_long = pd.date_range("2026-12-01", periods=35, freq="D")
+    df_long = pd.DataFrame({
+        "incident_date": dates_long,
+        "tv_has_observation": [1] * len(dates_long),
+        **{col: [0.0] * len(dates_long) for col in TRAFIKVERKET_FEATURE_COLUMNS},
+    })
+    cols_long, gate_long = resolve_active_features(df_long, min_tv_days=35)
+    assert gate_long["active"] is True
+    assert gate_long["archived_days"] == 35
+    assert cols_long == list(FEATURE_COLUMNS) + list(TRAFIKVERKET_FEATURE_COLUMNS)

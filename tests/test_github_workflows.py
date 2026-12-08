@@ -40,3 +40,19 @@ def test_unregister_local_tasks_script_exists():
         assert task_name in content
     assert "Unregister-ScheduledTask" in content
     assert "Stop-ScheduledTask" in content
+
+
+def test_daily_pipeline_github_action_workflow():
+    workflow_path = WORKFLOWS_DIR / "daily_pipeline.yml"
+    assert workflow_path.exists(), "Missing .github/workflows/daily_pipeline.yml"
+    content = workflow_path.read_text(encoding="utf-8")
+
+    assert 'cron: "30 5 * * *"' in content
+    assert "workflow_dispatch:" in content
+    assert "group: lakehouse-data-ingestion" in content
+    assert "dbt seed --profiles-dir ." in content
+    assert "dbt run --profiles-dir ." in content
+    assert "python -m models.train_predictor" in content
+    assert "python -m models.inference" in content
+    assert "python -m visualization.export_static_map" in content
+    assert "docs/index.html docs/manifest.json" in content

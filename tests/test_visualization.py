@@ -25,6 +25,9 @@ def test_build_risk_map(tmp_path):
     assert "accidents" in html
     assert "blockages" in html
     assert "Work in Progress" in html
+    assert "Live Road State (Trafikverket)" in html
+    assert "trafikverketLive" in html
+    assert "35-Day Trafikverket Road-State Auto-Gate" in html
     assert "strada" not in html.lower()
     assert "centroid_lat" not in html
 

@@ -1,12 +1,21 @@
 import os
+import glob
 import json
 import duckdb
 import pandas as pd
-from typing import Tuple, Dict, Any
+from typing import Tuple, Dict, Any, List, Optional
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_DB_PATH = os.path.join(REPO_ROOT, "data", "lakehouse.duckdb")
 DEFAULT_CRASH_SHARES_PATH = os.path.join(REPO_ROOT, "data", "trafikanalys", "county_historical_crash_shares.json")
+DEFAULT_TRAFIKVERKET_DIR = os.path.join(REPO_ROOT, "data", "trafikverket")
+TRAFIKVERKET_MIN_ARCHIVED_DAYS = 35
+TRAFIKVERKET_FEATURE_COLUMNS = [
+    "tv_asphalt_minus_air_c",
+    "tv_subzero_asphalt_share",
+    "tv_rc_hazard_share",
+    "tv_severe_roadworks_count",
+]
 
 # County centroid coordinates (centroid_lat, centroid_lon) are intentionally excluded so trees
 # cannot memorize county names/locations and must learn from traffic, daylight, and weather signals.
@@ -124,6 +133,10 @@ FEATURE_METADATA: Dict[str, Dict[str, str]] = {
     "hist_truck_crash_share": {"label": "Historical Truck Crash Share", "description": "2015–2025 county share of road casualties involving light or heavy trucks."},
     "hist_vru_crash_share": {"label": "Historical Cyclist/Pedestrian Share", "description": "2015–2025 county share of road crashes involving cyclists, scooters, MC, or pedestrians (sidewalk slips excluded)."},
     "hist_severe_iss9_share": {"label": "Historical Severe Injury Share", "description": "2015–2025 county share of road casualties classified as severe (ISS 9+, sidewalk slips excluded)."},
+    "tv_asphalt_minus_air_c": {"label": "Asphalt vs. Air Offset (RWIS)", "description": "Trafikverket road-surface temperature minus 2m air temperature (°C), flagging linger black ice (active after 35 archived days)."},
+    "tv_subzero_asphalt_share": {"label": "Sub-Zero Asphalt Station Share", "description": "Fraction of county RWIS stations reporting <=0°C road surface (active after 35 archived days)."},
+    "tv_rc_hazard_share": {"label": "Hazardous Väglag Share", "description": "Share of county Trafikverket RoadCondition segments marked difficult or icy/snowy (active after 35 archived days)."},
+    "tv_severe_roadworks_count": {"label": "Severe Roadworks Count", "description": "Active or scheduled 10-day high-severity lane-restricted roadworks in the county (active after 35 archived days)."},
 }
 
 TARGET_COLUMNS = {
@@ -144,9 +157,49 @@ def get_db_connection(db_path: str = DEFAULT_DB_PATH) -> duckdb.DuckDBPyConnecti
     return con
 
 
+def resolve_active_features(
+    df_train: pd.DataFrame,
+    min_tv_days: int = TRAFIKVERKET_MIN_ARCHIVED_DAYS,
+) -> Tuple[List[str], Dict[str, Any]]:
+    """Auto-gate Trafikverket features until min_tv_days paired days are archived."""
+    archived_days = 0
+    if not df_train.empty and "incident_date" in df_train.columns:
+        if "tv_has_observation" in df_train.columns:
+            obs_mask = df_train["tv_has_observation"].fillna(0).astype(float) > 0
+        else:
+            tv_present = [c for c in TRAFIKVERKET_FEATURE_COLUMNS if c in df_train.columns]
+            obs_mask = df_train[tv_present].notna().any(axis=1) if tv_present else pd.Series(False, index=df_train.index)
+        archived_days = int(df_train.loc[obs_mask, "incident_date"].nunique())
+
+    has_all_tv_cols = all(c in df_train.columns for c in TRAFIKVERKET_FEATURE_COLUMNS)
+    active = archived_days >= min_tv_days and has_all_tv_cols
+    features = list(FEATURE_COLUMNS) + (list(TRAFIKVERKET_FEATURE_COLUMNS) if active else [])
+    gate_info = {
+        "active": bool(active),
+        "archived_days": archived_days,
+        "min_days": int(min_tv_days),
+        "features": list(TRAFIKVERKET_FEATURE_COLUMNS),
+    }
+    return features, gate_info
+
+
+def get_trafikverket_gate_status(
+    db_path: str = DEFAULT_DB_PATH,
+    min_tv_days: int = TRAFIKVERKET_MIN_ARCHIVED_DAYS,
+) -> Tuple[List[str], Dict[str, Any]]:
+    """Inspect mart_county_risk_daily and resolve whether Trafikverket features are active."""
+    con = get_db_connection(db_path)
+    try:
+        df = con.execute("SELECT * FROM mart_county_risk_daily ORDER BY incident_date, county_code").fetchdf()
+    finally:
+        con.close()
+    return resolve_active_features(df, min_tv_days=min_tv_days)
+
+
 def load_training_data(
     db_path: str = DEFAULT_DB_PATH,
     target: str = "traffic_accidents",
+    feature_columns: Optional[List[str]] = None,
 ) -> Tuple[pd.DataFrame, pd.Series, pd.Series, pd.DataFrame]:
     """
     Loads daily historical training matrix from mart_county_risk_daily.
@@ -161,6 +214,7 @@ def load_training_data(
         raise ValueError(f"Unknown target '{target}'. Valid targets: {list(TARGET_COLUMNS.keys())}")
 
     target_col = TARGET_COLUMNS[target]
+    selected_cols = list(feature_columns) if feature_columns is not None else list(FEATURE_COLUMNS)
     con = get_db_connection(db_path)
     try:
         query = "SELECT * FROM mart_county_risk_daily ORDER BY incident_date, county_code"
@@ -171,7 +225,7 @@ def load_training_data(
     if df.empty:
         raise RuntimeError("No records found in mart_county_risk_daily. Run dbt build first.")
 
-    X = df[FEATURE_COLUMNS].copy()
+    X = df[selected_cols].fillna(0.0).copy()
     y = df[target_col].copy()
     exposure_offset = df["log_daily_vkt"].copy() if "log_daily_vkt" in df.columns else df["log_registered_vehicles"].copy()
     meta_cols = ["incident_date", "county_code", "county_name", "capital", "police_region"]
@@ -184,15 +238,17 @@ def load_training_data(
 
 def load_forecast_features(
     db_path: str = DEFAULT_DB_PATH,
+    feature_columns: Optional[List[str]] = None,
 ) -> Tuple[pd.DataFrame, pd.Series, pd.DataFrame]:
     """
     Loads forward-looking 10-day features from mart_forecast_10d_features.
 
     Returns:
-        X_forecast: Feature DataFrame aligned with FEATURE_COLUMNS
+        X_forecast: Feature DataFrame aligned with feature_columns
         exposure_offset: np.log(daily_vehicle_km)
         metadata: DataFrame containing forecast metadata, lead hours, and daily_million_vkt
     """
+    selected_cols = list(feature_columns) if feature_columns is not None else list(FEATURE_COLUMNS)
     con = get_db_connection(db_path)
     try:
         query = "SELECT * FROM mart_forecast_10d_features ORDER BY forecast_date, county_code"
@@ -203,7 +259,7 @@ def load_forecast_features(
     if df.empty:
         raise RuntimeError("No records found in mart_forecast_10d_features. Run dbt build first.")
 
-    X_forecast = df[FEATURE_COLUMNS].copy()
+    X_forecast = df[selected_cols].fillna(0.0).copy()
     exposure_offset = df["log_daily_vkt"].copy() if "log_daily_vkt" in df.columns else df["log_registered_vehicles"].copy()
     meta_cols = [
         "reference_time", "forecast_date", "county_code", "county_name", "capital",
@@ -309,3 +365,34 @@ def load_historical_crash_shares(filepath: str = DEFAULT_CRASH_SHARES_PATH) -> l
         return []
     with open(filepath, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_latest_trafikverket_snapshot(data_dir: str = DEFAULT_TRAFIKVERKET_DIR) -> Dict[str, Any]:
+    """Loads the latest compact 21-county Trafikverket snapshot for UI telemetry."""
+    files = sorted(glob.glob(os.path.join(data_dir, "trafikverket_road_state_*.json")))
+    if not files:
+        return {"snapshot_hour_utc": "", "by_county": {}}
+
+    latest_snap = None
+    for filepath in reversed(files):
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                snaps = json.load(f)
+            if snaps:
+                latest_snap = max(snaps, key=lambda s: s.get("snapshot_hour_utc", ""))
+                break
+        except (OSError, json.JSONDecodeError):
+            continue
+
+    if not latest_snap:
+        return {"snapshot_hour_utc": "", "by_county": {}}
+
+    by_county = {
+        row["county_name"]: row
+        for row in latest_snap.get("counties", [])
+        if row.get("county_name")
+    }
+    return {
+        "snapshot_hour_utc": latest_snap.get("snapshot_hour_utc", ""),
+        "by_county": by_county,
+    }

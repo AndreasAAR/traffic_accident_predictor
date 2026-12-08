@@ -107,6 +107,16 @@ SELECT
     CASE WHEN i.max_wind_gust_ms >= 15.0 THEN 1 ELSE 0 END AS is_high_wind_alert,
     CASE WHEN i.min_visibility_km <= 2.0 THEN 1 ELSE 0 END AS is_low_visibility_alert,
 
+    -- Trafikverket road-state signals (35-day auto-gated in Python feature store)
+    tv_prev.tv_asphalt_minus_air_c,
+    tv_prev.tv_subzero_asphalt_share,
+    tv_prev.tv_rc_hazard_share,
+    tv_cur.tv_severe_roadworks_count,
+    CASE
+        WHEN tv_prev.road_date IS NOT NULL OR tv_cur.road_date IS NOT NULL THEN 1
+        ELSE 0
+    END AS tv_has_observation,
+
     -- Target Variables
     i.count_traffic_accidents,
     i.count_traffic_hazards,
@@ -125,3 +135,9 @@ LEFT JOIN {{ ref('int_county_wildlife_prior') }} wp
 LEFT JOIN {{ ref('stg_swedish_calendar') }} cal
   ON i.county_code = cal.county_code
  AND i.incident_date = cal.calendar_date
+LEFT JOIN {{ ref('stg_trafikverket_road_state') }} tv_prev
+  ON i.county_code = tv_prev.county_code
+ AND tv_prev.road_date = i.incident_date - INTERVAL 1 DAY
+LEFT JOIN {{ ref('stg_trafikverket_road_state') }} tv_cur
+  ON i.county_code = tv_cur.county_code
+ AND tv_cur.road_date = i.incident_date

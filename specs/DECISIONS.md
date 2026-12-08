@@ -212,6 +212,18 @@ This document tracks significant architectural decisions, constraints, trade-off
   1. Archive only pre-aggregated **21-county snapshots** (`~11–12 KB`/snapshot) in [`ingestion/trafikverket_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/trafikverket_fetcher.py) partitioned monthly (`data/trafikverket/trafikverket_road_state_YYYY_MM.json`) and piggybacked onto the existing 3-hour SMHI GitHub Action (gracefully skipped when `TRAFIKVERKET_API_KEY` is unset).
   2. Exclude Trafikverket from LightGBM `FEATURE_COLUMNS` until 30+ days of paired Polisen + Trafikverket snapshots accumulate, keeping forward `Situation` (`Vägarbete`) and $T+0..T+1$ RWIS/*väglag* cleanly separated by horizon.
 
+---
+
+## ADR-017: Automated Daily Pipeline Action, 35-Day Trafikverket Auto-Gate, & Live Road-State UI
+* **Date:** 2026-12-08
+* **Status:** Accepted
+* **Context:** Polisen, SMHI, and Trafikverket snapshots ingest every 2–3 hours via GitHub Actions, but model retraining, 10-day inference, and `docs/index.html` regeneration previously required manual local runs. Meanwhile, Trafikverket features need ~35 days of winter archive before training, though live asphalt temp and *väglag* provide immediate operational value in the map UI.
+* **Decision:**
+  1. Add [`.github/workflows/daily_pipeline.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/daily_pipeline.yml) running daily at `05:30 UTC` (`dbt seed && dbt run`, `train_predictor`, `inference`, `export_static_map`) under the shared `lakehouse-data-ingestion` concurrency group.
+  2. Implement `resolve_active_features(..., min_tv_days=35)` in [`models/feature_store.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/feature_store.py) backed by [`stg_trafikverket_road_state.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_trafikverket_road_state.sql) so `tv_*` features automatically exclude themselves until 35 paired days are archived, then activate seamlessly without code edits.
+  3. Surface latest Trafikverket RWIS asphalt vs. air temperature (with Black-Ice Alert), `% difficult/ice-snow väglag`, and severe roadworks directly inside county map popups in [`visualization/export_static_map.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/export_static_map.py).
+
+
 
 
 

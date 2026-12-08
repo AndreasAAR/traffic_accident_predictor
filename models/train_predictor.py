@@ -8,7 +8,13 @@ from typing import Dict, Any, Optional
 import lightgbm as lgb
 from sklearn.linear_model import PoissonRegressor
 
-from models.feature_store import load_training_data, FEATURE_COLUMNS, FEATURE_METADATA, TARGET_COLUMNS
+from models.feature_store import (
+    load_training_data,
+    get_trafikverket_gate_status,
+    FEATURE_COLUMNS,
+    FEATURE_METADATA,
+    TARGET_COLUMNS,
+)
 from models.evaluate import (
     compute_numerical_metrics,
     compute_county_empirical_thresholds,
@@ -126,10 +132,16 @@ def run_training(
     then fits the production model on all available history and serializes the bundle.
     """
     os.makedirs(output_dir, exist_ok=True)
-    print(f"Loading training matrix for target '{target}'...")
-    X, y, exposure, meta = load_training_data(target=target)
+    active_features, tv_gate = get_trafikverket_gate_status()
+    gate_label = "ACTIVE" if tv_gate["active"] else "GATED (excluded)"
+    print(
+        f"Trafikverket {tv_gate['min_days']}-day auto-gate: "
+        f"{tv_gate['archived_days']}/{tv_gate['min_days']} archived days -> {gate_label}"
+    )
+    print(f"Loading training matrix for target '{target}' ({len(active_features)} features)...")
+    X, y, exposure, meta = load_training_data(target=target, feature_columns=active_features)
 
-    meta_cols = [c for c in meta.columns if c not in FEATURE_COLUMNS]
+    meta_cols = [c for c in meta.columns if c not in active_features]
     df_all = pd.concat([meta[meta_cols], X, exposure.rename("exposure"), y.rename("y")], axis=1)
     df_all = df_all.sort_values(["incident_date", "county_code"]).reset_index(drop=True)
 
@@ -142,12 +154,12 @@ def run_training(
         fold_rate = compute_log_vkt_rate(df_all["y"].values, df_all["exposure"].values)
         if model_type == "lightgbm":
             m_fold = train_lightgbm_poisson(
-                df_all[FEATURE_COLUMNS], df_all["y"], df_all["exposure"], log_base_rate=fold_rate
+                df_all[active_features], df_all["y"], df_all["exposure"], log_base_rate=fold_rate
             )
-            preds = predict_with_offset(m_fold, model_type, df_all[FEATURE_COLUMNS], fold_rate + df_all["exposure"].values)
+            preds = predict_with_offset(m_fold, model_type, df_all[active_features], fold_rate + df_all["exposure"].values)
         else:
-            m_fold = train_glm_poisson(df_all[FEATURE_COLUMNS], df_all["y"], df_all["exposure"])
-            preds = predict_with_offset(m_fold, model_type, df_all[FEATURE_COLUMNS], df_all["exposure"].values)
+            m_fold = train_glm_poisson(df_all[active_features], df_all["y"], df_all["exposure"])
+            preds = predict_with_offset(m_fold, model_type, df_all[active_features], df_all["exposure"].values)
         df_oos = df_all[["incident_date", "county_code", "county_name", "y"]].copy()
         df_oos["y_pred"] = preds
     else:
@@ -160,7 +172,7 @@ def run_training(
             fold_rate = compute_log_vkt_rate(fold_train["y"].values, fold_train["exposure"].values)
             if model_type == "lightgbm":
                 m_fold = train_lightgbm_poisson(
-                    fold_train[FEATURE_COLUMNS],
+                    fold_train[active_features],
                     fold_train["y"],
                     fold_train["exposure"],
                     log_base_rate=fold_rate,
@@ -168,7 +180,7 @@ def run_training(
                 fold_init_val = fold_rate + fold_val["exposure"].values
             elif model_type == "glm":
                 m_fold = train_glm_poisson(
-                    fold_train[FEATURE_COLUMNS],
+                    fold_train[active_features],
                     fold_train["y"],
                     fold_train["exposure"],
                 )
@@ -176,7 +188,7 @@ def run_training(
             else:
                 raise ValueError(f"Unknown model_type '{model_type}'. Choose 'lightgbm' or 'glm'.")
 
-            fold_preds = predict_with_offset(m_fold, model_type, fold_val[FEATURE_COLUMNS], fold_init_val)
+            fold_preds = predict_with_offset(m_fold, model_type, fold_val[active_features], fold_init_val)
             fold_res = fold_val[["incident_date", "county_code", "county_name", "y"]].copy()
             fold_res["y_pred"] = fold_preds
             oos_frames.append(fold_res)
@@ -232,19 +244,19 @@ def run_training(
     full_log_base_rate = compute_log_vkt_rate(df_all["y"].values, df_all["exposure"].values)
     if model_type == "lightgbm":
         model = train_lightgbm_poisson(
-            df_all[FEATURE_COLUMNS],
+            df_all[active_features],
             df_all["y"],
             df_all["exposure"],
             log_base_rate=full_log_base_rate,
         )
         full_init = full_log_base_rate + df_all["exposure"].values
     else:
-        model = train_glm_poisson(df_all[FEATURE_COLUMNS], df_all["y"], df_all["exposure"])
+        model = train_glm_poisson(df_all[active_features], df_all["y"], df_all["exposure"])
         full_init = df_all["exposure"].values
         full_log_base_rate = 0.0
 
     df_full_pred = df_all[["county_code"]].copy()
-    df_full_pred["y_pred"] = predict_with_offset(model, model_type, df_all[FEATURE_COLUMNS], full_init)
+    df_full_pred["y_pred"] = predict_with_offset(model, model_type, df_all[active_features], full_init)
     county_typical_baselines = {
         str(int(c)): round(float(grp["y_pred"].mean()), 4)
         for c, grp in df_full_pred.groupby("county_code")
@@ -258,13 +270,13 @@ def run_training(
     elif hasattr(model, "coef_"):
         raw_imp = np.abs(np.array(model.coef_, dtype=float))
     else:
-        raw_imp = np.zeros(len(FEATURE_COLUMNS), dtype=float)
+        raw_imp = np.zeros(len(active_features), dtype=float)
 
     total_imp = float(raw_imp.sum())
     feature_importances = []
     if total_imp > 0:
         pairs = sorted(
-            zip(FEATURE_COLUMNS, (raw_imp / total_imp) * 100.0),
+            zip(active_features, (raw_imp / total_imp) * 100.0),
             key=lambda x: x[1],
             reverse=True,
         )[:10]
@@ -288,7 +300,8 @@ def run_training(
         "model": model,
         "model_type": model_type,
         "target": target,
-        "feature_columns": FEATURE_COLUMNS,
+        "feature_columns": active_features,
+        "trafikverket_gate": tv_gate,
         "thresholds": thresholds,
         "metrics": metrics,
         "validation_history": validation_history,

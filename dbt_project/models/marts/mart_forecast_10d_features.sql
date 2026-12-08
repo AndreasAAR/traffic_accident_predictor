@@ -67,6 +67,12 @@ forecasts_with_daylight AS (
         ) AS daylight_hours
     FROM forecasts_with_lags f
     JOIN {{ ref('county_centroids') }} c ON f.county_code = c.county_code
+),
+
+latest_tv AS (
+    SELECT *
+    FROM {{ ref('stg_trafikverket_road_state') }}
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY county_code ORDER BY road_date DESC) = 1
 )
 
 SELECT 
@@ -165,7 +171,25 @@ SELECT
     END AS road_ice_risk_index,
     CASE WHEN f.total_precipitation_mm >= 5.0 AND f.avg_temperature_c <= 0.0 THEN 1 ELSE 0 END AS is_heavy_snow_alert,
     CASE WHEN f.max_wind_gust_ms >= 15.0 THEN 1 ELSE 0 END AS is_high_wind_alert,
-    CASE WHEN f.min_visibility_km <= 2.0 THEN 1 ELSE 0 END AS is_low_visibility_alert
+    CASE WHEN f.min_visibility_km <= 2.0 THEN 1 ELSE 0 END AS is_low_visibility_alert,
+
+    -- Trafikverket operational signals (RWIS/väglag gated to T+1; scheduled roadworks across T+1..T+10)
+    CASE
+        WHEN tv.road_date IS NOT NULL AND f.forecast_date <= tv.road_date + INTERVAL 1 DAY
+        THEN COALESCE(tv.tv_asphalt_minus_air_c, 0.0)
+        ELSE 0.0
+    END AS tv_asphalt_minus_air_c,
+    CASE
+        WHEN tv.road_date IS NOT NULL AND f.forecast_date <= tv.road_date + INTERVAL 1 DAY
+        THEN COALESCE(tv.tv_subzero_asphalt_share, 0.0)
+        ELSE 0.0
+    END AS tv_subzero_asphalt_share,
+    CASE
+        WHEN tv.road_date IS NOT NULL AND f.forecast_date <= tv.road_date + INTERVAL 1 DAY
+        THEN COALESCE(tv.tv_rc_hazard_share, 0.0)
+        ELSE 0.0
+    END AS tv_rc_hazard_share,
+    COALESCE(tv.tv_scheduled_roadworks_10d, tv.tv_severe_roadworks_count, 0) AS tv_severe_roadworks_count
 FROM forecasts_with_daylight f
 LEFT JOIN {{ ref('stg_vehicle_exposure') }} v ON f.county_code = v.county_code
 LEFT JOIN {{ ref('int_county_monthly_baseline') }} b
@@ -177,4 +201,6 @@ LEFT JOIN {{ ref('int_county_wildlife_prior') }} wp
 LEFT JOIN {{ ref('stg_swedish_calendar') }} cal
   ON f.county_code = cal.county_code
  AND f.forecast_date = cal.calendar_date
+LEFT JOIN latest_tv tv
+  ON f.county_code = tv.county_code
 ORDER BY f.forecast_date, f.county_code
