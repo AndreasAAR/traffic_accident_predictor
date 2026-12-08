@@ -223,6 +223,17 @@ This document tracks significant architectural decisions, constraints, trade-off
   2. Implement `resolve_active_features(..., min_tv_days=35)` in [`models/feature_store.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/feature_store.py) backed by [`stg_trafikverket_road_state.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_trafikverket_road_state.sql) so `tv_*` features automatically exclude themselves until 35 paired days are archived, then activate seamlessly without code edits.
   3. Surface latest Trafikverket RWIS asphalt vs. air temperature (with Black-Ice Alert), `% difficult/ice-snow väglag`, and severe roadworks directly inside county map popups in [`visualization/export_static_map.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/export_static_map.py).
 
+---
+
+## ADR-018: Automated Territorial State-Road VKT Scraper & SCB Monthly Tourism Priors
+* **Date:** 2026-12-08
+* **Status:** Accepted
+* **Context:** Registered vehicle VKT (`reglan`) inflates Stockholm due to corporate/leasing fleets while undercounting heavy transit corridors (Jönköping E4/Rv40, Halland E6, Jämtland ski routes). Simultaneously, unfamiliar tourist drivers surge sharply on Gotland (`>3,000` guest nights/1k residents in July vs `258` in Dec) and in ski counties during winter. Live probing showed Trafikverket publishes its official `trafikarbetet-pa-statliga-vagnatet-*.xlsx` workbook directly on `bransch.trafikverket.se`, and SCB PxWebApi (`NV1701T5BM`) serves monthly county guest nights up through 2021 (while Tillväxtverket holds 2025+ behind an interactive UI portal).
+* **Decision:**
+  1. Automate territorial VKT ingestion in [`ingestion/trafikverket_bransch_scraper.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/trafikverket_bransch_scraper.py) (`TA YYYY` latest sheet -> `county_territorial_vkt.json`) and expose `state_road_heavy_truck_share` and `territorial_vs_registered_vkt_ratio` via [`stg_vehicle_exposure.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_vehicle_exposure.sql).
+  2. Automate SCB monthly guest nights via [`ingestion/scb_guest_nights_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/scb_guest_nights_fetcher.py) (`NV1701T5BM`, with optional manual override support from `data/raw_manual/tillvaxtverket_guest_nights_*.csv` for 2025+ exports) and expose `guest_nights_per_1k_pop` and `tourism_seasonality_index` via [`stg_county_tourism.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_county_tourism.sql).
+
+
 
 
 

@@ -65,11 +65,15 @@ FEATURE_COLUMNS = [
     "sin_doy",
     "cos_doy",
     "is_wildlife_rutting_season",
-    # Multi-class fleet & exposure structure
+    # Multi-class fleet, territorial VKT & tourism exposure structure
     "truck_fleet_share",
     "two_wheeler_share",
     "tractor_share",
     "vehicles_per_capita",
+    "state_road_heavy_truck_share",
+    "territorial_vs_registered_vkt_ratio",
+    "guest_nights_per_1k_pop",
+    "tourism_seasonality_index",
     # Pre-2026 historical crash & wildlife priors (sidewalk slips excluded)
     "wildlife_rate_per_10k_veh",
     "moose_crash_share",
@@ -126,6 +130,10 @@ FEATURE_METADATA: Dict[str, Dict[str, str]] = {
     "two_wheeler_share": {"label": "Motorcycle & Moped Share", "description": "Share of motorcycles and mopeds registered in the county."},
     "tractor_share": {"label": "Tractor & A-Traktor Share", "description": "Share of tractors and slow-moving vehicles in the regional fleet."},
     "vehicles_per_capita": {"label": "Vehicles per Resident", "description": "Active vehicles divided by county population, indicating car dependency."},
+    "state_road_heavy_truck_share": {"label": "State-Road Heavy Freight Share", "description": "Share of total driven distance on state highways accounted for by heavy trucks (Trafikverket TA)."},
+    "territorial_vs_registered_vkt_ratio": {"label": "Transit vs. Resident VKT Ratio", "description": "State-road driven km inside the county divided by locally registered vehicle km (>1 marks heavy transit corridors)."},
+    "guest_nights_per_1k_pop": {"label": "Tourist Guest Nights / 1k Pop", "description": "Monthly commercial guest nights per 1,000 county residents, capturing unfamiliar driver exposure."},
+    "tourism_seasonality_index": {"label": "Tourism Seasonality Surge", "description": "Current month's guest nights relative to the county's annual monthly average (>1 marks peak tourist season)."},
     "wildlife_rate_per_10k_veh": {"label": "Historical Wildlife Rate", "description": "Pre-2026 county-week wildlife collisions per 10,000 vehicles."},
     "moose_crash_share": {"label": "Moose Collision Share", "description": "Historical weekly share of county wildlife crashes involving moose (high severity)."},
     "roe_deer_share": {"label": "Roe Deer Collision Share", "description": "Historical weekly share of county wildlife crashes involving roe deer."},

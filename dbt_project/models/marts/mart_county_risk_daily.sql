@@ -34,6 +34,10 @@ SELECT
     i.hist_truck_crash_share,
     i.hist_vru_crash_share,
     i.hist_severe_iss9_share,
+    i.state_road_heavy_truck_share,
+    i.territorial_vs_registered_vkt_ratio,
+    COALESCE(tour.guest_nights_per_1k_pop, 350.0) AS guest_nights_per_1k_pop,
+    COALESCE(tour.tourism_seasonality_index, 1.0) AS tourism_seasonality_index,
 
     -- Historical Pre-2026 Wildlife Prior (ISO-week granularity)
     COALESCE(wp.wildlife_daily_rate_per_10k_veh, 0.25) AS wildlife_rate_per_10k_veh,
@@ -141,3 +145,6 @@ LEFT JOIN {{ ref('stg_trafikverket_road_state') }} tv_prev
 LEFT JOIN {{ ref('stg_trafikverket_road_state') }} tv_cur
   ON i.county_code = tv_cur.county_code
  AND tv_cur.road_date = i.incident_date
+LEFT JOIN {{ ref('stg_county_tourism') }} tour
+  ON i.county_code = tour.county_code_int
+ AND month(i.incident_date) = tour.month

@@ -1,0 +1,191 @@
+[
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "year": 2025,
+    "state_road_annual_million_vkt": 8535.73,
+    "state_road_daily_million_vkt": 23.3696,
+    "state_road_heavy_truck_annual_mvkt": 582.11,
+    "state_road_heavy_truck_share": 0.0682
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2819.45,
+    "state_road_daily_million_vkt": 7.7192,
+    "state_road_heavy_truck_annual_mvkt": 180.11,
+    "state_road_heavy_truck_share": 0.0639
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2425.79,
+    "state_road_daily_million_vkt": 6.6414,
+    "state_road_heavy_truck_annual_mvkt": 208.72,
+    "state_road_heavy_truck_share": 0.086
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 3313.71,
+    "state_road_daily_million_vkt": 9.0724,
+    "state_road_heavy_truck_annual_mvkt": 315.26,
+    "state_road_heavy_truck_share": 0.0951
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "year": 2025,
+    "state_road_annual_million_vkt": 3218.99,
+    "state_road_daily_million_vkt": 8.8131,
+    "state_road_heavy_truck_annual_mvkt": 388.75,
+    "state_road_heavy_truck_share": 0.1208
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "year": 2025,
+    "state_road_annual_million_vkt": 1837.93,
+    "state_road_daily_million_vkt": 5.032,
+    "state_road_heavy_truck_annual_mvkt": 229.33,
+    "state_road_heavy_truck_share": 0.1248
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "year": 2025,
+    "state_road_annual_million_vkt": 1919.64,
+    "state_road_daily_million_vkt": 5.2557,
+    "state_road_heavy_truck_annual_mvkt": 141.35,
+    "state_road_heavy_truck_share": 0.0736
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 467.11,
+    "state_road_daily_million_vkt": 1.2789,
+    "state_road_heavy_truck_annual_mvkt": 21.07,
+    "state_road_heavy_truck_share": 0.0451
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "year": 2025,
+    "state_road_annual_million_vkt": 960.87,
+    "state_road_daily_million_vkt": 2.6307,
+    "state_road_heavy_truck_annual_mvkt": 62.22,
+    "state_road_heavy_truck_share": 0.0648
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "year": 2025,
+    "state_road_annual_million_vkt": 8112.0,
+    "state_road_daily_million_vkt": 22.2095,
+    "state_road_heavy_truck_annual_mvkt": 651.69,
+    "state_road_heavy_truck_share": 0.0803
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 3070.6,
+    "state_road_daily_million_vkt": 8.4069,
+    "state_road_heavy_truck_annual_mvkt": 290.68,
+    "state_road_heavy_truck_share": 0.0947
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 11490.29,
+    "state_road_daily_million_vkt": 31.4587,
+    "state_road_heavy_truck_annual_mvkt": 900.37,
+    "state_road_heavy_truck_share": 0.0784
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2306.38,
+    "state_road_daily_million_vkt": 6.3145,
+    "state_road_heavy_truck_annual_mvkt": 195.15,
+    "state_road_heavy_truck_share": 0.0846
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2313.46,
+    "state_road_daily_million_vkt": 6.3339,
+    "state_road_heavy_truck_annual_mvkt": 243.73,
+    "state_road_heavy_truck_share": 0.1054
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 1992.46,
+    "state_road_daily_million_vkt": 5.455,
+    "state_road_heavy_truck_annual_mvkt": 173.43,
+    "state_road_heavy_truck_share": 0.087
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2469.99,
+    "state_road_daily_million_vkt": 6.7625,
+    "state_road_heavy_truck_annual_mvkt": 170.49,
+    "state_road_heavy_truck_share": 0.069
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2407.53,
+    "state_road_daily_million_vkt": 6.5915,
+    "state_road_heavy_truck_annual_mvkt": 225.44,
+    "state_road_heavy_truck_share": 0.0936
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 1932.1,
+    "state_road_daily_million_vkt": 5.2898,
+    "state_road_heavy_truck_annual_mvkt": 182.59,
+    "state_road_heavy_truck_share": 0.0945
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "year": 2025,
+    "state_road_annual_million_vkt": 1309.73,
+    "state_road_daily_million_vkt": 3.5859,
+    "state_road_heavy_truck_annual_mvkt": 102.41,
+    "state_road_heavy_truck_share": 0.0782
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2001.41,
+    "state_road_daily_million_vkt": 5.4796,
+    "state_road_heavy_truck_annual_mvkt": 188.51,
+    "state_road_heavy_truck_share": 0.0942
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "year": 2025,
+    "state_road_annual_million_vkt": 2002.11,
+    "state_road_daily_million_vkt": 5.4815,
+    "state_road_heavy_truck_annual_mvkt": 183.95,
+    "state_road_heavy_truck_share": 0.0919
+  }
+]

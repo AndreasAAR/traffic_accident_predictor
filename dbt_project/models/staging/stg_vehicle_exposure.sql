@@ -48,6 +48,14 @@ raw_crash_shares AS (
     FROM read_json_auto('../data/trafikanalys/county_historical_crash_shares.json')
 ),
 
+raw_territorial AS (
+    SELECT
+        TRY_CAST(county_code AS INTEGER) AS county_code_int,
+        state_road_daily_million_vkt::DOUBLE AS state_road_daily_million_vkt,
+        state_road_heavy_truck_share::DOUBLE AS state_road_heavy_truck_share
+    FROM read_json_auto('../data/trafikverket/county_territorial_vkt.json')
+),
+
 joined_exposure AS (
     SELECT
         c.county_code,
@@ -73,6 +81,8 @@ joined_exposure AS (
         COALESCE(cs.hist_truck_crash_share, 0.05) AS hist_truck_crash_share,
         COALESCE(cs.hist_vru_crash_share, 0.35) AS hist_vru_crash_share,
         COALESCE(cs.hist_severe_iss9_share, 0.04) AS hist_severe_iss9_share,
+        COALESCE(tv.state_road_daily_million_vkt, 0.0) AS state_road_daily_million_vkt,
+        COALESCE(tv.state_road_heavy_truck_share, 0.08) AS state_road_heavy_truck_share,
         v.statistics_year
     FROM {{ ref('county_centroids') }} c
     LEFT JOIN raw_vehicles v ON c.county_code = v.county_code_int
@@ -80,6 +90,7 @@ joined_exposure AS (
     LEFT JOIN raw_population p ON c.county_code = p.county_code_int
     LEFT JOIN raw_mileage dm ON c.county_code = dm.county_code_int
     LEFT JOIN raw_crash_shares cs ON c.county_code = cs.county_code_int
+    LEFT JOIN raw_territorial tv ON c.county_code = tv.county_code_int
 )
 
 SELECT
@@ -98,6 +109,9 @@ SELECT
     ROUND(daily_vehicle_km / 1000000.0, 4) AS daily_million_vkt,
     ln(GREATEST(daily_vehicle_km, 1000.0)) AS log_daily_vkt,
     ln(GREATEST(daily_vehicle_km, 1000.0)) AS log_registered_vehicles,
+    state_road_daily_million_vkt,
+    state_road_heavy_truck_share,
+    ROUND(state_road_daily_million_vkt / GREATEST(daily_vehicle_km / 1000000.0, 0.01), 4) AS territorial_vs_registered_vkt_ratio,
     ROUND(combined_trucks::DOUBLE / GREATEST(total_active_vehicles, 1), 5) AS truck_fleet_share,
     ROUND((heavy_trucks + buses)::DOUBLE / GREATEST(total_active_vehicles, 1), 5) AS heavy_freight_share,
     ROUND(motorcycles_mopeds::DOUBLE / GREATEST(total_active_vehicles, 1), 5) AS two_wheeler_share,

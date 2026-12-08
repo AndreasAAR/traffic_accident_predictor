@@ -1,0 +1,2270 @@
+[
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 1,
+    "avg_monthly_guest_nights": 751783.4,
+    "guest_nights_per_1k_pop": 300.92,
+    "tourism_seasonality_index": 0.7946,
+    "bed_occupancy_pct": 34.32
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 2,
+    "avg_monthly_guest_nights": 787660.6,
+    "guest_nights_per_1k_pop": 315.28,
+    "tourism_seasonality_index": 0.8325,
+    "bed_occupancy_pct": 38.38
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 3,
+    "avg_monthly_guest_nights": 793213.0,
+    "guest_nights_per_1k_pop": 317.5,
+    "tourism_seasonality_index": 0.8384,
+    "bed_occupancy_pct": 35.58
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 4,
+    "avg_monthly_guest_nights": 755842.6,
+    "guest_nights_per_1k_pop": 302.54,
+    "tourism_seasonality_index": 0.7989,
+    "bed_occupancy_pct": 35.02
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 5,
+    "avg_monthly_guest_nights": 937375.8,
+    "guest_nights_per_1k_pop": 375.21,
+    "tourism_seasonality_index": 0.9908,
+    "bed_occupancy_pct": 40.9
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 6,
+    "avg_monthly_guest_nights": 975342.0,
+    "guest_nights_per_1k_pop": 390.4,
+    "tourism_seasonality_index": 1.0309,
+    "bed_occupancy_pct": 44.0
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 7,
+    "avg_monthly_guest_nights": 1223456.8,
+    "guest_nights_per_1k_pop": 489.72,
+    "tourism_seasonality_index": 1.2932,
+    "bed_occupancy_pct": 54.92
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 8,
+    "avg_monthly_guest_nights": 1254817.6,
+    "guest_nights_per_1k_pop": 502.27,
+    "tourism_seasonality_index": 1.3263,
+    "bed_occupancy_pct": 53.98
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 9,
+    "avg_monthly_guest_nights": 1037453.8,
+    "guest_nights_per_1k_pop": 415.26,
+    "tourism_seasonality_index": 1.0966,
+    "bed_occupancy_pct": 45.82
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 10,
+    "avg_monthly_guest_nights": 1063706.8,
+    "guest_nights_per_1k_pop": 425.77,
+    "tourism_seasonality_index": 1.1243,
+    "bed_occupancy_pct": 45.86
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 11,
+    "avg_monthly_guest_nights": 967170.6,
+    "guest_nights_per_1k_pop": 387.13,
+    "tourism_seasonality_index": 1.0223,
+    "bed_occupancy_pct": 42.94
+  },
+  {
+    "county_code": "01",
+    "county_name": "Stockholm",
+    "month": 12,
+    "avg_monthly_guest_nights": 805398.8,
+    "guest_nights_per_1k_pop": 322.38,
+    "tourism_seasonality_index": 0.8513,
+    "bed_occupancy_pct": 36.44
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 1,
+    "avg_monthly_guest_nights": 52657.6,
+    "guest_nights_per_1k_pop": 127.85,
+    "tourism_seasonality_index": 0.9008,
+    "bed_occupancy_pct": 30.08
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 2,
+    "avg_monthly_guest_nights": 46033.0,
+    "guest_nights_per_1k_pop": 111.77,
+    "tourism_seasonality_index": 0.7875,
+    "bed_occupancy_pct": 28.44
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 3,
+    "avg_monthly_guest_nights": 49844.2,
+    "guest_nights_per_1k_pop": 121.02,
+    "tourism_seasonality_index": 0.8527,
+    "bed_occupancy_pct": 27.54
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 4,
+    "avg_monthly_guest_nights": 45983.4,
+    "guest_nights_per_1k_pop": 111.65,
+    "tourism_seasonality_index": 0.7866,
+    "bed_occupancy_pct": 26.28
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 5,
+    "avg_monthly_guest_nights": 56775.2,
+    "guest_nights_per_1k_pop": 137.85,
+    "tourism_seasonality_index": 0.9712,
+    "bed_occupancy_pct": 30.04
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 6,
+    "avg_monthly_guest_nights": 58336.4,
+    "guest_nights_per_1k_pop": 141.64,
+    "tourism_seasonality_index": 0.9979,
+    "bed_occupancy_pct": 32.04
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 7,
+    "avg_monthly_guest_nights": 69992.8,
+    "guest_nights_per_1k_pop": 169.94,
+    "tourism_seasonality_index": 1.1973,
+    "bed_occupancy_pct": 42.56
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 8,
+    "avg_monthly_guest_nights": 74482.6,
+    "guest_nights_per_1k_pop": 180.84,
+    "tourism_seasonality_index": 1.2741,
+    "bed_occupancy_pct": 39.36
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 9,
+    "avg_monthly_guest_nights": 70726.4,
+    "guest_nights_per_1k_pop": 171.72,
+    "tourism_seasonality_index": 1.2099,
+    "bed_occupancy_pct": 38.22
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 10,
+    "avg_monthly_guest_nights": 69192.8,
+    "guest_nights_per_1k_pop": 168.0,
+    "tourism_seasonality_index": 1.1837,
+    "bed_occupancy_pct": 36.24
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 11,
+    "avg_monthly_guest_nights": 61550.6,
+    "guest_nights_per_1k_pop": 149.45,
+    "tourism_seasonality_index": 1.0529,
+    "bed_occupancy_pct": 33.6
+  },
+  {
+    "county_code": "03",
+    "county_name": "Uppsala",
+    "month": 12,
+    "avg_monthly_guest_nights": 45906.6,
+    "guest_nights_per_1k_pop": 111.46,
+    "tourism_seasonality_index": 0.7853,
+    "bed_occupancy_pct": 26.26
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 1,
+    "avg_monthly_guest_nights": 37196.8,
+    "guest_nights_per_1k_pop": 124.18,
+    "tourism_seasonality_index": 0.6435,
+    "bed_occupancy_pct": 19.64
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 2,
+    "avg_monthly_guest_nights": 41326.6,
+    "guest_nights_per_1k_pop": 137.97,
+    "tourism_seasonality_index": 0.715,
+    "bed_occupancy_pct": 23.36
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 3,
+    "avg_monthly_guest_nights": 44676.4,
+    "guest_nights_per_1k_pop": 149.15,
+    "tourism_seasonality_index": 0.7729,
+    "bed_occupancy_pct": 22.98
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 4,
+    "avg_monthly_guest_nights": 44756.0,
+    "guest_nights_per_1k_pop": 149.42,
+    "tourism_seasonality_index": 0.7743,
+    "bed_occupancy_pct": 23.66
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 5,
+    "avg_monthly_guest_nights": 56130.6,
+    "guest_nights_per_1k_pop": 187.39,
+    "tourism_seasonality_index": 0.9711,
+    "bed_occupancy_pct": 27.96
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 6,
+    "avg_monthly_guest_nights": 67489.6,
+    "guest_nights_per_1k_pop": 225.31,
+    "tourism_seasonality_index": 1.1676,
+    "bed_occupancy_pct": 34.2
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 7,
+    "avg_monthly_guest_nights": 99217.2,
+    "guest_nights_per_1k_pop": 331.24,
+    "tourism_seasonality_index": 1.7166,
+    "bed_occupancy_pct": 49.48
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 8,
+    "avg_monthly_guest_nights": 83356.8,
+    "guest_nights_per_1k_pop": 278.29,
+    "tourism_seasonality_index": 1.4422,
+    "bed_occupancy_pct": 40.26
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 9,
+    "avg_monthly_guest_nights": 63422.4,
+    "guest_nights_per_1k_pop": 211.74,
+    "tourism_seasonality_index": 1.0973,
+    "bed_occupancy_pct": 32.22
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 10,
+    "avg_monthly_guest_nights": 64223.4,
+    "guest_nights_per_1k_pop": 214.41,
+    "tourism_seasonality_index": 1.1111,
+    "bed_occupancy_pct": 31.84
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 11,
+    "avg_monthly_guest_nights": 52181.6,
+    "guest_nights_per_1k_pop": 174.21,
+    "tourism_seasonality_index": 0.9028,
+    "bed_occupancy_pct": 26.94
+  },
+  {
+    "county_code": "04",
+    "county_name": "Södermanland",
+    "month": 12,
+    "avg_monthly_guest_nights": 39622.6,
+    "guest_nights_per_1k_pop": 132.28,
+    "tourism_seasonality_index": 0.6855,
+    "bed_occupancy_pct": 21.36
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 1,
+    "avg_monthly_guest_nights": 61129.8,
+    "guest_nights_per_1k_pop": 129.18,
+    "tourism_seasonality_index": 0.5738,
+    "bed_occupancy_pct": 22.66
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 2,
+    "avg_monthly_guest_nights": 68202.8,
+    "guest_nights_per_1k_pop": 144.13,
+    "tourism_seasonality_index": 0.6402,
+    "bed_occupancy_pct": 26.14
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 3,
+    "avg_monthly_guest_nights": 72029.0,
+    "guest_nights_per_1k_pop": 152.22,
+    "tourism_seasonality_index": 0.6761,
+    "bed_occupancy_pct": 24.7
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 4,
+    "avg_monthly_guest_nights": 77990.8,
+    "guest_nights_per_1k_pop": 164.81,
+    "tourism_seasonality_index": 0.7321,
+    "bed_occupancy_pct": 26.1
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 5,
+    "avg_monthly_guest_nights": 102216.4,
+    "guest_nights_per_1k_pop": 216.01,
+    "tourism_seasonality_index": 0.9595,
+    "bed_occupancy_pct": 30.88
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 6,
+    "avg_monthly_guest_nights": 126409.4,
+    "guest_nights_per_1k_pop": 267.14,
+    "tourism_seasonality_index": 1.1865,
+    "bed_occupancy_pct": 37.78
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 7,
+    "avg_monthly_guest_nights": 215341.2,
+    "guest_nights_per_1k_pop": 455.07,
+    "tourism_seasonality_index": 2.0213,
+    "bed_occupancy_pct": 61.44
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 8,
+    "avg_monthly_guest_nights": 160354.0,
+    "guest_nights_per_1k_pop": 338.87,
+    "tourism_seasonality_index": 1.5052,
+    "bed_occupancy_pct": 45.78
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 9,
+    "avg_monthly_guest_nights": 117573.6,
+    "guest_nights_per_1k_pop": 248.46,
+    "tourism_seasonality_index": 1.1036,
+    "bed_occupancy_pct": 35.76
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 10,
+    "avg_monthly_guest_nights": 113939.6,
+    "guest_nights_per_1k_pop": 240.78,
+    "tourism_seasonality_index": 1.0695,
+    "bed_occupancy_pct": 35.32
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 11,
+    "avg_monthly_guest_nights": 97384.2,
+    "guest_nights_per_1k_pop": 205.8,
+    "tourism_seasonality_index": 0.9141,
+    "bed_occupancy_pct": 32.2
+  },
+  {
+    "county_code": "05",
+    "county_name": "Östergötland",
+    "month": 12,
+    "avg_monthly_guest_nights": 65860.4,
+    "guest_nights_per_1k_pop": 139.18,
+    "tourism_seasonality_index": 0.6182,
+    "bed_occupancy_pct": 23.74
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 1,
+    "avg_monthly_guest_nights": 60094.8,
+    "guest_nights_per_1k_pop": 162.59,
+    "tourism_seasonality_index": 0.6865,
+    "bed_occupancy_pct": 24.86
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 2,
+    "avg_monthly_guest_nights": 64199.8,
+    "guest_nights_per_1k_pop": 173.7,
+    "tourism_seasonality_index": 0.7334,
+    "bed_occupancy_pct": 28.88
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 3,
+    "avg_monthly_guest_nights": 64699.6,
+    "guest_nights_per_1k_pop": 175.05,
+    "tourism_seasonality_index": 0.7391,
+    "bed_occupancy_pct": 26.06
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 4,
+    "avg_monthly_guest_nights": 61240.2,
+    "guest_nights_per_1k_pop": 165.69,
+    "tourism_seasonality_index": 0.6996,
+    "bed_occupancy_pct": 25.06
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 5,
+    "avg_monthly_guest_nights": 79229.4,
+    "guest_nights_per_1k_pop": 214.36,
+    "tourism_seasonality_index": 0.905,
+    "bed_occupancy_pct": 29.2
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 6,
+    "avg_monthly_guest_nights": 100823.0,
+    "guest_nights_per_1k_pop": 272.78,
+    "tourism_seasonality_index": 1.1517,
+    "bed_occupancy_pct": 37.48
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 7,
+    "avg_monthly_guest_nights": 172441.6,
+    "guest_nights_per_1k_pop": 466.55,
+    "tourism_seasonality_index": 1.9698,
+    "bed_occupancy_pct": 61.32
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 8,
+    "avg_monthly_guest_nights": 129906.6,
+    "guest_nights_per_1k_pop": 351.47,
+    "tourism_seasonality_index": 1.4839,
+    "bed_occupancy_pct": 46.6
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 9,
+    "avg_monthly_guest_nights": 95469.2,
+    "guest_nights_per_1k_pop": 258.3,
+    "tourism_seasonality_index": 1.0906,
+    "bed_occupancy_pct": 37.2
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 10,
+    "avg_monthly_guest_nights": 90295.2,
+    "guest_nights_per_1k_pop": 244.3,
+    "tourism_seasonality_index": 1.0315,
+    "bed_occupancy_pct": 34.78
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 11,
+    "avg_monthly_guest_nights": 76364.4,
+    "guest_nights_per_1k_pop": 206.61,
+    "tourism_seasonality_index": 0.8723,
+    "bed_occupancy_pct": 30.84
+  },
+  {
+    "county_code": "06",
+    "county_name": "Jönköping",
+    "month": 12,
+    "avg_monthly_guest_nights": 55735.4,
+    "guest_nights_per_1k_pop": 150.8,
+    "tourism_seasonality_index": 0.6367,
+    "bed_occupancy_pct": 23.56
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 1,
+    "avg_monthly_guest_nights": 32429.6,
+    "guest_nights_per_1k_pop": 160.08,
+    "tourism_seasonality_index": 0.7644,
+    "bed_occupancy_pct": 25.04
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 2,
+    "avg_monthly_guest_nights": 32842.0,
+    "guest_nights_per_1k_pop": 162.12,
+    "tourism_seasonality_index": 0.7741,
+    "bed_occupancy_pct": 26.9
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 3,
+    "avg_monthly_guest_nights": 33610.6,
+    "guest_nights_per_1k_pop": 165.91,
+    "tourism_seasonality_index": 0.7922,
+    "bed_occupancy_pct": 25.1
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 4,
+    "avg_monthly_guest_nights": 31418.8,
+    "guest_nights_per_1k_pop": 155.09,
+    "tourism_seasonality_index": 0.7405,
+    "bed_occupancy_pct": 24.1
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 5,
+    "avg_monthly_guest_nights": 38825.0,
+    "guest_nights_per_1k_pop": 191.65,
+    "tourism_seasonality_index": 0.9151,
+    "bed_occupancy_pct": 27.88
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 6,
+    "avg_monthly_guest_nights": 42304.8,
+    "guest_nights_per_1k_pop": 208.83,
+    "tourism_seasonality_index": 0.9971,
+    "bed_occupancy_pct": 31.16
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 7,
+    "avg_monthly_guest_nights": 70388.2,
+    "guest_nights_per_1k_pop": 347.46,
+    "tourism_seasonality_index": 1.659,
+    "bed_occupancy_pct": 49.34
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 8,
+    "avg_monthly_guest_nights": 61027.2,
+    "guest_nights_per_1k_pop": 301.25,
+    "tourism_seasonality_index": 1.4384,
+    "bed_occupancy_pct": 42.28
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 9,
+    "avg_monthly_guest_nights": 46038.8,
+    "guest_nights_per_1k_pop": 227.26,
+    "tourism_seasonality_index": 1.0851,
+    "bed_occupancy_pct": 33.22
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 10,
+    "avg_monthly_guest_nights": 46713.2,
+    "guest_nights_per_1k_pop": 230.59,
+    "tourism_seasonality_index": 1.101,
+    "bed_occupancy_pct": 32.88
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 11,
+    "avg_monthly_guest_nights": 43460.0,
+    "guest_nights_per_1k_pop": 214.53,
+    "tourism_seasonality_index": 1.0244,
+    "bed_occupancy_pct": 31.92
+  },
+  {
+    "county_code": "07",
+    "county_name": "Kronoberg",
+    "month": 12,
+    "avg_monthly_guest_nights": 30064.4,
+    "guest_nights_per_1k_pop": 148.41,
+    "tourism_seasonality_index": 0.7086,
+    "bed_occupancy_pct": 23.76
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 1,
+    "avg_monthly_guest_nights": 31892.4,
+    "guest_nights_per_1k_pop": 130.39,
+    "tourism_seasonality_index": 0.3753,
+    "bed_occupancy_pct": 16.34
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 2,
+    "avg_monthly_guest_nights": 36427.4,
+    "guest_nights_per_1k_pop": 148.93,
+    "tourism_seasonality_index": 0.4286,
+    "bed_occupancy_pct": 19.76
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 3,
+    "avg_monthly_guest_nights": 42753.6,
+    "guest_nights_per_1k_pop": 174.79,
+    "tourism_seasonality_index": 0.5031,
+    "bed_occupancy_pct": 19.92
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 4,
+    "avg_monthly_guest_nights": 48562.4,
+    "guest_nights_per_1k_pop": 198.54,
+    "tourism_seasonality_index": 0.5714,
+    "bed_occupancy_pct": 19.88
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 5,
+    "avg_monthly_guest_nights": 77608.2,
+    "guest_nights_per_1k_pop": 317.29,
+    "tourism_seasonality_index": 0.9132,
+    "bed_occupancy_pct": 25.5
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 6,
+    "avg_monthly_guest_nights": 123929.6,
+    "guest_nights_per_1k_pop": 506.67,
+    "tourism_seasonality_index": 1.4582,
+    "bed_occupancy_pct": 38.26
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 7,
+    "avg_monthly_guest_nights": 249596.8,
+    "guest_nights_per_1k_pop": 1020.45,
+    "tourism_seasonality_index": 2.9369,
+    "bed_occupancy_pct": 73.02
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 8,
+    "avg_monthly_guest_nights": 168050.6,
+    "guest_nights_per_1k_pop": 687.06,
+    "tourism_seasonality_index": 1.9774,
+    "bed_occupancy_pct": 50.48
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 9,
+    "avg_monthly_guest_nights": 81634.6,
+    "guest_nights_per_1k_pop": 333.75,
+    "tourism_seasonality_index": 0.9606,
+    "bed_occupancy_pct": 28.38
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 10,
+    "avg_monthly_guest_nights": 70448.8,
+    "guest_nights_per_1k_pop": 288.02,
+    "tourism_seasonality_index": 0.8289,
+    "bed_occupancy_pct": 26.6
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 11,
+    "avg_monthly_guest_nights": 50981.8,
+    "guest_nights_per_1k_pop": 208.43,
+    "tourism_seasonality_index": 0.5999,
+    "bed_occupancy_pct": 22.44
+  },
+  {
+    "county_code": "08",
+    "county_name": "Kalmar",
+    "month": 12,
+    "avg_monthly_guest_nights": 37948.6,
+    "guest_nights_per_1k_pop": 155.15,
+    "tourism_seasonality_index": 0.4465,
+    "bed_occupancy_pct": 19.22
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 1,
+    "avg_monthly_guest_nights": 11470.4,
+    "guest_nights_per_1k_pop": 188.45,
+    "tourism_seasonality_index": 0.2114,
+    "bed_occupancy_pct": 10.66
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 2,
+    "avg_monthly_guest_nights": 12699.2,
+    "guest_nights_per_1k_pop": 208.64,
+    "tourism_seasonality_index": 0.2341,
+    "bed_occupancy_pct": 11.78
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 3,
+    "avg_monthly_guest_nights": 15511.0,
+    "guest_nights_per_1k_pop": 254.83,
+    "tourism_seasonality_index": 0.2859,
+    "bed_occupancy_pct": 12.08
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 4,
+    "avg_monthly_guest_nights": 21595.2,
+    "guest_nights_per_1k_pop": 354.79,
+    "tourism_seasonality_index": 0.398,
+    "bed_occupancy_pct": 13.58
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 5,
+    "avg_monthly_guest_nights": 48737.6,
+    "guest_nights_per_1k_pop": 800.72,
+    "tourism_seasonality_index": 0.8983,
+    "bed_occupancy_pct": 21.0
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 6,
+    "avg_monthly_guest_nights": 93810.4,
+    "guest_nights_per_1k_pop": 1541.24,
+    "tourism_seasonality_index": 1.7291,
+    "bed_occupancy_pct": 37.04
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 7,
+    "avg_monthly_guest_nights": 188467.2,
+    "guest_nights_per_1k_pop": 3096.38,
+    "tourism_seasonality_index": 3.4738,
+    "bed_occupancy_pct": 69.12
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 8,
+    "avg_monthly_guest_nights": 135670.0,
+    "guest_nights_per_1k_pop": 2228.96,
+    "tourism_seasonality_index": 2.5007,
+    "bed_occupancy_pct": 50.82
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 9,
+    "avg_monthly_guest_nights": 50216.6,
+    "guest_nights_per_1k_pop": 825.02,
+    "tourism_seasonality_index": 0.9256,
+    "bed_occupancy_pct": 24.2
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 10,
+    "avg_monthly_guest_nights": 36875.2,
+    "guest_nights_per_1k_pop": 605.83,
+    "tourism_seasonality_index": 0.6797,
+    "bed_occupancy_pct": 21.8
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 11,
+    "avg_monthly_guest_nights": 20261.0,
+    "guest_nights_per_1k_pop": 332.87,
+    "tourism_seasonality_index": 0.3734,
+    "bed_occupancy_pct": 16.48
+  },
+  {
+    "county_code": "09",
+    "county_name": "Gotland",
+    "month": 12,
+    "avg_monthly_guest_nights": 15732.0,
+    "guest_nights_per_1k_pop": 258.47,
+    "tourism_seasonality_index": 0.29,
+    "bed_occupancy_pct": 14.4
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 1,
+    "avg_monthly_guest_nights": 18815.2,
+    "guest_nights_per_1k_pop": 120.5,
+    "tourism_seasonality_index": 0.5092,
+    "bed_occupancy_pct": 19.5
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 2,
+    "avg_monthly_guest_nights": 20463.0,
+    "guest_nights_per_1k_pop": 131.06,
+    "tourism_seasonality_index": 0.5538,
+    "bed_occupancy_pct": 21.98
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 3,
+    "avg_monthly_guest_nights": 21936.2,
+    "guest_nights_per_1k_pop": 140.49,
+    "tourism_seasonality_index": 0.5936,
+    "bed_occupancy_pct": 20.4
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 4,
+    "avg_monthly_guest_nights": 23880.8,
+    "guest_nights_per_1k_pop": 152.95,
+    "tourism_seasonality_index": 0.6463,
+    "bed_occupancy_pct": 21.48
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 5,
+    "avg_monthly_guest_nights": 33503.6,
+    "guest_nights_per_1k_pop": 214.58,
+    "tourism_seasonality_index": 0.9067,
+    "bed_occupancy_pct": 26.92
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 6,
+    "avg_monthly_guest_nights": 44513.6,
+    "guest_nights_per_1k_pop": 285.09,
+    "tourism_seasonality_index": 1.2046,
+    "bed_occupancy_pct": 35.58
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 7,
+    "avg_monthly_guest_nights": 93483.8,
+    "guest_nights_per_1k_pop": 598.73,
+    "tourism_seasonality_index": 2.5298,
+    "bed_occupancy_pct": 69.36
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 8,
+    "avg_monthly_guest_nights": 66922.6,
+    "guest_nights_per_1k_pop": 428.61,
+    "tourism_seasonality_index": 1.811,
+    "bed_occupancy_pct": 50.52
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 9,
+    "avg_monthly_guest_nights": 36134.0,
+    "guest_nights_per_1k_pop": 231.42,
+    "tourism_seasonality_index": 0.9778,
+    "bed_occupancy_pct": 29.6
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 10,
+    "avg_monthly_guest_nights": 34343.6,
+    "guest_nights_per_1k_pop": 219.96,
+    "tourism_seasonality_index": 0.9294,
+    "bed_occupancy_pct": 29.34
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 11,
+    "avg_monthly_guest_nights": 28941.0,
+    "guest_nights_per_1k_pop": 185.36,
+    "tourism_seasonality_index": 0.7832,
+    "bed_occupancy_pct": 27.0
+  },
+  {
+    "county_code": "10",
+    "county_name": "Blekinge",
+    "month": 12,
+    "avg_monthly_guest_nights": 20493.8,
+    "guest_nights_per_1k_pop": 131.25,
+    "tourism_seasonality_index": 0.5546,
+    "bed_occupancy_pct": 20.22
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 1,
+    "avg_monthly_guest_nights": 227242.8,
+    "guest_nights_per_1k_pop": 158.26,
+    "tourism_seasonality_index": 0.6478,
+    "bed_occupancy_pct": 27.18
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 2,
+    "avg_monthly_guest_nights": 245445.8,
+    "guest_nights_per_1k_pop": 170.93,
+    "tourism_seasonality_index": 0.6997,
+    "bed_occupancy_pct": 30.98
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 3,
+    "avg_monthly_guest_nights": 256308.2,
+    "guest_nights_per_1k_pop": 178.5,
+    "tourism_seasonality_index": 0.7307,
+    "bed_occupancy_pct": 29.22
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 4,
+    "avg_monthly_guest_nights": 265476.6,
+    "guest_nights_per_1k_pop": 184.88,
+    "tourism_seasonality_index": 0.7568,
+    "bed_occupancy_pct": 30.34
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 5,
+    "avg_monthly_guest_nights": 338348.6,
+    "guest_nights_per_1k_pop": 235.63,
+    "tourism_seasonality_index": 0.9646,
+    "bed_occupancy_pct": 36.22
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 6,
+    "avg_monthly_guest_nights": 386998.2,
+    "guest_nights_per_1k_pop": 269.51,
+    "tourism_seasonality_index": 1.1032,
+    "bed_occupancy_pct": 42.18
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 7,
+    "avg_monthly_guest_nights": 674042.2,
+    "guest_nights_per_1k_pop": 469.42,
+    "tourism_seasonality_index": 1.9215,
+    "bed_occupancy_pct": 69.74
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 8,
+    "avg_monthly_guest_nights": 528050.4,
+    "guest_nights_per_1k_pop": 367.75,
+    "tourism_seasonality_index": 1.5053,
+    "bed_occupancy_pct": 54.58
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 9,
+    "avg_monthly_guest_nights": 380759.6,
+    "guest_nights_per_1k_pop": 265.17,
+    "tourism_seasonality_index": 1.0855,
+    "bed_occupancy_pct": 41.38
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 10,
+    "avg_monthly_guest_nights": 364394.4,
+    "guest_nights_per_1k_pop": 253.77,
+    "tourism_seasonality_index": 1.0388,
+    "bed_occupancy_pct": 39.06
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 11,
+    "avg_monthly_guest_nights": 304402.4,
+    "guest_nights_per_1k_pop": 211.99,
+    "tourism_seasonality_index": 0.8678,
+    "bed_occupancy_pct": 34.84
+  },
+  {
+    "county_code": "12",
+    "county_name": "Skåne",
+    "month": 12,
+    "avg_monthly_guest_nights": 237930.0,
+    "guest_nights_per_1k_pop": 165.7,
+    "tourism_seasonality_index": 0.6783,
+    "bed_occupancy_pct": 28.3
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 1,
+    "avg_monthly_guest_nights": 51936.0,
+    "guest_nights_per_1k_pop": 149.83,
+    "tourism_seasonality_index": 0.5701,
+    "bed_occupancy_pct": 23.3
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 2,
+    "avg_monthly_guest_nights": 59907.4,
+    "guest_nights_per_1k_pop": 172.83,
+    "tourism_seasonality_index": 0.6577,
+    "bed_occupancy_pct": 28.62
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 3,
+    "avg_monthly_guest_nights": 63424.2,
+    "guest_nights_per_1k_pop": 182.97,
+    "tourism_seasonality_index": 0.6963,
+    "bed_occupancy_pct": 27.28
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 4,
+    "avg_monthly_guest_nights": 66619.2,
+    "guest_nights_per_1k_pop": 192.19,
+    "tourism_seasonality_index": 0.7313,
+    "bed_occupancy_pct": 28.56
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 5,
+    "avg_monthly_guest_nights": 84765.4,
+    "guest_nights_per_1k_pop": 244.54,
+    "tourism_seasonality_index": 0.9305,
+    "bed_occupancy_pct": 33.4
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 6,
+    "avg_monthly_guest_nights": 102005.6,
+    "guest_nights_per_1k_pop": 294.28,
+    "tourism_seasonality_index": 1.1198,
+    "bed_occupancy_pct": 39.56
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 7,
+    "avg_monthly_guest_nights": 206077.4,
+    "guest_nights_per_1k_pop": 594.52,
+    "tourism_seasonality_index": 2.2623,
+    "bed_occupancy_pct": 73.46
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 8,
+    "avg_monthly_guest_nights": 141162.2,
+    "guest_nights_per_1k_pop": 407.24,
+    "tourism_seasonality_index": 1.5497,
+    "bed_occupancy_pct": 50.96
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 9,
+    "avg_monthly_guest_nights": 93210.2,
+    "guest_nights_per_1k_pop": 268.9,
+    "tourism_seasonality_index": 1.0232,
+    "bed_occupancy_pct": 36.5
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 10,
+    "avg_monthly_guest_nights": 92932.2,
+    "guest_nights_per_1k_pop": 268.1,
+    "tourism_seasonality_index": 1.0202,
+    "bed_occupancy_pct": 37.4
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 11,
+    "avg_monthly_guest_nights": 78044.6,
+    "guest_nights_per_1k_pop": 225.15,
+    "tourism_seasonality_index": 0.8568,
+    "bed_occupancy_pct": 32.92
+  },
+  {
+    "county_code": "13",
+    "county_name": "Halland",
+    "month": 12,
+    "avg_monthly_guest_nights": 53025.0,
+    "guest_nights_per_1k_pop": 152.97,
+    "tourism_seasonality_index": 0.5821,
+    "bed_occupancy_pct": 24.42
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 1,
+    "avg_monthly_guest_nights": 344094.8,
+    "guest_nights_per_1k_pop": 193.15,
+    "tourism_seasonality_index": 0.6996,
+    "bed_occupancy_pct": 28.24
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 2,
+    "avg_monthly_guest_nights": 352005.6,
+    "guest_nights_per_1k_pop": 197.59,
+    "tourism_seasonality_index": 0.7157,
+    "bed_occupancy_pct": 30.96
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 3,
+    "avg_monthly_guest_nights": 350500.2,
+    "guest_nights_per_1k_pop": 196.75,
+    "tourism_seasonality_index": 0.7126,
+    "bed_occupancy_pct": 27.78
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 4,
+    "avg_monthly_guest_nights": 363198.0,
+    "guest_nights_per_1k_pop": 203.88,
+    "tourism_seasonality_index": 0.7384,
+    "bed_occupancy_pct": 29.1
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 5,
+    "avg_monthly_guest_nights": 439502.6,
+    "guest_nights_per_1k_pop": 246.71,
+    "tourism_seasonality_index": 0.8935,
+    "bed_occupancy_pct": 33.08
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 6,
+    "avg_monthly_guest_nights": 532673.4,
+    "guest_nights_per_1k_pop": 299.01,
+    "tourism_seasonality_index": 1.083,
+    "bed_occupancy_pct": 40.02
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 7,
+    "avg_monthly_guest_nights": 963947.2,
+    "guest_nights_per_1k_pop": 541.1,
+    "tourism_seasonality_index": 1.9598,
+    "bed_occupancy_pct": 69.46
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 8,
+    "avg_monthly_guest_nights": 722110.2,
+    "guest_nights_per_1k_pop": 405.35,
+    "tourism_seasonality_index": 1.4681,
+    "bed_occupancy_pct": 51.88
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 9,
+    "avg_monthly_guest_nights": 507963.8,
+    "guest_nights_per_1k_pop": 285.14,
+    "tourism_seasonality_index": 1.0327,
+    "bed_occupancy_pct": 39.0
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 10,
+    "avg_monthly_guest_nights": 515369.6,
+    "guest_nights_per_1k_pop": 289.3,
+    "tourism_seasonality_index": 1.0478,
+    "bed_occupancy_pct": 39.16
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 11,
+    "avg_monthly_guest_nights": 453895.2,
+    "guest_nights_per_1k_pop": 254.79,
+    "tourism_seasonality_index": 0.9228,
+    "bed_occupancy_pct": 36.1
+  },
+  {
+    "county_code": "14",
+    "county_name": "Västra Götaland",
+    "month": 12,
+    "avg_monthly_guest_nights": 357158.4,
+    "guest_nights_per_1k_pop": 200.49,
+    "tourism_seasonality_index": 0.7261,
+    "bed_occupancy_pct": 29.74
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 1,
+    "avg_monthly_guest_nights": 56131.8,
+    "guest_nights_per_1k_pop": 198.31,
+    "tourism_seasonality_index": 0.744,
+    "bed_occupancy_pct": 24.06
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 2,
+    "avg_monthly_guest_nights": 72470.4,
+    "guest_nights_per_1k_pop": 256.04,
+    "tourism_seasonality_index": 0.9605,
+    "bed_occupancy_pct": 31.68
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 3,
+    "avg_monthly_guest_nights": 64100.8,
+    "guest_nights_per_1k_pop": 226.47,
+    "tourism_seasonality_index": 0.8496,
+    "bed_occupancy_pct": 26.5
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 4,
+    "avg_monthly_guest_nights": 49958.6,
+    "guest_nights_per_1k_pop": 176.5,
+    "tourism_seasonality_index": 0.6621,
+    "bed_occupancy_pct": 21.12
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 5,
+    "avg_monthly_guest_nights": 61319.4,
+    "guest_nights_per_1k_pop": 216.64,
+    "tourism_seasonality_index": 0.8127,
+    "bed_occupancy_pct": 23.72
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 6,
+    "avg_monthly_guest_nights": 77642.2,
+    "guest_nights_per_1k_pop": 274.31,
+    "tourism_seasonality_index": 1.029,
+    "bed_occupancy_pct": 30.38
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 7,
+    "avg_monthly_guest_nights": 144156.4,
+    "guest_nights_per_1k_pop": 509.3,
+    "tourism_seasonality_index": 1.9106,
+    "bed_occupancy_pct": 53.36
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 8,
+    "avg_monthly_guest_nights": 111961.2,
+    "guest_nights_per_1k_pop": 395.56,
+    "tourism_seasonality_index": 1.4839,
+    "bed_occupancy_pct": 41.36
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 9,
+    "avg_monthly_guest_nights": 79488.6,
+    "guest_nights_per_1k_pop": 280.83,
+    "tourism_seasonality_index": 1.0535,
+    "bed_occupancy_pct": 31.36
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 10,
+    "avg_monthly_guest_nights": 73904.6,
+    "guest_nights_per_1k_pop": 261.1,
+    "tourism_seasonality_index": 0.9795,
+    "bed_occupancy_pct": 29.68
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 11,
+    "avg_monthly_guest_nights": 62851.2,
+    "guest_nights_per_1k_pop": 222.05,
+    "tourism_seasonality_index": 0.833,
+    "bed_occupancy_pct": 26.38
+  },
+  {
+    "county_code": "17",
+    "county_name": "Värmland",
+    "month": 12,
+    "avg_monthly_guest_nights": 51423.6,
+    "guest_nights_per_1k_pop": 181.68,
+    "tourism_seasonality_index": 0.6816,
+    "bed_occupancy_pct": 21.84
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 1,
+    "avg_monthly_guest_nights": 43010.2,
+    "guest_nights_per_1k_pop": 139.5,
+    "tourism_seasonality_index": 0.7042,
+    "bed_occupancy_pct": 24.92
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 2,
+    "avg_monthly_guest_nights": 48660.0,
+    "guest_nights_per_1k_pop": 157.82,
+    "tourism_seasonality_index": 0.7967,
+    "bed_occupancy_pct": 30.0
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 3,
+    "avg_monthly_guest_nights": 47303.0,
+    "guest_nights_per_1k_pop": 153.42,
+    "tourism_seasonality_index": 0.7745,
+    "bed_occupancy_pct": 26.64
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 4,
+    "avg_monthly_guest_nights": 48138.0,
+    "guest_nights_per_1k_pop": 156.13,
+    "tourism_seasonality_index": 0.7882,
+    "bed_occupancy_pct": 27.58
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 5,
+    "avg_monthly_guest_nights": 56005.0,
+    "guest_nights_per_1k_pop": 181.64,
+    "tourism_seasonality_index": 0.917,
+    "bed_occupancy_pct": 29.78
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 6,
+    "avg_monthly_guest_nights": 62620.8,
+    "guest_nights_per_1k_pop": 203.1,
+    "tourism_seasonality_index": 1.0253,
+    "bed_occupancy_pct": 33.76
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 7,
+    "avg_monthly_guest_nights": 101836.6,
+    "guest_nights_per_1k_pop": 330.29,
+    "tourism_seasonality_index": 1.6674,
+    "bed_occupancy_pct": 53.06
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 8,
+    "avg_monthly_guest_nights": 85486.0,
+    "guest_nights_per_1k_pop": 277.26,
+    "tourism_seasonality_index": 1.3997,
+    "bed_occupancy_pct": 44.18
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 9,
+    "avg_monthly_guest_nights": 68491.8,
+    "guest_nights_per_1k_pop": 222.14,
+    "tourism_seasonality_index": 1.1215,
+    "bed_occupancy_pct": 37.0
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 10,
+    "avg_monthly_guest_nights": 70928.2,
+    "guest_nights_per_1k_pop": 230.04,
+    "tourism_seasonality_index": 1.1614,
+    "bed_occupancy_pct": 38.28
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 11,
+    "avg_monthly_guest_nights": 57577.6,
+    "guest_nights_per_1k_pop": 186.74,
+    "tourism_seasonality_index": 0.9428,
+    "bed_occupancy_pct": 32.82
+  },
+  {
+    "county_code": "18",
+    "county_name": "Örebro",
+    "month": 12,
+    "avg_monthly_guest_nights": 42824.6,
+    "guest_nights_per_1k_pop": 138.89,
+    "tourism_seasonality_index": 0.7012,
+    "bed_occupancy_pct": 25.54
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 1,
+    "avg_monthly_guest_nights": 38155.8,
+    "guest_nights_per_1k_pop": 135.76,
+    "tourism_seasonality_index": 0.7769,
+    "bed_occupancy_pct": 29.32
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 2,
+    "avg_monthly_guest_nights": 42560.4,
+    "guest_nights_per_1k_pop": 151.43,
+    "tourism_seasonality_index": 0.8666,
+    "bed_occupancy_pct": 34.72
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 3,
+    "avg_monthly_guest_nights": 42804.2,
+    "guest_nights_per_1k_pop": 152.3,
+    "tourism_seasonality_index": 0.8716,
+    "bed_occupancy_pct": 31.56
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 4,
+    "avg_monthly_guest_nights": 41844.6,
+    "guest_nights_per_1k_pop": 148.88,
+    "tourism_seasonality_index": 0.8521,
+    "bed_occupancy_pct": 31.34
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 5,
+    "avg_monthly_guest_nights": 46838.0,
+    "guest_nights_per_1k_pop": 166.65,
+    "tourism_seasonality_index": 0.9537,
+    "bed_occupancy_pct": 32.94
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 6,
+    "avg_monthly_guest_nights": 46522.0,
+    "guest_nights_per_1k_pop": 165.53,
+    "tourism_seasonality_index": 0.9473,
+    "bed_occupancy_pct": 33.82
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 7,
+    "avg_monthly_guest_nights": 62176.4,
+    "guest_nights_per_1k_pop": 221.23,
+    "tourism_seasonality_index": 1.2661,
+    "bed_occupancy_pct": 43.66
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 8,
+    "avg_monthly_guest_nights": 61656.8,
+    "guest_nights_per_1k_pop": 219.38,
+    "tourism_seasonality_index": 1.2555,
+    "bed_occupancy_pct": 41.94
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 9,
+    "avg_monthly_guest_nights": 53777.2,
+    "guest_nights_per_1k_pop": 191.34,
+    "tourism_seasonality_index": 1.095,
+    "bed_occupancy_pct": 37.66
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 10,
+    "avg_monthly_guest_nights": 57718.6,
+    "guest_nights_per_1k_pop": 205.36,
+    "tourism_seasonality_index": 1.1753,
+    "bed_occupancy_pct": 39.46
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 11,
+    "avg_monthly_guest_nights": 53146.0,
+    "guest_nights_per_1k_pop": 189.09,
+    "tourism_seasonality_index": 1.0822,
+    "bed_occupancy_pct": 37.72
+  },
+  {
+    "county_code": "19",
+    "county_name": "Västmanland",
+    "month": 12,
+    "avg_monthly_guest_nights": 42125.6,
+    "guest_nights_per_1k_pop": 149.88,
+    "tourism_seasonality_index": 0.8578,
+    "bed_occupancy_pct": 30.78
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 1,
+    "avg_monthly_guest_nights": 296439.4,
+    "guest_nights_per_1k_pop": 1037.66,
+    "tourism_seasonality_index": 1.4512,
+    "bed_occupancy_pct": 37.52
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 2,
+    "avg_monthly_guest_nights": 356136.0,
+    "guest_nights_per_1k_pop": 1246.62,
+    "tourism_seasonality_index": 1.7435,
+    "bed_occupancy_pct": 47.82
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 3,
+    "avg_monthly_guest_nights": 328730.0,
+    "guest_nights_per_1k_pop": 1150.69,
+    "tourism_seasonality_index": 1.6093,
+    "bed_occupancy_pct": 40.36
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 4,
+    "avg_monthly_guest_nights": 155587.0,
+    "guest_nights_per_1k_pop": 544.62,
+    "tourism_seasonality_index": 0.7617,
+    "bed_occupancy_pct": 20.98
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 5,
+    "avg_monthly_guest_nights": 84144.4,
+    "guest_nights_per_1k_pop": 294.54,
+    "tourism_seasonality_index": 0.4119,
+    "bed_occupancy_pct": 12.98
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 6,
+    "avg_monthly_guest_nights": 143969.4,
+    "guest_nights_per_1k_pop": 503.95,
+    "tourism_seasonality_index": 0.7048,
+    "bed_occupancy_pct": 20.7
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 7,
+    "avg_monthly_guest_nights": 322323.6,
+    "guest_nights_per_1k_pop": 1128.26,
+    "tourism_seasonality_index": 1.5779,
+    "bed_occupancy_pct": 43.58
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 8,
+    "avg_monthly_guest_nights": 221064.4,
+    "guest_nights_per_1k_pop": 773.82,
+    "tourism_seasonality_index": 1.0822,
+    "bed_occupancy_pct": 29.36
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 9,
+    "avg_monthly_guest_nights": 126013.4,
+    "guest_nights_per_1k_pop": 441.1,
+    "tourism_seasonality_index": 0.6169,
+    "bed_occupancy_pct": 18.44
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 10,
+    "avg_monthly_guest_nights": 105983.0,
+    "guest_nights_per_1k_pop": 370.98,
+    "tourism_seasonality_index": 0.5188,
+    "bed_occupancy_pct": 15.72
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 11,
+    "avg_monthly_guest_nights": 100504.2,
+    "guest_nights_per_1k_pop": 351.81,
+    "tourism_seasonality_index": 0.492,
+    "bed_occupancy_pct": 15.02
+  },
+  {
+    "county_code": "20",
+    "county_name": "Dalarna",
+    "month": 12,
+    "avg_monthly_guest_nights": 210347.0,
+    "guest_nights_per_1k_pop": 736.3,
+    "tourism_seasonality_index": 1.0297,
+    "bed_occupancy_pct": 27.9
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 1,
+    "avg_monthly_guest_nights": 53546.2,
+    "guest_nights_per_1k_pop": 189.61,
+    "tourism_seasonality_index": 0.8705,
+    "bed_occupancy_pct": 28.0
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 2,
+    "avg_monthly_guest_nights": 63496.2,
+    "guest_nights_per_1k_pop": 224.85,
+    "tourism_seasonality_index": 1.0322,
+    "bed_occupancy_pct": 35.86
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 3,
+    "avg_monthly_guest_nights": 56806.0,
+    "guest_nights_per_1k_pop": 201.16,
+    "tourism_seasonality_index": 0.9235,
+    "bed_occupancy_pct": 29.26
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 4,
+    "avg_monthly_guest_nights": 39666.2,
+    "guest_nights_per_1k_pop": 140.46,
+    "tourism_seasonality_index": 0.6448,
+    "bed_occupancy_pct": 21.26
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 5,
+    "avg_monthly_guest_nights": 48084.6,
+    "guest_nights_per_1k_pop": 170.27,
+    "tourism_seasonality_index": 0.7817,
+    "bed_occupancy_pct": 23.96
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 6,
+    "avg_monthly_guest_nights": 56059.4,
+    "guest_nights_per_1k_pop": 198.51,
+    "tourism_seasonality_index": 0.9113,
+    "bed_occupancy_pct": 29.54
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 7,
+    "avg_monthly_guest_nights": 106235.8,
+    "guest_nights_per_1k_pop": 376.19,
+    "tourism_seasonality_index": 1.727,
+    "bed_occupancy_pct": 53.56
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 8,
+    "avg_monthly_guest_nights": 79452.8,
+    "guest_nights_per_1k_pop": 281.35,
+    "tourism_seasonality_index": 1.2916,
+    "bed_occupancy_pct": 39.62
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 9,
+    "avg_monthly_guest_nights": 64646.2,
+    "guest_nights_per_1k_pop": 228.92,
+    "tourism_seasonality_index": 1.0509,
+    "bed_occupancy_pct": 32.92
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 10,
+    "avg_monthly_guest_nights": 66454.8,
+    "guest_nights_per_1k_pop": 235.32,
+    "tourism_seasonality_index": 1.0803,
+    "bed_occupancy_pct": 33.62
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 11,
+    "avg_monthly_guest_nights": 55672.8,
+    "guest_nights_per_1k_pop": 197.14,
+    "tourism_seasonality_index": 0.905,
+    "bed_occupancy_pct": 29.78
+  },
+  {
+    "county_code": "21",
+    "county_name": "Gävleborg",
+    "month": 12,
+    "avg_monthly_guest_nights": 48056.2,
+    "guest_nights_per_1k_pop": 170.17,
+    "tourism_seasonality_index": 0.7812,
+    "bed_occupancy_pct": 25.52
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 1,
+    "avg_monthly_guest_nights": 51519.2,
+    "guest_nights_per_1k_pop": 214.78,
+    "tourism_seasonality_index": 0.7372,
+    "bed_occupancy_pct": 26.5
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 2,
+    "avg_monthly_guest_nights": 58953.4,
+    "guest_nights_per_1k_pop": 245.78,
+    "tourism_seasonality_index": 0.8436,
+    "bed_occupancy_pct": 32.7
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 3,
+    "avg_monthly_guest_nights": 57105.6,
+    "guest_nights_per_1k_pop": 238.07,
+    "tourism_seasonality_index": 0.8171,
+    "bed_occupancy_pct": 28.7
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 4,
+    "avg_monthly_guest_nights": 48166.6,
+    "guest_nights_per_1k_pop": 200.81,
+    "tourism_seasonality_index": 0.6892,
+    "bed_occupancy_pct": 24.92
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 5,
+    "avg_monthly_guest_nights": 57115.0,
+    "guest_nights_per_1k_pop": 238.11,
+    "tourism_seasonality_index": 0.8173,
+    "bed_occupancy_pct": 26.78
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 6,
+    "avg_monthly_guest_nights": 67403.8,
+    "guest_nights_per_1k_pop": 281.01,
+    "tourism_seasonality_index": 0.9645,
+    "bed_occupancy_pct": 30.7
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 7,
+    "avg_monthly_guest_nights": 130708.6,
+    "guest_nights_per_1k_pop": 544.93,
+    "tourism_seasonality_index": 1.8703,
+    "bed_occupancy_pct": 57.08
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 8,
+    "avg_monthly_guest_nights": 96785.8,
+    "guest_nights_per_1k_pop": 403.5,
+    "tourism_seasonality_index": 1.3849,
+    "bed_occupancy_pct": 41.82
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 9,
+    "avg_monthly_guest_nights": 74780.2,
+    "guest_nights_per_1k_pop": 311.76,
+    "tourism_seasonality_index": 1.07,
+    "bed_occupancy_pct": 34.54
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 10,
+    "avg_monthly_guest_nights": 78527.0,
+    "guest_nights_per_1k_pop": 327.38,
+    "tourism_seasonality_index": 1.1237,
+    "bed_occupancy_pct": 36.58
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 11,
+    "avg_monthly_guest_nights": 64177.2,
+    "guest_nights_per_1k_pop": 267.56,
+    "tourism_seasonality_index": 0.9183,
+    "bed_occupancy_pct": 31.68
+  },
+  {
+    "county_code": "22",
+    "county_name": "Västernorrland",
+    "month": 12,
+    "avg_monthly_guest_nights": 53385.0,
+    "guest_nights_per_1k_pop": 222.56,
+    "tourism_seasonality_index": 0.7639,
+    "bed_occupancy_pct": 26.74
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 1,
+    "avg_monthly_guest_nights": 145368.4,
+    "guest_nights_per_1k_pop": 1096.35,
+    "tourism_seasonality_index": 1.2704,
+    "bed_occupancy_pct": 32.9
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 2,
+    "avg_monthly_guest_nights": 196471.0,
+    "guest_nights_per_1k_pop": 1481.76,
+    "tourism_seasonality_index": 1.7169,
+    "bed_occupancy_pct": 46.06
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 3,
+    "avg_monthly_guest_nights": 192123.8,
+    "guest_nights_per_1k_pop": 1448.97,
+    "tourism_seasonality_index": 1.6789,
+    "bed_occupancy_pct": 39.92
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 4,
+    "avg_monthly_guest_nights": 117075.6,
+    "guest_nights_per_1k_pop": 882.97,
+    "tourism_seasonality_index": 1.0231,
+    "bed_occupancy_pct": 28.46
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 5,
+    "avg_monthly_guest_nights": 36705.0,
+    "guest_nights_per_1k_pop": 276.82,
+    "tourism_seasonality_index": 0.3208,
+    "bed_occupancy_pct": 13.72
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 6,
+    "avg_monthly_guest_nights": 62112.8,
+    "guest_nights_per_1k_pop": 468.45,
+    "tourism_seasonality_index": 0.5428,
+    "bed_occupancy_pct": 21.44
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 7,
+    "avg_monthly_guest_nights": 166938.6,
+    "guest_nights_per_1k_pop": 1259.03,
+    "tourism_seasonality_index": 1.4589,
+    "bed_occupancy_pct": 44.28
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 8,
+    "avg_monthly_guest_nights": 123656.0,
+    "guest_nights_per_1k_pop": 932.6,
+    "tourism_seasonality_index": 1.0806,
+    "bed_occupancy_pct": 32.2
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 9,
+    "avg_monthly_guest_nights": 85827.6,
+    "guest_nights_per_1k_pop": 647.3,
+    "tourism_seasonality_index": 0.75,
+    "bed_occupancy_pct": 25.06
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 10,
+    "avg_monthly_guest_nights": 63594.2,
+    "guest_nights_per_1k_pop": 479.62,
+    "tourism_seasonality_index": 0.5557,
+    "bed_occupancy_pct": 20.0
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 11,
+    "avg_monthly_guest_nights": 62329.0,
+    "guest_nights_per_1k_pop": 470.08,
+    "tourism_seasonality_index": 0.5447,
+    "bed_occupancy_pct": 18.8
+  },
+  {
+    "county_code": "23",
+    "county_name": "Jämtland",
+    "month": 12,
+    "avg_monthly_guest_nights": 120976.0,
+    "guest_nights_per_1k_pop": 912.39,
+    "tourism_seasonality_index": 1.0572,
+    "bed_occupancy_pct": 30.56
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 1,
+    "avg_monthly_guest_nights": 69331.0,
+    "guest_nights_per_1k_pop": 248.91,
+    "tourism_seasonality_index": 0.8032,
+    "bed_occupancy_pct": 25.92
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 2,
+    "avg_monthly_guest_nights": 84734.4,
+    "guest_nights_per_1k_pop": 304.21,
+    "tourism_seasonality_index": 0.9817,
+    "bed_occupancy_pct": 33.64
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 3,
+    "avg_monthly_guest_nights": 86703.8,
+    "guest_nights_per_1k_pop": 311.28,
+    "tourism_seasonality_index": 1.0045,
+    "bed_occupancy_pct": 30.9
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 4,
+    "avg_monthly_guest_nights": 71163.6,
+    "guest_nights_per_1k_pop": 255.49,
+    "tourism_seasonality_index": 0.8244,
+    "bed_occupancy_pct": 26.52
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 5,
+    "avg_monthly_guest_nights": 65444.8,
+    "guest_nights_per_1k_pop": 234.95,
+    "tourism_seasonality_index": 0.7582,
+    "bed_occupancy_pct": 25.82
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 6,
+    "avg_monthly_guest_nights": 80546.2,
+    "guest_nights_per_1k_pop": 289.17,
+    "tourism_seasonality_index": 0.9331,
+    "bed_occupancy_pct": 31.08
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 7,
+    "avg_monthly_guest_nights": 135088.8,
+    "guest_nights_per_1k_pop": 484.98,
+    "tourism_seasonality_index": 1.565,
+    "bed_occupancy_pct": 49.66
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 8,
+    "avg_monthly_guest_nights": 111180.6,
+    "guest_nights_per_1k_pop": 399.15,
+    "tourism_seasonality_index": 1.2881,
+    "bed_occupancy_pct": 40.36
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 9,
+    "avg_monthly_guest_nights": 90224.2,
+    "guest_nights_per_1k_pop": 323.91,
+    "tourism_seasonality_index": 1.0453,
+    "bed_occupancy_pct": 34.2
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 10,
+    "avg_monthly_guest_nights": 93070.6,
+    "guest_nights_per_1k_pop": 334.13,
+    "tourism_seasonality_index": 1.0782,
+    "bed_occupancy_pct": 35.88
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 11,
+    "avg_monthly_guest_nights": 80334.8,
+    "guest_nights_per_1k_pop": 288.41,
+    "tourism_seasonality_index": 0.9307,
+    "bed_occupancy_pct": 31.44
+  },
+  {
+    "county_code": "24",
+    "county_name": "Västerbotten",
+    "month": 12,
+    "avg_monthly_guest_nights": 67975.0,
+    "guest_nights_per_1k_pop": 244.04,
+    "tourism_seasonality_index": 0.7875,
+    "bed_occupancy_pct": 25.62
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 1,
+    "avg_monthly_guest_nights": 116005.0,
+    "guest_nights_per_1k_pop": 464.88,
+    "tourism_seasonality_index": 0.8854,
+    "bed_occupancy_pct": 25.46
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 2,
+    "avg_monthly_guest_nights": 151639.0,
+    "guest_nights_per_1k_pop": 607.68,
+    "tourism_seasonality_index": 1.1574,
+    "bed_occupancy_pct": 35.4
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 3,
+    "avg_monthly_guest_nights": 153460.4,
+    "guest_nights_per_1k_pop": 614.98,
+    "tourism_seasonality_index": 1.1713,
+    "bed_occupancy_pct": 30.28
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 4,
+    "avg_monthly_guest_nights": 115521.0,
+    "guest_nights_per_1k_pop": 462.94,
+    "tourism_seasonality_index": 0.8817,
+    "bed_occupancy_pct": 24.48
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 5,
+    "avg_monthly_guest_nights": 90776.6,
+    "guest_nights_per_1k_pop": 363.78,
+    "tourism_seasonality_index": 0.6928,
+    "bed_occupancy_pct": 21.72
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 6,
+    "avg_monthly_guest_nights": 118224.4,
+    "guest_nights_per_1k_pop": 473.78,
+    "tourism_seasonality_index": 0.9023,
+    "bed_occupancy_pct": 26.92
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 7,
+    "avg_monthly_guest_nights": 220130.4,
+    "guest_nights_per_1k_pop": 882.16,
+    "tourism_seasonality_index": 1.6801,
+    "bed_occupancy_pct": 44.64
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 8,
+    "avg_monthly_guest_nights": 172788.4,
+    "guest_nights_per_1k_pop": 692.44,
+    "tourism_seasonality_index": 1.3188,
+    "bed_occupancy_pct": 34.68
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 9,
+    "avg_monthly_guest_nights": 121634.6,
+    "guest_nights_per_1k_pop": 487.44,
+    "tourism_seasonality_index": 0.9284,
+    "bed_occupancy_pct": 27.42
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 10,
+    "avg_monthly_guest_nights": 101444.4,
+    "guest_nights_per_1k_pop": 406.53,
+    "tourism_seasonality_index": 0.7743,
+    "bed_occupancy_pct": 24.56
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 11,
+    "avg_monthly_guest_nights": 97235.0,
+    "guest_nights_per_1k_pop": 389.66,
+    "tourism_seasonality_index": 0.7421,
+    "bed_occupancy_pct": 23.74
+  },
+  {
+    "county_code": "25",
+    "county_name": "Norrbotten",
+    "month": 12,
+    "avg_monthly_guest_nights": 113395.4,
+    "guest_nights_per_1k_pop": 454.43,
+    "tourism_seasonality_index": 0.8655,
+    "bed_occupancy_pct": 24.58
+  }
+]

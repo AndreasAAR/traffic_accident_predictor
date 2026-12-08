@@ -89,6 +89,8 @@ SELECT
     v.hist_truck_crash_share,
     v.hist_vru_crash_share,
     v.hist_severe_iss9_share,
+    v.state_road_heavy_truck_share,
+    v.territorial_vs_registered_vkt_ratio,
     w.avg_temperature_c,
     w.min_temperature_c,
     w.max_temperature_c,
