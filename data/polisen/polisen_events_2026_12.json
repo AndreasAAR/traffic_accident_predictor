@@ -336,6 +336,138 @@
     }
   },
   {
+    "id": 662471,
+    "datetime": "2026-12-08 22:58:29 +01:00",
+    "name": "8 december 23.00, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 23:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-23.00-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662470,
+    "datetime": "2026-12-08 22:58:23 +01:00",
+    "name": "8 december 23.00, Övrigt, Hallands län",
+    "summary": "Efter klockan 23:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-23.00-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 662469,
+    "datetime": "2026-12-08 21:42:16 +01:00",
+    "name": "8 december 19.47, Rattfylleri, Järfälla",
+    "summary": "En bilist har fått motorstopp på Veddestabron i Barkarby – och föraren upplevs som onykter.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-19.47-rattfylleri-jarfalla/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 662466,
+    "datetime": "2026-12-08 21:37:35 +01:00",
+    "name": "8 december 21.37, Försvunnen person, Borås",
+    "summary": "Polisen söker efter en försvunnen man i Borås.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-21.37-forsvunnen-person-boras/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662465,
+    "datetime": "2026-12-08 20:57:18 +01:00",
+    "name": "8 december 17.58, Rattfylleri, Gotlands län",
+    "summary": "Polisen kontrollerar en bilist i Ljugarn.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-17.58-rattfylleri-gotlands-lan/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Gotlands län",
+      "gps": "57.468412,18.486745"
+    }
+  },
+  {
+    "id": 662464,
+    "datetime": "2026-12-08 20:56:05 +01:00",
+    "name": "8 december 20.55, Misshandel, grov, Örebro",
+    "summary": "Man gripen misstänkt för grov misshandel.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-20.55-misshandel-grov-orebro/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 662463,
+    "datetime": "2026-12-08 20:22:47 +01:00",
+    "name": "8 december 20.20, Trafikbrott, Sunne",
+    "summary": "Polis har upprättat anmälan gällande vårdslöshet i trafik.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-20.20-trafikbrott-sunne/",
+    "type": "Trafikbrott",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 662462,
+    "datetime": "2026-12-08 20:01:49 +01:00",
+    "name": "8 december 18.37, Trafikolycka, Kramfors",
+    "summary": "Singelolycka på E4 Skullersta, Kramfors.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-18.37-trafikolycka-kramfors/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 662461,
+    "datetime": "2026-12-08 19:34:49 +01:00",
+    "name": "8 december 13.23, Motorfordon, stöld, Åre",
+    "summary": "Misstanke om häleri och tillgrepp av fortskaffningsmedel.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-13.23-motorfordon-stold-are/",
+    "type": "Motorfordon, stöld",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 662460,
+    "datetime": "2026-12-08 18:54:27 +01:00",
+    "name": "8 december 18.27, Trafikkontroll, Jämtlands län",
+    "summary": "Resultat av polisens arbete i trafiken.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-18.27-trafikkontroll-jamtlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 662459,
+    "datetime": "2026-12-08 18:39:41 +01:00",
+    "name": "8 december 18.40, Rattfylleri, Grums",
+    "summary": "Misstänkt drograttfyllerist stoppad på E 45.",
+    "url": "/aktuellt/handelser/2026/december/8/8-december-18.40-rattfylleri-grums/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
     "id": 662458,
     "datetime": "2026-12-08 18:27:54 +01:00",
     "name": "8 december 18.27, Trafikolycka, vilt, Västerbottens län",
