@@ -288,6 +288,390 @@
     }
   },
   {
+    "id": 662945,
+    "datetime": "2026-12-12 21:55:53 +01:00",
+    "name": "12 december 21.24, Polisinsats/kommendering, Stockholm",
+    "summary": "Polisen har gripit den man som under onsdagen den 9 december knuffade ned en annan man på tågspåret på T-centralen.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-21.24-polisinsatskommendering-stockholm/",
+    "type": "Polisinsats/kommendering",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 662944,
+    "datetime": "2026-12-12 21:45:22 +01:00",
+    "name": "12 december 21.45, Övrigt, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av befäl på ledningscentralen i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-21.45-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 662943,
+    "datetime": "2026-12-12 21:45:11 +01:00",
+    "name": "12 december 21.45, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av befäl på ledningscentralen i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-21.45-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662942,
+    "datetime": "2026-12-12 21:30:21 +01:00",
+    "name": "12 december 19.42, Ofredande/förargelse, Stenungsund",
+    "summary": "Personal på en krog i centrala Stenungsund kontaktar polisen om två stökiga och berusade gäster, båda män.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-19.42-ofredandeforargelse-stenungsund/",
+    "type": "Ofredande/förargelse",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662941,
+    "datetime": "2026-12-12 19:46:48 +01:00",
+    "name": "12 december 19.04, Mord/dråp, försök, Gävle",
+    "summary": "Person anträffad skadad efter larm om smällar.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-19.04-morddrap-forsok-gavle/",
+    "type": "Mord/dråp, försök",
+    "location": {
+      "name": "Gävleborgs län",
+      "gps": "61.301199,16.153421"
+    }
+  },
+  {
+    "id": 662940,
+    "datetime": "2026-12-12 19:35:30 +01:00",
+    "name": "12 december 18.27, Rån, försök, Borås",
+    "summary": "En man i 30-årsåldern kontaktar polisen och uppger att han blivit utsatt för ett rånförsök strax efter klockan 18.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-18.27-ran-forsok-boras/",
+    "type": "Rån, försök",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662939,
+    "datetime": "2026-12-12 19:29:20 +01:00",
+    "name": "12 december 18.46, Brand, Varberg",
+    "summary": "Polis och andra blåljusresurser skickas till Södergatan efter larm om brand i ett flerfamiljshus.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-18.46-brand-varberg/",
+    "type": "Brand",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 662936,
+    "datetime": "2026-12-12 18:43:57 +01:00",
+    "name": "12 december 18.11, Trafikolycka, Stenungsund",
+    "summary": "Olycka i Doteröd industriområde. Enligt initiala uppgifter rör det sig om en sidokollision. Tre bilar inblandade.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-18.11-trafikolycka-stenungsund/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662935,
+    "datetime": "2026-12-12 18:10:29 +01:00",
+    "name": "12 december 16.21, Försvunnen person, Hässleholm",
+    "summary": "Försvunnen man, Tyringe.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-16.21-forsvunnen-person-hassleholm/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662934,
+    "datetime": "2026-12-12 17:38:41 +01:00",
+    "name": "12 december 16.04, Misshandel, Göteborg",
+    "summary": "Polisen larmas om slagsmål mellan två män ombord på en buss i Hammarkullen, på väg mot Kungälv.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-16.04-misshandel-goteborg/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 662933,
+    "datetime": "2026-12-12 16:28:56 +01:00",
+    "name": "12 december 16.21, Larm Överfall, Stockholm",
+    "summary": "Personalen i en livsmedelsbutik i Midsommarkransen har utlöst överfallslarm.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-16.21-larm-overfall-stockholm/",
+    "type": "Larm Överfall",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 662932,
+    "datetime": "2026-12-12 15:51:28 +01:00",
+    "name": "12 december 15.13, Trafikolycka, Haninge",
+    "summary": "Tre personbilar har kolliderat med varandra på Gudöbroleden.  Vägarna är mycket hala och bilisterna har inte tagit ut korrekta avstånd",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-15.13-trafikolycka-haninge/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 662931,
+    "datetime": "2026-12-12 15:38:40 +01:00",
+    "name": "12 december 15.31, Trafikolycka, Ystad",
+    "summary": "Personbil i olycka, Rynge.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-15.31-trafikolycka-ystad/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662930,
+    "datetime": "2026-12-12 14:55:54 +01:00",
+    "name": "12 december 12.30, Rattfylleri, Östersund",
+    "summary": "Misstänkt drograttfylleri i Östersund.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-12.30-rattfylleri-ostersund/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 662929,
+    "datetime": "2026-12-12 14:39:43 +01:00",
+    "name": "12 december 14.30, Trafikolycka, Umeå",
+    "summary": "Trafikolycka på E4 mellan Täfteå och Sävar.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-14.30-trafikolycka-umea/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 662928,
+    "datetime": "2026-12-12 14:36:17 +01:00",
+    "name": "12 december 13.45, Rattfylleri, Nora",
+    "summary": "En bilist är misstänkt för brott i Fingerboda",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-13.45-rattfylleri-nora/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 662927,
+    "datetime": "2026-12-12 14:28:17 +01:00",
+    "name": "12 december 14.17, Trafikolycka, Ånge",
+    "summary": "Trafikolycka E14 Fränsta.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-14.17-trafikolycka-ange/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 662926,
+    "datetime": "2026-12-12 14:13:45 +01:00",
+    "name": "12 december 12.42, Hets mot folkgrupp, Avesta",
+    "summary": "Någon har skrivit texter på en ruta till en restaurang i centrum",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-12.42-hets-mot-folkgrupp-avesta/",
+    "type": "Hets mot folkgrupp",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 662925,
+    "datetime": "2026-12-12 13:56:37 +01:00",
+    "name": "12 december 12.28, Olaga hot, Säter",
+    "summary": "En man har varit otrevlig i en butik i Ovangårdarna",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-12.28-olaga-hot-sater/",
+    "type": "Olaga hot",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 662924,
+    "datetime": "2026-12-12 13:51:36 +01:00",
+    "name": "12 december 13.01, Brand, Kil",
+    "summary": "Det har varit rökutveckling i en lägenhet i centrum",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-13.01-brand-kil/",
+    "type": "Brand",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 662923,
+    "datetime": "2026-12-12 13:43:15 +01:00",
+    "name": "12 december 13.24, Trafikolycka, personskada, Svedala",
+    "summary": "Påkörd person, Norra Tvärgatan.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-13.24-trafikolycka-personskada-svedala/",
+    "type": "Trafikolycka, personskada",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662922,
+    "datetime": "2026-12-12 13:19:10 +01:00",
+    "name": "12 december 12.37, Trafikhinder, Örnsköldsvik",
+    "summary": "Trafikhinder på E4 Själevad.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-12.37-trafikhinder-ornskoldsvik/",
+    "type": "Trafikhinder",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 662921,
+    "datetime": "2026-12-12 13:12:47 +01:00",
+    "name": "12 december 13.12, Trafikkontroll, Jämtlands län",
+    "summary": "Resultat av polisens arbete i trafiken.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-13.12-trafikkontroll-jamtlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 662920,
+    "datetime": "2026-12-12 13:08:06 +01:00",
+    "name": "12 december 12.58, Brand, Mönsterås",
+    "summary": "Brandlarm i ett flerfamiljshus.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-12.58-brand-monsteras/",
+    "type": "Brand",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 662919,
+    "datetime": "2026-12-12 12:13:58 +01:00",
+    "name": "12 december 11.37, Brand, Hallsberg",
+    "summary": "Det brinner i en lokal i Stocksätter",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-11.37-brand-hallsberg/",
+    "type": "Brand",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 662918,
+    "datetime": "2026-12-12 12:04:38 +01:00",
+    "name": "12 december 10.26, Rattfylleri, Kiruna",
+    "summary": "Man misstänks för rattfylleri och grov olovlig körning.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-10.26-rattfylleri-kiruna/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 662917,
+    "datetime": "2026-12-12 11:45:29 +01:00",
+    "name": "12 december 11.45, Trafikkontroll, Västernorrlands län",
+    "summary": "Resultat av polisens arbete i trafiken.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-11.45-trafikkontroll-vasternorrlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 662916,
+    "datetime": "2026-12-12 11:39:35 +01:00",
+    "name": "12 december 11.14, Trafikolycka, Skellefteå",
+    "summary": "Trafikolycka på Östra leden/Torsgatan, Morön.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-11.14-trafikolycka-skelleftea/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 662915,
+    "datetime": "2026-12-12 11:26:07 +01:00",
+    "name": "12 december 10.46, Brand, Nacka",
+    "summary": "En brand bryter ut i en butik i en galleria i Saltsjöbaden, Nacka kommun.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-10.46-brand-nacka/",
+    "type": "Brand",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 662914,
+    "datetime": "2026-12-12 11:19:30 +01:00",
+    "name": "12 december 08.06, Brand, Jokkmokk",
+    "summary": "Larm om rök ur villa i Jokkmokk.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-08.06-brand-jokkmokk/",
+    "type": "Brand",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 662913,
+    "datetime": "2026-12-12 10:25:02 +01:00",
+    "name": "12 december 10.24, Trafikkontroll, Västerbottens län",
+    "summary": "Resultat av polisens arbete i trafiken.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-10.24-trafikkontroll-vasterbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 662912,
+    "datetime": "2026-12-12 10:11:45 +01:00",
+    "name": "12 december 10.11, Trafikkontroll, Norrbottens län",
+    "summary": "Resultat av polisens arbete i trafiken.",
+    "url": "/aktuellt/handelser/2026/december/12/12-december-10.11-trafikkontroll-norrbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
     "id": 662806,
     "datetime": "2026-12-11 9:57:25 +01:00",
     "name": "11 december 09.45, Trafikolycka, Malmö",
