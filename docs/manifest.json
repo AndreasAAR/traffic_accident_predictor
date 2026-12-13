@@ -28,8 +28,8 @@
   "metrics": {
     "model_family": "LightGBM Poisson Regressor",
     "evaluation_metric": "Walk-Forward Poisson Deviance",
-    "test_deviance": 1.1714,
-    "rmse": 1.0573,
+    "test_deviance": 1.1688,
+    "rmse": 1.056,
     "counties_covered": 21,
     "forecast_horizon_days": 11,
     "evaluated_days": 14,
@@ -39,7 +39,7 @@
     "synthetic_data": false
   },
   "forecast_metadata": {
-    "generated_at": "2026-12-13T20:08:16.214878",
+    "generated_at": "2026-12-13T20:12:03.946629",
     "dates_available": [
       "2026-12-13 00:00:00",
       "2026-12-14 00:00:00",
@@ -95,10 +95,10 @@
         "county_count": 21
       },
       "2026-12-18 00:00:00": {
-        "total_predicted_incidents": 18.57,
-        "total_expected_blockages": 3.38,
+        "total_predicted_incidents": 18.5,
+        "total_expected_blockages": 3.37,
         "severe_counties": 2,
-        "high_counties": 4,
+        "high_counties": 3,
         "halka_alerts": 2,
         "county_count": 21
       },
