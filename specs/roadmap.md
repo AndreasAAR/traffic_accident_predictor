@@ -73,6 +73,24 @@
 - [x] **Driver-Decomposed Scoring & UI Reframe:**
   - Upgrade `models/inference.py` and `visualization/export_static_map.py` to present **Total Relative Risk vs. County Normal** decomposed into **Calendar/Daylight/Wildlife vs. Weather** contributions (preserving county-normalized scales so large counties do not dominate).
   - Add an observed **Vehicle-Type & Severity Breakdown** view (`heavy_truck` blockage rate, vulnerable-road-user injury rate) from `stg_polisen_articles`.
-- [ ] **Automated Daily Showcase Deployment:** Add a GitHub Actions workflow to rebuild `dbt` → inference → `docs/index.html` and keep GitHub Pages updated automatically.
+- [x] **Automated Daily Showcase Deployment:** Add a GitHub Actions workflow (`daily_pipeline.yml`) to rebuild `dbt` → inference → `docs/index.html` and keep GitHub Pages updated automatically.
 - [ ] **Multi-Segment Predictive Sub-Models (60–90+ Day Gate):** Once continuous Polisen ingestion passes ~60–90 days, train dedicated Poisson sub-models for **Passenger Cars**, **Heavy Freight (`heavy_truck`/`bus`)**, and **Vulnerable Road Users (`bicycle_scooter`/`pedestrian`/`motorcycle_moped`)**.
-- [ ] *(Optional Phase 7.5)* **Trafikverket Open API Integration:** Evaluate live roadworks (*vägarbete*) and traffic flow/situation feeds as a real-time non-weather operational feature once core zero-API pillars are validated.
+- [x] **Trafikverket Open API Integration:** Archive compact 21-county RWIS asphalt/grip (`WeatherMeasurepoint`), `RoadCondition`, and `Situation` (`Vägarbete`) snapshots every 3h via `smhi_forecast_fetcher.yml`, with 35-day auto-gating in `models/feature_store.py` (ADR-016 / ADR-017).
+
+## Phase 8: 14-Evening Portfolio Excellence Sprint
+Full step-by-step details live in [`specs/portfolio_14_evenings.md`](./portfolio_14_evenings.md).
+
+- [x] **Evening 1:** Fix `daily_pipeline.yml`, add `ci.yml` (`dbt` + `pytest`), and add live badges to `README.md`.
+- [ ] **Evening 2:** Overhaul `README.md` with relative GitHub links, hero live demo/preview, Mermaid architecture diagram, and engineering lessons.
+- [ ] **Evening 3:** Pin root `requirements.txt` / `pyproject.toml` and wire unified `scripts/run_daily_pipeline.py` CLI entry point.
+- [ ] **Evening 4:** Multi-model walk-forward benchmark (Naive VKT vs. Poisson GLM vs. LightGBM) and `10–90%` interval calibration check.
+- [ ] **Evening 5:** Compute per-county local SHAP explanations at inference time.
+- [ ] **Evening 6:** Implement working `mlops/health_monitor.py` (feature drift, 7-source freshness, `dbt test` contract status).
+- [ ] **Evening 7:** Measure forecast skill decay by lead time ($T+1$ vs. $T+3$ vs. $T+7$) and validate SMHI ice alerts against Trafikverket RWIS.
+- [ ] **Evening 8:** Upgrade map popup to a Pokédex-style county detail drawer with 10-day sparkline and local SHAP drivers.
+- [ ] **Evening 9:** Add interactive Weather-Only Lift vs. Total Load toggle on the choropleth map.
+- [ ] **Evening 10:** Add compact System Telemetry & Data Lineage modal in the UI.
+- [ ] **Evening 11:** Audit mobile, iframe `?embed=1`, dark-mode contrast, and tooltip polish.
+- [ ] **Evening 12:** Scrape Trafikverket `2+1` vs. undivided rural road shares + refresh Polisen articles scraped `< 6h` after dispatch.
+- [ ] **Evening 13:** Run 30-day & 35-day winter evaluation audit, prune low-signal features, and validate RWIS/*väglag* activation.
+- [ ] **Evening 14:** Publish technical case study *"How I Built a \$0 Automated Swedish Traffic Incident Lakehouse"* on `MyWebpage`.

@@ -1,5 +1,11 @@
 # Swedish Regional Traffic Incident Predictor
 
+[![CI Test Suite](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/ci.yml)
+[![Daily Pipeline](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/daily_pipeline.yml/badge.svg)](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/daily_pipeline.yml)
+[![Polisen Fetcher](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/polisen_fetcher.yml/badge.svg)](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/polisen_fetcher.yml)
+[![SMHI & Trafikverket Fetcher](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/smhi_forecast_fetcher.yml/badge.svg)](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/smhi_forecast_fetcher.yml)
+[![Live Showcase](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563eb?logo=leaflet)](https://andreasaar.github.io/traffic_accident_predictor/docs/)
+
 ## Project State
 **Status:** In Development (WIP — Pivoting to All-Cause Traffic Incident Prediction; see [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md) ADR-013)
 This project is an end-to-end analytical data lakehouse predicting **all-cause regional traffic incident risk** across Sweden's 21 counties up to 10 days ahead. Rather than modeling weather in isolation, risk is decomposed across four pillars:

@@ -1,0 +1,44 @@
+name: CI Test Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-duckdb duckdb lightgbm scikit-learn scipy pandas pyarrow joblib requests pydantic statsmodels openpyxl pytest
+
+      - name: Ensure deterministic Swedish calendar seed exists
+        run: |
+          if [ ! -f data/calendar/swedish_calendar_county.parquet ]; then
+            python scripts/build_swedish_calendar_seed.py
+          fi
+
+      - name: Run dbt seed, models, and data tests
+        run: |
+          cd dbt_project
+          dbt seed --profiles-dir .
+          dbt run --profiles-dir .
+          dbt test --profiles-dir .
+
+      - name: Run Python test suite
+        run: |
+          python -m pytest tests -q

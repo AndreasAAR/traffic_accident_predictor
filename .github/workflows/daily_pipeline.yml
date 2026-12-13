@@ -30,15 +30,17 @@ jobs:
       - name: Install pipeline dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install dbt-duckdb duckdb lightgbm scikit-learn scipy pandas pyarrow joblib requests pydantic statsmodels
+          pip install dbt-duckdb duckdb lightgbm scikit-learn scipy pandas pyarrow joblib requests pydantic statsmodels openpyxl
 
       - name: Sync latest branch changes before running pipeline
         run: |
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
 
-      - name: Refresh deterministic Swedish calendar seed
+      - name: Ensure deterministic Swedish calendar seed exists
         run: |
-          python scripts/build_swedish_calendar_seed.py
+          if [ ! -f data/calendar/swedish_calendar_county.parquet ]; then
+            python scripts/build_swedish_calendar_seed.py
+          fi
 
       - name: Run dbt seed and models
         run: |
@@ -67,6 +69,6 @@ jobs:
             echo "No model, prediction, or UI changes to commit."
           else
             git commit -m "chore(pipeline): daily forecast, model retrain, and UI refresh [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

@@ -233,6 +233,18 @@ This document tracks significant architectural decisions, constraints, trade-off
   1. Automate territorial VKT ingestion in [`ingestion/trafikverket_bransch_scraper.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/trafikverket_bransch_scraper.py) (`TA YYYY` latest sheet -> `county_territorial_vkt.json`) and expose `state_road_heavy_truck_share` and `territorial_vs_registered_vkt_ratio` via [`stg_vehicle_exposure.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_vehicle_exposure.sql).
   2. Automate SCB monthly guest nights via [`ingestion/scb_guest_nights_fetcher.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/scb_guest_nights_fetcher.py) (`NV1701T5BM`, with optional manual override support from `data/raw_manual/tillvaxtverket_guest_nights_*.csv` for 2025+ exports) and expose `guest_nights_per_1k_pop` and `tourism_seasonality_index` via [`stg_county_tourism.sql`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/models/staging/stg_county_tourism.sql).
 
+---
+
+## ADR-019: Guarded `daily_pipeline.yml` Autostash Fix, Continuous CI (`ci.yml`), & 14-Evening Portfolio Plan
+* **Date:** 2026-12-13
+* **Status:** Accepted
+* **Context:** Scheduled runs of `daily_pipeline.yml` on Dec 9–12 executed all analytics steps cleanly but failed during `git pull --rebase` at push time because unconditionally regenerating `data/calendar/swedish_calendar_county.parquet` left an unstaged binary diff. Meanwhile, no push/PR CI workflow ran `dbt test` + `pytest`, and upcoming portfolio improvements lacked a dedicated multi-session execution plan.
+* **Decision:**
+  1. Persist the 14-evening improvement roadmap in [`specs/portfolio_14_evenings.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/portfolio_14_evenings.md) integrated into Phase 8 of [`specs/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/roadmap.md).
+  2. Guard `swedish_calendar_county.parquet` creation in `daily_pipeline.yml` and pass `--autostash` to `git pull --rebase` so transient build files cannot block automated commits.
+  3. Add [`.github/workflows/ci.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/ci.yml) executing `dbt seed`, `dbt run`, all `27` `dbt test` contracts, and `pytest tests -q` on pushes/PRs to `main`, and surface live status badges in [`README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/README.md).
+
+
 
 
 

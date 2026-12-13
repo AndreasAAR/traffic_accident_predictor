@@ -56,3 +56,16 @@ def test_daily_pipeline_github_action_workflow():
     assert "python -m models.inference" in content
     assert "python -m visualization.export_static_map" in content
     assert "docs/index.html docs/manifest.json" in content
+    assert "if [ ! -f data/calendar/swedish_calendar_county.parquet ]" in content
+    assert "git pull --rebase --autostash" in content
+
+
+def test_ci_github_action_workflow():
+    workflow_path = WORKFLOWS_DIR / "ci.yml"
+    assert workflow_path.exists(), "Missing .github/workflows/ci.yml"
+    content = workflow_path.read_text(encoding="utf-8")
+
+    assert "dbt seed --profiles-dir ." in content
+    assert "dbt run --profiles-dir ." in content
+    assert "dbt test --profiles-dir ." in content
+    assert "python -m pytest tests -q" in content
