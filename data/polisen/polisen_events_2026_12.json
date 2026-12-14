@@ -1,5 +1,53 @@
 [
   {
+    "id": 662999,
+    "datetime": "2026-12-14 6:59:28 +01:00",
+    "name": "14 december 06.36, Trafikolycka, Burlöv",
+    "summary": "Singeolycka med personbil på E6.",
+    "url": "/aktuellt/handelser/2026/december/14/14-december-06.36-trafikolycka-burlov/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662998,
+    "datetime": "2026-12-14 6:51:32 +01:00",
+    "name": "13 december 23.12, Rattfylleri, Kalmar",
+    "summary": "Man i 20-årsåldrn misstänkts för drograttfylleri.",
+    "url": "/aktuellt/handelser/2026/december/13/13-december-23.12-rattfylleri-kalmar/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 662997,
+    "datetime": "2026-12-14 6:29:28 +01:00",
+    "name": "13 december 22.13, Misshandel, Malmö",
+    "summary": "Man i 40-årsåldern blir misshandlad.",
+    "url": "/aktuellt/handelser/2026/december/13/13-december-22.13-misshandel-malmo/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662996,
+    "datetime": "2026-12-14 2:34:21 +01:00",
+    "name": "14 december 02.25, Trafikolycka, singel, Skellefteå",
+    "summary": "Trafikolycka, Finnfors",
+    "url": "/aktuellt/handelser/2026/december/14/14-december-02.25-trafikolycka-singel-skelleftea/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
     "id": 662974,
     "datetime": "2026-12-13 9:58:57 +01:00",
     "name": "13 december 08.35, Trafikolycka, Krokom",
@@ -294,6 +342,30 @@
     "summary": "Larm om hög smäll, skadat fönster på portdörr",
     "url": "/aktuellt/handelser/2026/december/12/12-december-23.53-skadegorelse-malmo/",
     "type": "Skadegörelse",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662993,
+    "datetime": "2026-12-13 19:49:02 +01:00",
+    "name": "13 december 19.38, Trafikolycka, Ängelholm",
+    "summary": "Personbil i olycka, Kulltorp",
+    "url": "/aktuellt/handelser/2026/december/13/13-december-19.38-trafikolycka-angelholm/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 662992,
+    "datetime": "2026-12-13 16:58:07 +01:00",
+    "name": "13 december 16.46, Brand, Hässleholm",
+    "summary": "Brand i villa, Bjärnum.",
+    "url": "/aktuellt/handelser/2026/december/13/13-december-16.46-brand-hassleholm/",
+    "type": "Brand",
     "location": {
       "name": "Skåne län",
       "gps": "55.990257,13.595769"
