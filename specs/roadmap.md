@@ -81,7 +81,7 @@
 Full step-by-step details live in [`specs/portfolio_14_evenings.md`](./portfolio_14_evenings.md).
 
 - [x] **Evening 1:** Fix `daily_pipeline.yml`, add `ci.yml` (`dbt` + `pytest`), and add live badges to `README.md`.
-- [ ] **Evening 2:** Overhaul `README.md` with relative GitHub links, hero live demo/preview, Mermaid architecture diagram, and engineering lessons.
+- [x] **Evening 2:** Overhaul `README.md` with relative GitHub links, hero live demo/preview, Mermaid architecture diagram, and engineering lessons.
 - [ ] **Evening 3:** Pin root `requirements.txt` / `pyproject.toml` and wire unified `scripts/run_daily_pipeline.py` CLI entry point.
 - [ ] **Evening 4:** Multi-model walk-forward benchmark (Naive VKT vs. Poisson GLM vs. LightGBM) and `10–90%` interval calibration check.
 - [ ] **Evening 5:** Compute per-county local SHAP explanations at inference time.
@@ -94,3 +94,11 @@ Full step-by-step details live in [`specs/portfolio_14_evenings.md`](./portfolio
 - [ ] **Evening 12:** Scrape Trafikverket `2+1` vs. undivided rural road shares + refresh Polisen articles scraped `< 6h` after dispatch.
 - [ ] **Evening 13:** Run 30-day & 35-day winter evaluation audit, prune low-signal features, and validate RWIS/*väglag* activation.
 - [ ] **Evening 14:** Publish technical case study *"How I Built a \$0 Automated Swedish Traffic Incident Lakehouse"* on `MyWebpage`.
+
+## Phase 9: Agentic & LLM Interface — MCP Server (Post-Sprint Extension)
+* [ ] **Lightweight Read-Only MCP Server (`mcp_server/`):** Expose structured tools over the local DuckDB lakehouse and [`data/predictions/forecast_risk_latest.json`](../data/predictions/forecast_risk_latest.json) so any MCP-compatible agent or LLM client can generate grounded daily dispatch briefings, county risk comparisons, and analytical summaries without touching raw files:
+  * `get_national_forecast_summary(date?)` — Sweden totals, `p10–p90` callout range, estimated blockages, peak counties, and active freeze–thaw alerts.
+  * `get_county_risk_briefing(county, days=10)` — 10-day county forecast, `Per 100M km` normalized intensity, calendar/weather driver context, and local explanations once SHAP (Evening 5) is wired.
+  * `get_live_road_state(county?)` — latest Trafikverket RWIS asphalt vs. air temperatures, black-ice alerts, *väglag* hazard shares, and severe roadworks.
+  * `get_model_track_record()` — walk-forward out-of-sample metrics, data freshness across all 7 sources, and 35-day Trafikverket auto-gate status.
+  * Add offline unit tests validating every tool contract against `forecast_risk_latest.json` and DuckDB.

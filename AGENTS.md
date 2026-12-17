@@ -43,10 +43,11 @@ To prevent the overhead maps in `specs/` from becoming bloated and hard to scan:
 1. **Consult Navigation First:** Check [`specs/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/CODEMAP.md) to locate the relevant files and tests.
 2. **Read Scoped Module Documentation:** Open `<module>/README.md` for local contracts before modifying or authoring code in that module.
 3. **Inspect the Smallest Sufficient Set of Files:** Never read or explore the entire codebase unless requested. Focus directly on the targeted files.
-4. **Mandatory Documentation Synchronization:** When code is added, moved, or restructured:
-   * Update [`specs/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/CODEMAP.md) with new symbols and matching test paths.
+4. **Mandatory Documentation & Public Showcase Synchronization:** When code, pipelines, data sources, or milestones change:
+   * Update [`specs/CODEMAP.md`](specs/CODEMAP.md) with new symbols and matching test paths.
    * Update the local `<module>/README.md` with subsystem-specific details.
-   * If a non-trivial architectural choice or trade-off was made, record an ADR in [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md).
+   * If a non-trivial architectural choice or trade-off was made, record an ADR in [`specs/DECISIONS.md`](specs/DECISIONS.md).
+   * **Keep Public Showcase & Roadmap Current:** Update [`README.md`](README.md) (architecture diagram, data source inventory, telemetry/validation metrics, and key engineering lessons) so it never drifts behind `main`, and automatically check off completed items (`[x]`) in [`specs/roadmap.md`](specs/roadmap.md) and [`specs/portfolio_14_evenings.md`](specs/portfolio_14_evenings.md).
 
 ---
 
@@ -54,7 +55,9 @@ To prevent the overhead maps in `specs/` from becoming bloated and hard to scan:
 * **Strict Test-Driven Discipline (TDD):**
   * Author or run corresponding unit tests in `tests/` before marking tasks complete.
   * Tests must run locally without live network access (mock SMHI, Polisen, SCB APIs).
-  * Every `pytest` run is automatically audited to SQLite `test_runs` in [`data/ingestion_metadata.db`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/data/ingestion_metadata.db). Inspect with `python -m tests.log_reporter`.
+  * Every `pytest` run is automatically audited to SQLite `test_runs` in [`data/ingestion_metadata.db`](data/ingestion_metadata.db). Inspect with `python -m tests.log_reporter`.
+* **Relative Links in Public Docs (Zero Local Paths):**
+  * Never write local filesystem `file:///...` links inside `README.md`, `specs/roadmap.md`, or `specs/portfolio_14_evenings.md`. Always use relative repository paths so every link works on GitHub.com (enforced continuously by [`tests/test_docs_hygiene.py`](tests/test_docs_hygiene.py)).
 * **Idempotency & Deduplication:**
   * Ingestion and transformation steps must be strictly idempotent and safe to re-run.
 * **No Synthetic Domain Data:**

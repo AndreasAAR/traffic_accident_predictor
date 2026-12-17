@@ -16,7 +16,7 @@ A focused 14-session (~1–2h/evening) roadmap to turn the **Swedish Regional Tr
 - **Portfolio Payoff:** First-glance engineering credibility — green automation badges and a live showcase that updates every morning without manual intervention.
 
 ### Evening 2 — Portfolio-Grade `README.md` Overhaul
-- **Status:** `[ ]`
+- **Status:** `[x]` *(Completed 2026-12-17)*
 - **Goal:** Ensure a hiring manager scanning the GitHub landing page grasps the architecture, live demo, and engineering depth in 30 seconds.
 - **Concrete Deliverables:**
   - Replace all local `file:///c:/...` links in `README.md` with working relative GitHub links and update copy from legacy milestones to the live 7-source VKT/Trafikverket/GitHub Actions platform.
@@ -123,3 +123,19 @@ A focused 14-session (~1–2h/evening) roadmap to turn the **Swedish Regional Tr
 - **Concrete Deliverables:**
   - Publish **"How I Built a \$0 Automated Swedish Traffic Incident Lakehouse"** on `MyWebpage` embedding the live dashboard, linking to `specs/DECISIONS.md` ADRs, and summarizing the architecture and walk-forward results.
 - **Portfolio Payoff:** Converts repository work into an interview-ready engineering story.
+
+---
+
+## Post-Sprint Extension: Model Context Protocol (MCP) Server for Agents & LLM Briefings
+
+- **Status:** `[ ]` *(Planned Phase 9 in [`specs/roadmap.md`](./roadmap.md))*
+- **Goal:** Let any MCP-compatible AI agent or LLM assistant query the lakehouse, summarize regional dispatch risk, and answer natural-language questions safely without hallucinating numbers or scraping HTML.
+- **Concrete Deliverables:**
+  - Lightweight read-only Python MCP server (`mcp_server/`) backed directly by `data/predictions/forecast_risk_latest.json`, `data/lakehouse.duckdb`, and `ingestion/source_registry.py`.
+  - Typed tools:
+    - `get_national_forecast_summary` (daily totals, range, blockages, peak counties)
+    - `get_county_risk_briefing` (10-day load, per-100M-km rate, weather/calendar drivers, and local SHAP once Evening 5 lands)
+    - `get_live_road_state` (latest Trafikverket asphalt vs. air temps, *väglag* hazard shares, severe roadworks)
+    - `get_model_track_record` (walk-forward metrics, benchmark comparisons, source freshness, and 35-day auto-gate status)
+  - Offline unit tests and setup snippet for Claude / Antigravity / Cursor MCP configuration.
+- **Portfolio Payoff:** Demonstrates modern **AI/Data Engineering interoperability** — turning the analytical lakehouse into both a human decision-support UI and a clean agent-consumable API.

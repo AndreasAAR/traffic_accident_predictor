@@ -6,70 +6,125 @@
 [![SMHI & Trafikverket Fetcher](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/smhi_forecast_fetcher.yml/badge.svg)](https://github.com/AndreasAAR/traffic_accident_predictor/actions/workflows/smhi_forecast_fetcher.yml)
 [![Live Showcase](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563eb?logo=leaflet)](https://andreasaar.github.io/traffic_accident_predictor/docs/)
 
-## Project State
-**Status:** In Development (WIP — Pivoting to All-Cause Traffic Incident Prediction; see [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md) ADR-013)
-This project is an end-to-end analytical data lakehouse predicting **all-cause regional traffic incident risk** across Sweden's 21 counties up to 10 days ahead. Rather than modeling weather in isolation, risk is decomposed across four pillars:
-1. **Regional Exposure & Multi-Class Fleet Mix** (Trafikanalys registered vehicles by class + SCB demographics)
-2. **Swedish Mobility & Calendar Dynamics** (weekday/weekend, *röda dagar*, school breaks, payday weekends/*löningshelg*)
-3. **County-Latitude Daylight & Twilight** (astronomical sunrise/sunset & rush-hour darkness across Sweden's latitudes)
-4. **Meteorological Hazards** (SMHI `snow1g` 10-day forecasts as a conditional risk multiplier: *halka*, snow, freezing rain, wind gusts)
+An end-to-end, zero-server analytical lakehouse and Poisson machine-learning platform predicting **daily all-cause traffic accident load** (`T+1` to `T+10` days) across **Sweden's 21 counties**. Built for emergency dispatchers (*Räddningstjänsten*, *Polismyndigheten*, *Ambulans*) and motorists to inspect both **Total Operational Load** (`expected accidents`, `10–90%` range, `estimated road blockages`) and **Distance-Normalized Risk (`Per 100M driven km`)**.
 
-In addition, full scraped Polisen articles extract **vehicle & road-user types** (`passenger_car`, `heavy_truck`, `bus`, `motorcycle_moped`, `tractor_work_vehicle`, `bicycle_scooter`, `pedestrian`, `rail` — 91.2% overall / 94.5% non-wildlife coverage), enabling heavy-vehicle vs. vulnerable-road-user analytics and future multi-segment risk forecasting.
+> **[Open Live 10-Day Forecast Dashboard &rarr;](https://andreasaar.github.io/traffic_accident_predictor/docs/)** · **[Portfolio Case Card &rarr;](https://andreasaar.github.io/MyWebpage/projects/traffic-accident-predictor/)** · *Status: Active WIP (accumulating live winter telemetry toward 30/35-day verification benchmarks)*
 
-## Tech Stack
-* **Storage / Lake:** Structured Parquet & JSON partitioned data lake (`data/`)
-* **Analytical Engine:** DuckDB (in-process vectorized SQL engine)
-* **Data Transformation:** dbt-duckdb (Staging, Intermediate joins, Marts, and automated tests)
-* **Orchestration:** Python Task Runners scheduled via Windows Task Scheduler / Cron
-* **Modeling & MLOps:** LightGBM (Poisson Regressor) + Poisson GLM, SHAP (`TreeExplainer`), MLflow (local SQLite)
-* **Frontend / Presentation:** Streamlit interactive dashboard + Static Folium / Leaflet HTML export for GitHub Pages
+---
 
-## Documentation & Architecture
-* **Agent Navigation & Operating Rules:** [`AGENTS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/AGENTS.md)
-* **High-Level Blueprint & Data Flow:** [`specs/ARCHITECTURE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/ARCHITECTURE.md)
-* **Repository Code Map & Symbols:** [`specs/CODEMAP.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/CODEMAP.md)
-* **Architectural Decision Records (ADRs):** [`specs/DECISIONS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/DECISIONS.md)
-* **Development Guidelines & Maintenance:** [`specs/GUIDELINES.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/GUIDELINES.md)
-* **Project Roadmap:** [`specs/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/roadmap.md)
-* **Scoped Module Documentation:** Each subsystem directory maintains its own scoped documentation suite (`mission.md`, `ARCHITECTURE.md`, `CODEMAP.md`, `DECISIONS.md`, `roadmap.md`, `README.md`):
-  * [`ingestion/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/ingestion/README.md) — Raw API fetchers, deduplication, and SQLite logging.
-  * [`dbt_project/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/README.md) — DuckDB ELT modeling, staging/intermediate/marts, and 21 centroid joins.
-  * [`models/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/models/README.md) — LightGBM Poisson models, exposure offsets, risk tiers, and SHAP gates.
-  * [`mlops/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/mlops/README.md) — SQLite MLflow registry, Pydantic schemas, and Evidently drift tracking.
-  * [`scripts/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/README.md) — Pipeline runner design, Task Scheduler setups, and PowerShell scripts.
-  * [`visualization/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/visualization/README.md) — Streamlit UI controls and Folium static HTML map export.
-  * [`tests/`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/README.md) — Pytest suite, offline mocks, and SQLite audit reporting.
-* **Webpage & Master Portfolio Guides:**
-  * [`docs/WEBPAGE_GUIDE.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/WEBPAGE_GUIDE.md) — Briefing for the webpage repo: project goal, architecture, GitHub Pages deployment, and multi-repo embedding.
-  * [`docs/PORTFOLIO_INTEGRATION.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/PORTFOLIO_INTEGRATION.md) — Integration patterns, peeking instructions, and manifest contract specification.
-  * [`docs/manifest.json`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/manifest.json) — Machine-readable real-time project metrics, benchmarks, and forecast summary.
-  * Live Static Showcase: [`docs/index.html`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/docs/index.html) (`https://andreasaar.github.io/traffic_accident_predictor/`)
+## System Snapshot
 
-## Spatial Architecture & Regional KPI Framework
+| Dimension | Current Implementation |
+| :--- | :--- |
+| **Coverage** | All **21 Swedish counties** mapped to capital centroids ([`county_centroids.csv`](dbt_project/seeds/county_centroids.csv)) |
+| **Live & Public Data Feeds** | **7 sources:** Polisen Events & Full Articles, SMHI `snow1g` (10-day NWP), Trafikanalys Fleet & VKT Mileage, Trafikverket Territorial State-Road VKT, Trafikverket Open API (`WeatherMeasurepoint` / `RoadCondition` / `Situation`), SCB Population & Monthly Guest Nights, and NVR Wildlife Collisions (~395k rows) |
+| **ELT & Quality** | **DuckDB + `dbt-duckdb`** — 16 models (staging, intermediate, marts) & **27 automated schema/data tests** |
+| **Predictive Engine** | Coordinate-free **LightGBM Poisson Regressor** initialized with exact log-VKT base rates (`56` active features + `4` Trafikverket RWIS/*väglag* signals auto-gated until 35 archived days) |
+| **Automation & Cost** | **GitHub Actions + GitHub Pages** (`polisen` 2h, `smhi` + `trafikverket` 3h, daily retrain + UI export at `05:30 UTC`) — **\$0/month infrastructure** |
+| **Test Coverage** | **80 automated offline `pytest` checks** + CI enforcement ([`ci.yml`](.github/workflows/ci.yml)) |
 
-All geospatial aggregation, meteorological forecasts, and incident predictions are standardized on **Sweden's 21 County Centroids** (regional capitals / administrative centers defined in [`dbt_project/seeds/county_centroids.csv`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/dbt_project/seeds/county_centroids.csv)):
+---
 
-* **Why 21 County Centroids?**
-  * **Zero-Inflation Mitigation:** Fine-grained municipal data (290 *kommuner*) is >98% zero-incident days. County aggregation yields stable, non-zero count distributions ideal for Poisson modeling.
-  * **Compute & Lakehouse Feasibility:** Fetching SMHI point forecasts for 21 centroids takes seconds (~210 forecast rows/day) vs. 69,600 points for 290 municipalities, allowing instant local vectorized execution in DuckDB with zero server overhead.
-  * **Operational Fit:** Emergency dispatch (*Räddningstjänsten*, *Polismyndigheten*, *Ambulans*) coordinates mutual aid, patrol staging, and road maintenance alerts at county and regional command levels.
-  * **Climatic & Traffic Corridors:** County capitals coincide with primary transit hubs (E4, E6, E18, E20) and major SMHI observation stations, serving as reliable meteorological proxies for county-wide traffic.
+## Lakehouse & ML Architecture
 
-* **How KPIs Relate to Centroids:**
-  * **Expected Incident Count ($\hat{y}_{i,t}$):** Daily Poisson predictions per centroid, scaled by county vehicle exposure offsets ($\log(\text{Registered Passenger Cars}_i)$).
-  * **Localized Risk Tiers (🟢 🟡 🟠 🔴):** Calibrated against each centroid's own historical percentile distribution ($P_{50}, P_{75}, P_{90}$), ensuring warnings reflect true capacity stress rather than raw population differences.
-  * **Centroid-Anchored Hazard Indices:** Point forecasts evaluate black ice (*halka*), road ice index, snow accumulation rate, freezing rain, and wind gust hazards directly at the centroid coordinates.
-  * **Evaluation & Tracking KPIs:** Centroid-level Poisson deviance, out-of-time MAE/RMSE, and $\ge 24\text{h}$ severe spike recall tracked in SQLite/MLflow.
+```mermaid
+flowchart LR
+    subgraph Sources["Swedish Open Data Feeds"]
+        P["Polisen API + Articles<br/>(Every 2h · Vehicle & Blockage NLP)"]
+        S["SMHI snow1g Forecast<br/>(Every 3h · 10-Day Hourly NWP)"]
+        TV["Trafikverket Open API<br/>(Every 3h · RWIS, Väglag, Vägarbete)"]
+        ST["Static & Annual Priors<br/>(Trafikanalys VKT, Bransch TA,<br/>SCB Pop/Tourism, NVR Wildlife,<br/>Deterministic Calendar & Solar)"]
+    end
 
-## Checklist of Tasks
-- [x] Context, Architecture Specs & Documentation Setup (`specs/`)
-- [x] Spatial Baseline Definition (21 Swedish County Centroids)
-- [x] Ingestion Pipelines (Polisen API, SMHI snow1g 10-day forecast, SMHI MetObs stations)
-- [x] Baseline Demographics & Exposure (SCB population, Trafikanalys registered passenger vehicles)
-- [x] Wildlife Accidents Ingestion (NVR historical & active datasets)
-- [x] SQLite Metadata Logging & Lineage Tracking (`data/ingestion_metadata.db`)
-- [x] Analytical & Anti-Leakage Modeling Specification (`specs/model_specs.md`, `specs/analysis_design.md`)
-- [x] dbt Data Modeling (`dbt_project/` with `dbt-duckdb` staging, intermediate, and marts)
-- [x] Feature Store Assembly & LightGBM Poisson Training (`models/`, deviance: 0.504)
-- [x] MLOps Automated Batch Inference & Online Residual Calibration (`models/inference.py`, `scripts/`)
-- [x] Interactive Sweden Risk Map UI & Static GitHub Pages Executive Showcase (`docs/index.html`, `docs/manifest.json`)
+    subgraph Storage["Git-Backed Lakehouse & DuckDB"]
+        LAKE["Partitioned JSON & Parquet<br/>(data/)"]
+        DBT["dbt-duckdb (16 Models · 27 Tests)<br/>Singular County Join · Gap-Safe Lags"]
+    end
+
+    subgraph Model["Poisson Modeling (Daily 05:30 UTC)"]
+        FEAT["Coordinate-Free Feature Store<br/>(56 Features + 35-Day TV Auto-Gate)"]
+        LGBM["LightGBM Poisson<br/>log(Daily VKT) Exposure Offset<br/>Expanding Walk-Forward Eval"]
+    end
+
+    subgraph Delivery["Static Showcase & CI"]
+        UI["Pokédex-Clean Leaflet UI<br/>Total Load | Per 100M km<br/>Live RWIS Black-Ice Alerts<br/>(docs/index.html + manifest.json)"]
+    end
+
+    P --> LAKE
+    S --> LAKE
+    TV --> LAKE
+    ST --> LAKE
+    LAKE --> DBT
+    DBT --> FEAT
+    FEAT --> LGBM
+    LGBM --> UI
+```
+
+---
+
+## Four-Pillar Risk Formulation & Operational Metrics
+
+Rather than treating weather in isolation, daily county incident rates combine **four multiplicative log-rate pillars** anchored to each county's **calendar-adjusted driven vehicle-kilometers (`daily_million_vkt`)**:
+
+1. **Exposure, Freight & Tourism Mix:** Active vehicle classes, driven odometer mileage (`trafa.se`), Trafikverket territorial state-road VKT ratios (separating heavy transit corridors like E4 Jönköping and E6 Halland from corporate leasing hubs like Stockholm), and SCB monthly tourist guest nights per 1,000 residents.
+2. **Swedish Mobility & Calendar Dynamics:** Deterministic public holidays (*röda dagar*), squeeze days (*klämdagar*), county-specific school breaks (*Sportlov* weeks 7–10, *Påsklov*, *Höstlov*), ski-corridor inflows (Dalarna/Jämtland/Värmland), banking-adjusted 25th paydays (*löningshelg*), and dynamic daily VKT scaling ([`build_swedish_calendar_seed.py`](scripts/build_swedish_calendar_seed.py)).
+3. **Commute-Window Solar Angles:** True `Europe/Stockholm` 15-minute solar elevation shares across morning (`07:00–09:00`) and evening (`15:30–18:00`) rush hours, low-angle sun glare hours (*solbländning*, `0°–5°`), and DST clock-shift transition flags.
+4. **SMHI Meteorological Hazards & Wildlife Priors:** Freezing precipitation, freeze–thaw *halka* crossings, wind gusts, gap-safe 24h temperature/precipitation memory, and ISO-week county wildlife rates (`moose`, `roe_deer`, `wild_boar`).
+
+**Operational outputs per county-day:**
+* **Expected Accident Load (`predicted_incidents`)** + **exact Poisson `10–90%` range** (`p10`–`p90`).
+* **Estimated Road-Blockage Callouts (`expected_blockages`)**, scaled dynamically from observed Polisen article blockage rates.
+* **Normalized Crash Intensity (`accidents_per_100m_vkt`)** so dispatchers and drivers can switch cleanly between **Total Load** (staffing demand) and **Per 100M km** (per-kilometer driving hazard).
+* **Live Trafikverket Telemetry Overlay:** Map popups surface real-time **asphalt vs. air temperatures**, inline **Black-Ice Alerts** (where road surface `<= 0°C` while air temperature is warmer), **% hazardous *väglag***, and active severe roadworks.
+
+---
+
+## Real Engineering Lessons & Trade-Offs
+
+A short list of production bugs caught and design choices recorded in [`specs/DECISIONS.md`](specs/DECISIONS.md):
+
+* **Fixing the `-s län` County Join & Subtype Drop (`ADR-015`):** Polisen emits possessive county names (*Stockholms län*) while canonical tables use singular names (*Stockholm*), silently zeroing out all 16 consonant-ending counties in early runs. Normalizing `-s` suffixes with a nearest-GPS fallback and including `Trafikolycka, *` subtypes recovered **100% of counties** and raised non-zero crash coverage across mainland Sweden.
+* **Preventing Spatial & Monotonic Memorization (`ADR-014` / `ADR-015`):** Removing `centroid_lat`, `centroid_lon`, and monotonic `day_of_year` prevented LightGBM from memorizing county identities (`43.3%` gain before removal) and forced balanced splits across humidity, weekday traffic, truck shares, daylight, and wildlife.
+* **Anchoring Poisson `init_score` (`ADR-014`):** Setting `init_score = log(observed_vkt_rate) + log_daily_vkt` eliminated a ~2× upward count bias caused by disabled `boost_from_average` with custom offsets.
+* **Rejecting Synthetic Accident Backfilling (`ADR-015`):** Polisen polling gaps (`2026-10-29`–`11-26`) and partial boundary days (`< 30` daily events) are excluded rather than fabricated with averages, while 24h weather `LAG()` joins check `date_diff('day', prev_date, incident_date) = 1` so stale temperatures never leak across gaps.
+* **35-Day Auto-Gating (`ADR-017`):** Trafikverket RWIS/*väglag* endpoints have no historical backfill API; [`models/feature_store.py`](models/feature_store.py) keeps those 4 features visible in UI telemetry while automatically excluding them from model training until `35` paired winter days are archived.
+* **Self-Healing Daily CI/CD (`ADR-019`):** Guarding static seed regeneration and adding `--autostash` to `git pull --rebase` fixed push races between the 2–3h fetchers and [`daily_pipeline.yml`](.github/workflows/daily_pipeline.yml).
+
+---
+
+## Quick Start (Local Reproduction & Testing)
+
+```bash
+# 1. Clone repository & install dependencies
+git clone https://github.com/AndreasAAR/traffic_accident_predictor.git
+cd traffic_accident_predictor
+pip install dbt-duckdb duckdb lightgbm scikit-learn scipy pandas pyarrow joblib requests pydantic statsmodels openpyxl pytest beautifulsoup4
+
+# 2. Build dbt seeds, lakehouse views/tables, and run all 27 data quality tests
+cd dbt_project && dbt seed --profiles-dir . && dbt run --profiles-dir . && dbt test --profiles-dir . && cd ..
+
+# 3. Train walk-forward model, score 10-day forecast, and rebuild docs/index.html
+python -m models.train_predictor
+python -m models.inference
+python -m visualization.export_static_map
+
+# 4. Run full offline unit & integration test suite (80 tests)
+python -m pytest tests -q
+```
+
+*Optional for live Trafikverket snapshots:* register a free key at [data.trafikverket.se](https://data.trafikverket.se/) and set `TRAFIKVERKET_API_KEY` in `.env` or environment variables (fetchers skip cleanly if unset).
+
+---
+
+## Repository Navigation & Roadmap Index
+
+| Document / Module | Purpose |
+| :--- | :--- |
+| [`AGENTS.md`](AGENTS.md) | Operating rules, validation commands, and continuous documentation guardrails |
+| [`specs/ARCHITECTURE.md`](specs/ARCHITECTURE.md) | High-level lakehouse data flow and subsystem boundaries |
+| [`specs/CODEMAP.md`](specs/CODEMAP.md) | Full file, symbol, entry-point, and test mapping |
+| [`specs/DECISIONS.md`](specs/DECISIONS.md) | Architectural Decision Records (`ADR-001` – `ADR-019`) |
+| [`specs/roadmap.md`](specs/roadmap.md) & [`specs/portfolio_14_evenings.md`](specs/portfolio_14_evenings.md) | Project milestones, 14-evening excellence sprint, and planned MCP Server (Phase 9) |
+| [`ingestion/`](ingestion/README.md) · [`dbt_project/`](dbt_project/README.md) · [`models/`](models/README.md) | Data fetchers, DuckDB SQL models, Poisson feature store & walk-forward trainer |
+| [`mlops/`](mlops/README.md) · [`scripts/`](scripts/README.md) · [`visualization/`](visualization/README.md) · [`tests/`](tests/README.md) | MLOps monitoring specs, calendar builder, Leaflet exporter, and test audit suite |
+| [`docs/PORTFOLIO_INTEGRATION.md`](docs/PORTFOLIO_INTEGRATION.md) & [`docs/manifest.json`](docs/manifest.json) | Portfolio embed specification and live machine-readable metrics contract |

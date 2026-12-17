@@ -143,6 +143,7 @@ Every implementation file is matched with dedicated fast-running unit tests:
 | [`specs/portfolio_14_evenings.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/portfolio_14_evenings.md) | [`specs/roadmap.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/specs/roadmap.md) | 14-evening portfolio sprint checklist (CI, README overhaul, benchmarks, SHAP, UI drawers, case study). |
 | [`tests/conftest.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/conftest.py) | Automatic verification | Audits every pytest session finish to `data/ingestion_metadata.db`. |
 | [`scripts/build_swedish_calendar_seed.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/scripts/build_swedish_calendar_seed.py) | [`tests/test_calendar.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_calendar.py) | Deterministic Swedish holidays, *klämdagar*, *sportlov*, banking paydays, commute darkness/glare, and dynamic VKT scaling. |
+| [`README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/README.md) & [`AGENTS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/AGENTS.md) | [`tests/test_docs_hygiene.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_docs_hygiene.py) | Enforces relative GitHub links (zero `file://` URIs), Mermaid/showcase presence, and continuous README/roadmap sync rules. |
 
 ---
 

@@ -244,6 +244,18 @@ This document tracks significant architectural decisions, constraints, trade-off
   2. Guard `swedish_calendar_county.parquet` creation in `daily_pipeline.yml` and pass `--autostash` to `git pull --rebase` so transient build files cannot block automated commits.
   3. Add [`.github/workflows/ci.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/ci.yml) executing `dbt seed`, `dbt run`, all `27` `dbt test` contracts, and `pytest tests -q` on pushes/PRs to `main`, and surface live status badges in [`README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/README.md).
 
+---
+
+## ADR-020: Portfolio `README.md` Overhaul, Continuous Documentation Guardrails, & `ci.yml` Parity
+* **Date:** 2026-12-17
+* **Status:** Accepted
+* **Context:** `ci.yml` failed its Python test step on `ubuntu-latest` due to missing `beautifulsoup4`, while `README.md` still contained dead local `file://` URLs and outdated metrics. Adding an MCP Server extension plan to the roadmap also highlighted the need to keep public showcase documentation automatically synchronized as features ship.
+* **Decision:**
+  1. Add `beautifulsoup4` to [`.github/workflows/ci.yml`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/.github/workflows/ci.yml) so full CI (`dbt test` + `pytest`) passes on clean Linux runners.
+  2. Rewrite [`README.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/README.md) with relative GitHub links, a Mermaid architecture diagram, 4-pillar operational framing, concrete engineering lessons (`ADR-014`–`ADR-019`), and reproducible Quick Start steps.
+  3. Update [`AGENTS.md`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/AGENTS.md) so every significant change keeps `README.md`, `specs/roadmap.md`, and `specs/portfolio_14_evenings.md` synchronized with zero `file://` links, guarded in CI by [`tests/test_docs_hygiene.py`](file:///c:/Projects/Personal/weather_traffic_incident_prediction_sweden/tests/test_docs_hygiene.py).
+
+
 
 
 
