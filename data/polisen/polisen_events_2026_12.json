@@ -360,6 +360,102 @@
     }
   },
   {
+    "id": 663706,
+    "datetime": "2026-12-17 21:58:57 +01:00",
+    "name": "17 december 22.00, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-22.00-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 663705,
+    "datetime": "2026-12-17 21:58:52 +01:00",
+    "name": "17 december 22.00, Övrigt, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-22.00-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 663707,
+    "datetime": "2026-12-17 21:31:46 +01:00",
+    "name": "17 december 21.31, Trafikkontroll, Norrbottens län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-21.31-trafikkontroll-norrbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 663704,
+    "datetime": "2026-12-17 20:41:14 +01:00",
+    "name": "17 december 19.29, Misshandel, Haninge",
+    "summary": "Två män har hamnat i bråk utanför en matvaruaffär i Handen. Ingen person behöver uppsöka vård.",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-19.29-misshandel-haninge/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 663703,
+    "datetime": "2026-12-17 20:28:18 +01:00",
+    "name": "17 december 19.22, Misshandel, Västervik",
+    "summary": "Man anträffad skadad på Södermalmsgatan.",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-19.22-misshandel-vastervik/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 663702,
+    "datetime": "2026-12-17 20:07:55 +01:00",
+    "name": "17 december 19.42, Trafikolycka, Bjurholm",
+    "summary": "Polispatrull på riksväg 92, väster om Bjurholm, uppmärksammar att en buss kanat av vägen.",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-19.42-trafikolycka-bjurholm/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 663701,
+    "datetime": "2026-12-17 20:05:24 +01:00",
+    "name": "17 december 19.46, Brand, Linköping",
+    "summary": "Larm om brand i industrilokal utanför Linköping. Polis bistår räddningstjänst och ambulans.",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-19.46-brand-linkoping/",
+    "type": "Brand",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 663699,
+    "datetime": "2026-12-17 19:12:38 +01:00",
+    "name": "17 december 16.33, Brand, Mölndal",
+    "summary": "Det har brunnit på ett äldreboende i Mölndal",
+    "url": "/aktuellt/handelser/2026/december/17/17-december-16.33-brand-molndal/",
+    "type": "Brand",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
     "id": 663698,
     "datetime": "2026-12-17 18:29:08 +01:00",
     "name": "17 december 18.06, Trafikolycka, Östersund",
