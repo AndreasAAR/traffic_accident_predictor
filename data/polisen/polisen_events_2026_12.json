@@ -252,6 +252,186 @@
     }
   },
   {
+    "id": 663843,
+    "datetime": "2026-12-18 21:13:58 +01:00",
+    "name": "18 december 15.21, Rattfylleri, Gällivare",
+    "summary": "Misstänkt rattfylleri och olovlig körning i Gällivare.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-15.21-rattfylleri-gallivare/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 663842,
+    "datetime": "2026-12-18 20:40:24 +01:00",
+    "name": "18 december 15.48, Rattfylleri, Härjedalen",
+    "summary": "Misstänkt rattfylleri på riksväg 84",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-15.48-rattfylleri-harjedalen/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 663841,
+    "datetime": "2026-12-18 20:23:26 +01:00",
+    "name": "18 december 15.57, Narkotikabrott, Umeå",
+    "summary": "Polis kontrollerar två minderåriga personer Väst på stan.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-15.57-narkotikabrott-umea/",
+    "type": "Narkotikabrott",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 663840,
+    "datetime": "2026-12-18 19:28:18 +01:00",
+    "name": "18 december 18.32, Misshandel, Stockholm",
+    "summary": "Polisen larmas till Gröndal efter ett larm om att en passagerare slagit en bussförare.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-18.32-misshandel-stockholm/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 663839,
+    "datetime": "2026-12-18 19:28:16 +01:00",
+    "name": "18 december 16.27, Misshandel, Emmaboda",
+    "summary": "Man misshandlad utomhus.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-16.27-misshandel-emmaboda/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 663838,
+    "datetime": "2026-12-18 19:22:30 +01:00",
+    "name": "18 december 17.35, Trafikolycka, Filipstad",
+    "summary": "En bilist har fått böter efter en trafikolycka i Munkeberg",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-17.35-trafikolycka-filipstad/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 663837,
+    "datetime": "2026-12-18 18:44:13 +01:00",
+    "name": "18 december 17.46, Narkotikabrott, Skellefteå",
+    "summary": "Polispatrull i centrala Skellefteå uppmärksammar en berusad/påverkad man.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-17.46-narkotikabrott-skelleftea/",
+    "type": "Narkotikabrott",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 663836,
+    "datetime": "2026-12-18 18:14:41 +01:00",
+    "name": "18 december 17.27, Rån, försök, Lund",
+    "summary": "Butik utsatt för rånförsök vid Fossilparken.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-17.27-ran-forsok-lund/",
+    "type": "Rån, försök",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 663835,
+    "datetime": "2026-12-18 16:29:38 +01:00",
+    "name": "18 december 16.02, Trafikolycka, Östersund",
+    "summary": "Det kommer in ett larm om en trafikolycka på länsväg 609, Frösö.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-16.02-trafikolycka-ostersund/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 663834,
+    "datetime": "2026-12-18 16:23:39 +01:00",
+    "name": "18 december 16.15, Trafikolycka, Timrå",
+    "summary": "Det kommer ett larm om en trafikolycka på E4, mellan Birsta och Timrå.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-16.15-trafikolycka-timra/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 663832,
+    "datetime": "2026-12-18 15:59:53 +01:00",
+    "name": "18 december 15.56, Trafikolycka, Värnamo",
+    "summary": "Två bilar i krock.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-15.56-trafikolycka-varnamo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 663827,
+    "datetime": "2026-12-18 15:56:50 +01:00",
+    "name": "18 december 15.16, Trafikolycka, Piteå",
+    "summary": "Det kommer in ett larm om en trafikolycka på E4, Rosvik.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-15.16-trafikolycka-pitea/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 663831,
+    "datetime": "2026-12-18 15:53:24 +01:00",
+    "name": "18 december 12.35, Misshandel, Sundsvall",
+    "summary": "Polispatrull beordras till Stenstan där en man uppges ha misshandlat en annan man.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-12.35-misshandel-sundsvall/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 663829,
+    "datetime": "2026-12-18 15:47:41 +01:00",
+    "name": "18 december 15.35, Trafikolycka, Örebro",
+    "summary": "En påkörningsolycka har inträffat på E18/E20 vid Bista",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-15.35-trafikolycka-orebro/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 663828,
+    "datetime": "2026-12-18 15:45:16 +01:00",
+    "name": "18 december 12.34, Rattfylleri, Ekerö",
+    "summary": "En man grips misstänkt för drograttfylleri vid Lindötunneln på Ekerö.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-12.34-rattfylleri-ekero/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 663819,
     "datetime": "2026-12-18 14:59:13 +01:00",
     "name": "18 december 14.03, Trafikolycka, Hagfors",
