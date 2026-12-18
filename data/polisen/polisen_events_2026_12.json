@@ -252,6 +252,126 @@
     }
   },
   {
+    "id": 663819,
+    "datetime": "2026-12-18 14:59:13 +01:00",
+    "name": "18 december 14.03, Trafikolycka, Hagfors",
+    "summary": "En bilist har kört av vägen och kolliderat med ett träd",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-14.03-trafikolycka-hagfors/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 663802,
+    "datetime": "2026-12-18 13:44:15 +01:00",
+    "name": "18 december 13.09, Trafikolycka, Örnsköldsvik",
+    "summary": "E4, en trafikolycka har inträffat vid Svartby",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-13.09-trafikolycka-ornskoldsvik/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 663801,
+    "datetime": "2026-12-18 13:31:14 +01:00",
+    "name": "18 december 12.59, Trafikolycka, smitning från, Torsby",
+    "summary": "En olycka har inträffat i Stöllet",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-12.59-trafikolycka-smitning-fran-torsby/",
+    "type": "Trafikolycka, smitning från",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 663796,
+    "datetime": "2026-12-18 12:58:00 +01:00",
+    "name": "18 december 10.38, Narkotikabrott, Falun",
+    "summary": "En man är misstänkt för brott i centrum",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-10.38-narkotikabrott-falun/",
+    "type": "Narkotikabrott",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 663795,
+    "datetime": "2026-12-18 12:55:42 +01:00",
+    "name": "18 december 10.27, Trafikkontroll, Ragunda",
+    "summary": "Riksväg 86, resultat efter trafikkontroll vid Östra Bispgården",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-10.27-trafikkontroll-ragunda/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 663794,
+    "datetime": "2026-12-18 12:55:37 +01:00",
+    "name": "18 december 12.45, Trafikolycka, Vellinge",
+    "summary": "Lastbil i olycka, Vellinge.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-12.45-trafikolycka-vellinge/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 663786,
+    "datetime": "2026-12-18 11:36:39 +01:00",
+    "name": "18 december 11.29, Brand, Östra göinge",
+    "summary": "Brand i byggnad, Glimåkra.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-11.29-brand-ostra-goinge/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 663772,
+    "datetime": "2026-12-18 10:21:40 +01:00",
+    "name": "18 december 06.20, Stöld, Malmö",
+    "summary": "Kopparstöld, centrum.",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-06.20-stold-malmo/",
+    "type": "Stöld",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 663759,
+    "datetime": "2026-12-18 10:11:58 +01:00",
+    "name": "18 december 02.17, Misshandel, Älvdalen",
+    "summary": "En man är misstänkt för brott mot en kvinna",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-02.17-misshandel-alvdalen/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 663756,
+    "datetime": "2026-12-18 10:06:59 +01:00",
+    "name": "18 december 08.13, Fylleri, Kramfors",
+    "summary": "Centrum, polis kontaktas gällande ung kvinna som ligger på en bänk i vänthallen på Kramfors station",
+    "url": "/aktuellt/handelser/2026/december/18/18-december-08.13-fylleri-kramfors/",
+    "type": "Fylleri",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
     "id": 663618,
     "datetime": "2026-12-17 9:56:54 +01:00",
     "name": "17 december 08.44, Trafikolycka, Åsele",
