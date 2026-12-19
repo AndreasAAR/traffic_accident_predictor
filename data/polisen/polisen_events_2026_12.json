@@ -444,6 +444,30 @@
     }
   },
   {
+    "id": 663901,
+    "datetime": "2026-12-19 18:49:28 +01:00",
+    "name": "19 december 15.35, Trafikolycka, Partille",
+    "summary": "Polis, ambulans och räddningstjänst larmas efter att tre fordon varit involverade i en olycka.",
+    "url": "/aktuellt/handelser/2026/december/19/19-december-15.35-trafikolycka-partille/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 663900,
+    "datetime": "2026-12-19 16:13:39 +01:00",
+    "name": "19 december 11.53, Häleri, Nynäshamn",
+    "summary": "Polis larmas till Norviks hamn efter att tullpersonal påträffat en stor mängd kopparkabel i samband med ett fordonstopp.",
+    "url": "/aktuellt/handelser/2026/december/19/19-december-11.53-haleri-nynashamn/",
+    "type": "Häleri",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 663899,
     "datetime": "2026-12-19 14:38:42 +01:00",
     "name": "19 december 14.38, Trafikkontroll, Jämtlands län",
