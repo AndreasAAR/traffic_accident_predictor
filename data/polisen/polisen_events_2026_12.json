@@ -1,5 +1,17 @@
 [
   {
+    "id": 663975,
+    "datetime": "2026-12-21 0:12:25 +01:00",
+    "name": "20 december 22.56, Smällar, Upplands-Bro",
+    "summary": "Skott mot bostad i Upplands-Bro.",
+    "url": "/aktuellt/handelser/2026/december/20/20-december-22.56-smallar-upplands-bro/",
+    "type": "Smällar",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 663938,
     "datetime": "2026-12-20 8:46:21 +01:00",
     "name": "20 december 08.34, Trafikolycka, Härnösand",
