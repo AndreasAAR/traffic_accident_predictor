@@ -384,6 +384,306 @@
     }
   },
   {
+    "id": 664217,
+    "datetime": "2026-12-22 19:12:45 +01:00",
+    "name": "22 december 15.54, Misshandel, Uppsala",
+    "summary": "3 gripna efter bråk i Uppsala.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-15.54-misshandel-uppsala/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Uppsala län",
+      "gps": "60.009226,17.271459"
+    }
+  },
+  {
+    "id": 664216,
+    "datetime": "2026-12-22 17:51:47 +01:00",
+    "name": "22 december 11.58, Bedrägeri, Sundsvall",
+    "summary": "Sundsvall, försök till bedrägeri.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-11.58-bedrageri-sundsvall/",
+    "type": "Bedrägeri",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 664215,
+    "datetime": "2026-12-22 17:41:06 +01:00",
+    "name": "22 december 16.56, Rån, Borås",
+    "summary": "En man blir stoppad av flera personer som säger att de vill ha pengar.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-16.56-ran-boras/",
+    "type": "Rån",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 664214,
+    "datetime": "2026-12-22 17:38:32 +01:00",
+    "name": "22 december 14.38, Stöld, Umeå",
+    "summary": "Umeå, stöld i matbutik.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-14.38-stold-umea/",
+    "type": "Stöld",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 664212,
+    "datetime": "2026-12-22 17:18:06 +01:00",
+    "name": "22 december 17.18, Trafikolycka, vilt, Västerbottens län",
+    "summary": "Västerbotten, fyra anmälda viltolyckor.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-17.18-trafikolycka-vilt-vasterbottens-lan/",
+    "type": "Trafikolycka, vilt",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 664211,
+    "datetime": "2026-12-22 16:52:32 +01:00",
+    "name": "22 december 16.52, Trafikolycka, vilt, Jämtlands län",
+    "summary": "Jämtland, fem viltolyckor anmälda.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-16.52-trafikolycka-vilt-jamtlands-lan/",
+    "type": "Trafikolycka, vilt",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 664210,
+    "datetime": "2026-12-22 16:50:41 +01:00",
+    "name": "22 december 16.38, Trafikolycka, Södertälje",
+    "summary": "Fyra bilar har varit inblandade i en trafikolycka på Stockholmsvägen vid Mälarbron. Det finns ingen uppgift om att någon skadats allvarligt.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-16.38-trafikolycka-sodertalje/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 664209,
+    "datetime": "2026-12-22 16:42:28 +01:00",
+    "name": "22 december 16.21, Trafikolycka, personskada, Partille",
+    "summary": "En ung person har blivit påkörd i låg hastighet på parkeringsplatsen utanför ishallen.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-16.21-trafikolycka-personskada-partille/",
+    "type": "Trafikolycka, personskada",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 664207,
+    "datetime": "2026-12-22 16:25:50 +01:00",
+    "name": "22 december 16.03, Trafikolycka, Stockholm",
+    "summary": "En personbil och en lastbil har krockat i södergående riktning på E4 i höjd med Nybohov. En av förarna uppges initialt vara lindrigt skadad.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-16.03-trafikolycka-stockholm/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 664206,
+    "datetime": "2026-12-22 16:21:26 +01:00",
+    "name": "22 december 14.14, Rattfylleri, Stockholm",
+    "summary": "En bilförare som stoppas i Spånga misstänks för rattfylleri och tas med för provtagning.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-14.14-rattfylleri-stockholm/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 664205,
+    "datetime": "2026-12-22 16:21:24 +01:00",
+    "name": "22 december 16.15, Trafikolycka, Torsby",
+    "summary": "En bilist har kört av vägen och ned i ett vattendrag",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-16.15-trafikolycka-torsby/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 664204,
+    "datetime": "2026-12-22 16:13:34 +01:00",
+    "name": "22 december 15.59, Trafikolycka, vilt, Rättvik",
+    "summary": "En trafikolycka har inträffat på riksväg 70 i höjd med centrala Rättvik",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-15.59-trafikolycka-vilt-rattvik/",
+    "type": "Trafikolycka, vilt",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 664203,
+    "datetime": "2026-12-22 16:08:32 +01:00",
+    "name": "22 december 15.33, Trafikolycka, vilt, Arjeplog",
+    "summary": "Arjeplog, viltolycka utan personskador.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-15.33-trafikolycka-vilt-arjeplog/",
+    "type": "Trafikolycka, vilt",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 664199,
+    "datetime": "2026-12-22 15:22:30 +01:00",
+    "name": "22 december 12.59, Stöld, Skellefteå",
+    "summary": "Skellefteå, ringa stöld i butik.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-12.59-stold-skelleftea/",
+    "type": "Stöld",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 664186,
+    "datetime": "2026-12-22 14:05:54 +01:00",
+    "name": "22 december 14.05, Trafikkontroll, Norrbottens län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-14.05-trafikkontroll-norrbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 664189,
+    "datetime": "2026-12-22 13:53:34 +01:00",
+    "name": "22 december 13.53, Trafikkontroll, Jämtlands län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-13.53-trafikkontroll-jamtlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 664188,
+    "datetime": "2026-12-22 13:51:16 +01:00",
+    "name": "22 december 13.51, Trafikkontroll, Västernorrlands län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-13.51-trafikkontroll-vasternorrlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 664187,
+    "datetime": "2026-12-22 13:49:45 +01:00",
+    "name": "22 december 13.49, Trafikkontroll, Västerbottens län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-13.49-trafikkontroll-vasterbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 664194,
+    "datetime": "2026-12-22 13:47:00 +01:00",
+    "name": "22 december 13.26, Trafikolycka, Uddevalla",
+    "summary": "Buss och flera personbilar i trafikolycka.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-13.26-trafikolycka-uddevalla/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 664190,
+    "datetime": "2026-12-22 13:32:55 +01:00",
+    "name": "22 december 12.05, Trafikolycka, Töreboda",
+    "summary": "Två personbilar i trafikolycka.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-12.05-trafikolycka-toreboda/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 664177,
+    "datetime": "2026-12-22 13:10:36 +01:00",
+    "name": "22 december 10.12, Stöld, Umeå",
+    "summary": "Misstänkt ringa stöld i matbutik, Kronoparken.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-10.12-stold-umea/",
+    "type": "Stöld",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 664173,
+    "datetime": "2026-12-22 13:04:08 +01:00",
+    "name": "22 december 10.46, Stöld, försök, Kristianstad",
+    "summary": "Misstänkt cykeltjuv stoppas.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-10.46-stold-forsok-kristianstad/",
+    "type": "Stöld, försök",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 664170,
+    "datetime": "2026-12-22 12:49:43 +01:00",
+    "name": "22 december 12.28, Trafikolycka, Luleå",
+    "summary": "Det kommer ett larm om en trafikolycka på E4, Rutvik.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-12.28-trafikolycka-lulea/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 664166,
+    "datetime": "2026-12-22 12:23:39 +01:00",
+    "name": "22 december 12.02, Rattfylleri, Tingsryd",
+    "summary": "Man i 40-årsåldern misstänks för drograttfylleri.",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-12.02-rattfylleri-tingsryd/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 664164,
+    "datetime": "2026-12-22 11:57:50 +01:00",
+    "name": "22 december 11.36, Rattfylleri, Torsby",
+    "summary": "En bilist är misstänkt för brott i Bergsäng",
+    "url": "/aktuellt/handelser/2026/december/22/22-december-11.36-rattfylleri-torsby/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
     "id": 664157,
     "datetime": "2026-12-22 11:02:26 +01:00",
     "name": "22 december 10.27, Trafikolycka, Piteå",
