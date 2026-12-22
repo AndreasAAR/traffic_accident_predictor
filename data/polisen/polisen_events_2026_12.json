@@ -252,6 +252,30 @@
     }
   },
   {
+    "id": 664092,
+    "datetime": "2026-12-21 21:59:21 +01:00",
+    "name": "21 december 21.55, Övrigt, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst.",
+    "url": "/aktuellt/handelser/2026/december/21/21-december-21.55-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 664091,
+    "datetime": "2026-12-21 21:59:09 +01:00",
+    "name": "21 december 21.55, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst.",
+    "url": "/aktuellt/handelser/2026/december/21/21-december-21.55-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
     "id": 664089,
     "datetime": "2026-12-21 21:27:53 +01:00",
     "name": "21 december 20.35, Brand, Örebro",
