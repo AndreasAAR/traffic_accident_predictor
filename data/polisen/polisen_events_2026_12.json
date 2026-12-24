@@ -1,5 +1,17 @@
 [
   {
+    "id": 665350,
+    "datetime": "2026-12-25 0:26:18 +01:00",
+    "name": "24 december 23.19, Försvunnen person, Uppsala län",
+    "summary": "Polisen söker äldre dement kvinna i Uppsala.",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-23.19-forsvunnen-person-uppsala-lan/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Uppsala län",
+      "gps": "60.009226,17.271459"
+    }
+  },
+  {
     "id": 665329,
     "datetime": "2026-12-24 8:50:00 +01:00",
     "name": "24 december 07.43, Skadegörelse, Klippan",
