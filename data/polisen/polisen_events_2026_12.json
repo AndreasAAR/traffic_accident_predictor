@@ -192,6 +192,78 @@
     }
   },
   {
+    "id": 665349,
+    "datetime": "2026-12-24 15:00:45 +01:00",
+    "name": "24 december 15.00, Övrigt, Hallands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-15.00-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665348,
+    "datetime": "2026-12-24 15:00:31 +01:00",
+    "name": "24 december 15.00, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-15.00-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665347,
+    "datetime": "2026-12-24 14:34:54 +01:00",
+    "name": "24 december 14.34, Trafikkontroll, Jämtlands län",
+    "summary": "Jämtland, resultat från några av dagens trafikkontroller.",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-14.34-trafikkontroll-jamtlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665346,
+    "datetime": "2026-12-24 14:33:58 +01:00",
+    "name": "24 december 14.33, Trafikkontroll, Norrbottens län",
+    "summary": "Norrbotten, resultat från några av dagens trafikkontroller.",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-14.33-trafikkontroll-norrbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665345,
+    "datetime": "2026-12-24 14:32:32 +01:00",
+    "name": "24 december 14.31, Trafikkontroll, Västerbottens län",
+    "summary": "Västerbotten, resultat från några av dagens trafikkontroller.",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-14.31-trafikkontroll-vasterbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665344,
+    "datetime": "2026-12-24 14:19:14 +01:00",
+    "name": "24 december 14.13, Misshandel, Finspång",
+    "summary": "Misshandel i Finspång",
+    "url": "/aktuellt/handelser/2026/december/24/24-december-14.13-misshandel-finspang/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
     "id": 665343,
     "datetime": "2026-12-24 14:02:50 +01:00",
     "name": "24 december 14.02, Information, Kalmar län",
