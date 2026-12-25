@@ -216,6 +216,102 @@
     }
   },
   {
+    "id": 665388,
+    "datetime": "2026-12-25 20:26:54 +01:00",
+    "name": "25 december 20.09, Skadegörelse, Malmö",
+    "summary": "Fyrverkerier avfyras i trapphus, Heleneholm.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-20.09-skadegorelse-malmo/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665387,
+    "datetime": "2026-12-25 19:20:12 +01:00",
+    "name": "25 december 18.52, Kontroll, Stockholm",
+    "summary": "I samband med en trafikincident på S.t Eriksplan har en bilist hotat en annan bilist med kniv. Därefter lämnade den misstänkte i sin bil.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-18.52-kontroll-stockholm/",
+    "type": "Kontroll",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665386,
+    "datetime": "2026-12-25 17:28:29 +01:00",
+    "name": "25 december 17.24, Ordningslagen, Stockholm",
+    "summary": "Det står enligt vittnen ett 10-tal unga män i regeringskvarteren och skriker någon form av slagord.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-17.24-ordningslagen-stockholm/",
+    "type": "Ordningslagen",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665385,
+    "datetime": "2026-12-25 16:46:21 +01:00",
+    "name": "25 december 16.41, Olaga hot, Sundbyberg",
+    "summary": "En familjemedlem i en bostad i Stora Ursvik har hotat en annan med kniv och därför har polisen inlett en brottsutredning om olaga hot.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-16.41-olaga-hot-sundbyberg/",
+    "type": "Olaga hot",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665383,
+    "datetime": "2026-12-25 14:49:49 +01:00",
+    "name": "25 december 12.16, Trafikolycka, Ljusdal",
+    "summary": "Två bilar i diket på riksväg 84.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-12.16-trafikolycka-ljusdal/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Gävleborgs län",
+      "gps": "61.301199,16.153421"
+    }
+  },
+  {
+    "id": 665384,
+    "datetime": "2026-12-25 14:49:44 +01:00",
+    "name": "25 december 12.15, Bedrägeri, Östersund",
+    "summary": "Östersund, bedrägeri anmält.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-12.15-bedrageri-ostersund/",
+    "type": "Bedrägeri",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665382,
+    "datetime": "2026-12-25 14:43:11 +01:00",
+    "name": "25 december 14.43, Information, Västra Götalands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-14.43-information-vastra-gotalands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665381,
+    "datetime": "2026-12-25 14:42:16 +01:00",
+    "name": "25 december 14.42, Information, Hallands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-14.42-information-hallands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
     "id": 665380,
     "datetime": "2026-12-25 13:11:50 +01:00",
     "name": "25 december 08.00, Rattfylleri, Stockholm",
