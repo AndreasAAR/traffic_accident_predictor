@@ -216,6 +216,30 @@
     }
   },
   {
+    "id": 665390,
+    "datetime": "2026-12-25 21:02:34 +01:00",
+    "name": "25 december 20.55, Inbrott, Båstad",
+    "summary": "Inbrott i företagslokal, Båstad.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-20.55-inbrott-bastad/",
+    "type": "Inbrott",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665389,
+    "datetime": "2026-12-25 20:31:46 +01:00",
+    "name": "25 december 20.27, Trafikolycka, Eslöv",
+    "summary": "Personbil i olycka, Eslöv.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-20.27-trafikolycka-eslov/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
     "id": 665388,
     "datetime": "2026-12-25 20:26:54 +01:00",
     "name": "25 december 20.09, Skadegörelse, Malmö",
