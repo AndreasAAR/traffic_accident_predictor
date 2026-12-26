@@ -1,5 +1,365 @@
 [
   {
+    "id": 665414,
+    "datetime": "2026-12-26 9:40:32 +01:00",
+    "name": "26 december 09.12, Fylleri, Gävleborgs län",
+    "summary": "Juldagsnatten i Hälsingland och Gästrikland.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-09.12-fylleri-gavleborgs-lan/",
+    "type": "Fylleri",
+    "location": {
+      "name": "Gävleborgs län",
+      "gps": "61.301199,16.153421"
+    }
+  },
+  {
+    "id": 665405,
+    "datetime": "2026-12-26 8:18:43 +01:00",
+    "name": "26 december 08.18, Sammanfattning natt, Västerbottens län",
+    "summary": "Ett urval av nattens polisverksamhet 00.00–07.00.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.18-sammanfattning-natt-vasterbottens-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665409,
+    "datetime": "2026-12-26 8:18:16 +01:00",
+    "name": "26 december 08.18, Sammanfattning natt, Västernorrlands län",
+    "summary": "Ett urval av nattens polisverksamhet 00.00–07.00.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.18-sammanfattning-natt-vasternorrlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665403,
+    "datetime": "2026-12-26 8:17:53 +01:00",
+    "name": "26 december 08.17, Sammanfattning natt, Norrbottens län",
+    "summary": "Ett urval av nattens polisverksamhet 00.00–07.00.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.17-sammanfattning-natt-norrbottens-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665413,
+    "datetime": "2026-12-26 8:16:49 +01:00",
+    "name": "26 december 08.16, Sammanfattning natt, Jämtlands län",
+    "summary": "Ett urval av nattens polisverksamhet 00.00–07.00.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.16-sammanfattning-natt-jamtlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665412,
+    "datetime": "2026-12-26 8:09:10 +01:00",
+    "name": "26 december 08.07, Sammanfattning natt, Örebro län",
+    "summary": "Nedan följer en sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.07-sammanfattning-natt-orebro-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665411,
+    "datetime": "2026-12-26 8:08:27 +01:00",
+    "name": "26 december 08.07, Sammanfattning natt, Dalarnas län",
+    "summary": "Nedan följer en sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.07-sammanfattning-natt-dalarnas-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665410,
+    "datetime": "2026-12-26 8:07:14 +01:00",
+    "name": "26 december 08.07, Sammanfattning natt, Värmlands län",
+    "summary": "Nedan följer en sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.07-sammanfattning-natt-varmlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665407,
+    "datetime": "2026-12-26 7:41:53 +01:00",
+    "name": "26 december 07.38, Sammanfattning natt, Östergötlands län",
+    "summary": "Nattsammanfattning",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-07.38-sammanfattning-natt-ostergotlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 665406,
+    "datetime": "2026-12-26 7:41:33 +01:00",
+    "name": "26 december 07.35, Sammanfattning natt, Jönköpings län",
+    "summary": "Nattsammanfattning",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-07.35-sammanfattning-natt-jonkopings-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665408,
+    "datetime": "2026-12-26 7:40:47 +01:00",
+    "name": "26 december 07.39, Sammanfattning natt, Södermanlands län",
+    "summary": "Nattsammanfattning",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-07.39-sammanfattning-natt-sodermanlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665404,
+    "datetime": "2026-12-26 7:24:04 +01:00",
+    "name": "26 december 03.24, Rattfylleri, Nacka",
+    "summary": "Polisen kontrollerar en bilist i Saltsjöbaden.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-03.24-rattfylleri-nacka/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665402,
+    "datetime": "2026-12-26 7:02:24 +01:00",
+    "name": "26 december 05.09, Rån, Helsingborg",
+    "summary": "Tre gripna för rån på hotell.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-05.09-ran-helsingborg/",
+    "type": "Rån",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665401,
+    "datetime": "2026-12-26 7:02:15 +01:00",
+    "name": "26 december 07.00, Sammanfattning natt, Hallands län",
+    "summary": "Dagens presstalesperson är på plats. Nedan följer ett urval av nattens händelser.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-07.00-sammanfattning-natt-hallands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665399,
+    "datetime": "2026-12-26 7:01:16 +01:00",
+    "name": "26 december 07.00, Sammanfattning natt, Västra Götalands län",
+    "summary": "Dagens presstalesperson är på plats. Nedan följer ett urval av nattens händelser.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-07.00-sammanfattning-natt-vastra-gotalands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665400,
+    "datetime": "2026-12-26 6:57:39 +01:00",
+    "name": "26 december 03.39, Brand, Hässleholm",
+    "summary": "Brand i förråd, Tyringe.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-03.39-brand-hassleholm/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665398,
+    "datetime": "2026-12-26 6:50:39 +01:00",
+    "name": "26 december 06.43, Misshandel, Trelleborg",
+    "summary": "Misstänkt misshandel i relation",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-06.43-misshandel-trelleborg/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665397,
+    "datetime": "2026-12-26 6:43:05 +01:00",
+    "name": "25 december 23.23, Missbruk av urkund, Lund",
+    "summary": "En minderårig ska ha använt anhörigs legitimation vid nattklubb.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-23.23-missbruk-av-urkund-lund/",
+    "type": "Missbruk av urkund",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665396,
+    "datetime": "2026-12-26 6:36:12 +01:00",
+    "name": "25 december 22.21, Våld/hot mot tjänsteman, Karlshamn",
+    "summary": "Våldsamt motstånd i samband med omhändertagande, Rådhusgatan.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-22.21-valdhot-mot-tjansteman-karlshamn/",
+    "type": "Våld/hot mot tjänsteman",
+    "location": {
+      "name": "Blekinge län",
+      "gps": "56.278384,15.018006"
+    }
+  },
+  {
+    "id": 665395,
+    "datetime": "2026-12-26 6:31:40 +01:00",
+    "name": "26 december 00.33, Rattfylleri, Älmhult",
+    "summary": "Misstänkt rattfylleri, riksväg 23.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-00.33-rattfylleri-almhult/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 665394,
+    "datetime": "2026-12-26 6:29:09 +01:00",
+    "name": "25 december 22.53, Övrigt, Markaryd",
+    "summary": "Rökning på bensinstation, Strömnäsbruk.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-22.53-ovrigt-markaryd/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 665393,
+    "datetime": "2026-12-26 6:25:12 +01:00",
+    "name": "26 december 00.55, Övrigt, Mörbylånga",
+    "summary": "Försök till misshandel och framkallande av fara för annan, Brofästet.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-00.55-ovrigt-morbylanga/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 665391,
+    "datetime": "2026-12-26 6:21:50 +01:00",
+    "name": "25 december 23.30, Våld/hot mot tjänsteman, Vimmerby",
+    "summary": "Två män anhållna.",
+    "url": "/aktuellt/handelser/2026/december/25/25-december-23.30-valdhot-mot-tjansteman-vimmerby/",
+    "type": "Våld/hot mot tjänsteman",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 665425,
+    "datetime": "2026-12-26 13:14:42 +01:00",
+    "name": "26 december 12.48, Brand, Luleå",
+    "summary": "Det kommer in ett larm om en brand i en bastu, Bälinge.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-12.48-brand-lulea/",
+    "type": "Brand",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665426,
+    "datetime": "2026-12-26 13:14:18 +01:00",
+    "name": "26 december 12.10, Skadegörelse, Piteå",
+    "summary": "Misstänkt skadegörelse i matbutik i centrala Piteå.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-12.10-skadegorelse-pitea/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665424,
+    "datetime": "2026-12-26 13:05:54 +01:00",
+    "name": "26 december 11.05, Stöld, Boden",
+    "summary": "Misstänkt ringa stöld i matbutik i centrala Boden.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-11.05-stold-boden/",
+    "type": "Stöld",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665421,
+    "datetime": "2026-12-26 12:14:19 +01:00",
+    "name": "26 december 10.32, Skadegörelse, Umeå",
+    "summary": "Polispatrull beordras till ett flerfamiljshus Väst på stan i Umeå med anledning av en skadegörelse.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-10.32-skadegorelse-umea/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665420,
+    "datetime": "2026-12-26 12:00:19 +01:00",
+    "name": "26 december 10.55, Inbrott, Stockholm",
+    "summary": "Två personer har gjort inbrott i en lägenhet i Gamla stan.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-10.55-inbrott-stockholm/",
+    "type": "Inbrott",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665417,
+    "datetime": "2026-12-26 11:41:41 +01:00",
+    "name": "26 december 11.13, Försvunnen person, Göteborg",
+    "summary": "Polisen letar efter en kvinna i 80-årsåldern.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-11.13-forsvunnen-person-goteborg/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665415,
+    "datetime": "2026-12-26 10:19:30 +01:00",
+    "name": "26 december 08.55, Narkotikabrott, Örnsköldsvik",
+    "summary": "Misstänkt ringa narkotikabrott, Örnsköldsvik",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-08.55-narkotikabrott-ornskoldsvik/",
+    "type": "Narkotikabrott",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
     "id": 665369,
     "datetime": "2026-12-25 9:03:29 +01:00",
     "name": "25 december 04.24, Stöld, Vellinge",
