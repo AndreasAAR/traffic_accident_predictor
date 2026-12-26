@@ -276,6 +276,150 @@
     }
   },
   {
+    "id": 665437,
+    "datetime": "2026-12-26 18:41:36 +01:00",
+    "name": "26 december 18.36, Brand, Helsingborg",
+    "summary": "Brand i bilverkstad, Helsingborg.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-18.36-brand-helsingborg/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665436,
+    "datetime": "2026-12-26 17:44:05 +01:00",
+    "name": "26 december 17.40, Larm Inbrott, Lidingö",
+    "summary": "Flera polispatruller är beordrade till en villa i Islinge där ett inbrottslarm har lösts ut.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-17.40-larm-inbrott-lidingo/",
+    "type": "Larm Inbrott",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665435,
+    "datetime": "2026-12-26 17:24:30 +01:00",
+    "name": "26 december 17.21, Kontroll, Nacka",
+    "summary": "Polisen får in uppgifter om att personbil kör mycket vingligt på Tyresövägen i riktning mot city.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-17.21-kontroll-nacka/",
+    "type": "Kontroll",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665434,
+    "datetime": "2026-12-26 16:08:43 +01:00",
+    "name": "26 december 15.58, Kontroll, Huddinge",
+    "summary": "Polisen söker efter en man som har gått omkring och känt på bildörrar invid pendeltågsstationen i Skogås.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-15.58-kontroll-huddinge/",
+    "type": "Kontroll",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665433,
+    "datetime": "2026-12-26 14:50:54 +01:00",
+    "name": "26 december 14.50, Trafikkontroll, Östersund",
+    "summary": "Resultat efter två nykterhetskontroller i Östersund",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-14.50-trafikkontroll-ostersund/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665422,
+    "datetime": "2026-12-26 14:50:24 +01:00",
+    "name": "26 december 14.50, Information, Västra Götalands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-14.50-information-vastra-gotalands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665423,
+    "datetime": "2026-12-26 14:50:15 +01:00",
+    "name": "26 december 14.50, Information, Hallands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-14.50-information-hallands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665432,
+    "datetime": "2026-12-26 14:44:57 +01:00",
+    "name": "26 december 14.28, Trafikolycka, Linköping",
+    "summary": "Kollision Vasavägen i Linköping",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-14.28-trafikolycka-linkoping/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 665430,
+    "datetime": "2026-12-26 14:31:50 +01:00",
+    "name": "26 december 14.31, Trafikkontroll, Västerbottens län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-14.31-trafikkontroll-vasterbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665429,
+    "datetime": "2026-12-26 14:18:30 +01:00",
+    "name": "26 december 14.18, Trafikkontroll, Norrbottens län",
+    "summary": "Urval av polisens arbete i trafiken",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-14.18-trafikkontroll-norrbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665428,
+    "datetime": "2026-12-26 14:10:49 +01:00",
+    "name": "26 december 11.56, Skadegörelse, Örnsköldsvik",
+    "summary": "Polisen kontaktas av räddningstjänst angående en mindre brand utanför en skola, Hörnett.",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-11.56-skadegorelse-ornskoldsvik/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665427,
+    "datetime": "2026-12-26 13:17:30 +01:00",
+    "name": "26 december 13.16, Trafikolycka, Eksjö",
+    "summary": "Voltad bil på riksväg 40",
+    "url": "/aktuellt/handelser/2026/december/26/26-december-13.16-trafikolycka-eksjo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
     "id": 665425,
     "datetime": "2026-12-26 13:14:42 +01:00",
     "name": "26 december 12.48, Brand, Luleå",
