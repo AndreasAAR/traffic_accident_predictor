@@ -252,6 +252,30 @@
     }
   },
   {
+    "id": 665479,
+    "datetime": "2026-12-27 21:59:55 +01:00",
+    "name": "27 december 21.07, Sexualbrott, Malmö",
+    "summary": "Utåtagerande man på tåg, Hyllie.",
+    "url": "/aktuellt/handelser/2026/december/27/27-december-21.07-sexualbrott-malmo/",
+    "type": "Sexualbrott",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665478,
+    "datetime": "2026-12-27 20:42:56 +01:00",
+    "name": "27 december 18.24, Smällar, Stockholm",
+    "summary": "Flera inringare hörde av sig angående en smäll i en bostad i Tensta. Ingen befann sig i bostaden när smällen ägde rum, och ingen skadades.",
+    "url": "/aktuellt/handelser/2026/december/27/27-december-18.24-smallar-stockholm/",
+    "type": "Smällar",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 665477,
     "datetime": "2026-12-27 18:00:21 +01:00",
     "name": "27 december 17.50, Trafikolycka, Karlshamn",
