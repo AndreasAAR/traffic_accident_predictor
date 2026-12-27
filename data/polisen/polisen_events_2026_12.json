@@ -1,5 +1,17 @@
 [
   {
+    "id": 665442,
+    "datetime": "2026-12-27 4:33:32 +01:00",
+    "name": "27 december 03.17, Vapenlagen, Stockholm",
+    "summary": "Larm om skjutning i Tallkrogen.",
+    "url": "/aktuellt/handelser/2026/december/27/27-december-03.17-vapenlagen-stockholm/",
+    "type": "Vapenlagen",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 665414,
     "datetime": "2026-12-26 9:40:32 +01:00",
     "name": "26 december 09.12, Fylleri, Gävleborgs län",
