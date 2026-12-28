@@ -300,6 +300,306 @@
     }
   },
   {
+    "id": 665603,
+    "datetime": "2026-12-28 21:07:50 +01:00",
+    "name": "28 december 19.15, Skadegörelse, Göteborg",
+    "summary": "Polis larmas till en adress i Gårdsten där någon fått egendom förstörd av fyrverkerier.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-19.15-skadegorelse-goteborg/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665599,
+    "datetime": "2026-12-28 20:13:23 +01:00",
+    "name": "28 december 19.53, Försvunnen person, Malung-Sälen",
+    "summary": "Den försvunna skidåkaren är anträffad vid liv.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-19.53-forsvunnen-person-malung-salen/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665598,
+    "datetime": "2026-12-28 19:53:31 +01:00",
+    "name": "28 december 19.10, Våld/hot mot tjänsteman, Örebro",
+    "summary": "En man är misstänkt för våld mot tjänsteman",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-19.10-valdhot-mot-tjansteman-orebro/",
+    "type": "Våld/hot mot tjänsteman",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665595,
+    "datetime": "2026-12-28 19:53:06 +01:00",
+    "name": "28 december 18.31, Trafikolycka, Sala",
+    "summary": "Tåg kolliderade med bil.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-18.31-trafikolycka-sala/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västmanlands län",
+      "gps": "59.671388,16.215895"
+    }
+  },
+  {
+    "id": 665597,
+    "datetime": "2026-12-28 19:43:34 +01:00",
+    "name": "28 december 18.52, Skadegörelse, Malmö",
+    "summary": "Smällare inkastad i butik på Bennets väg.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-18.52-skadegorelse-malmo/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665596,
+    "datetime": "2026-12-28 19:28:15 +01:00",
+    "name": "28 december 17.50, Misshandel, grov, Stockholm",
+    "summary": "Polis kallas till området kring Hagsätra centrum med anledning av pågående slagsmål.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-17.50-misshandel-grov-stockholm/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665594,
+    "datetime": "2026-12-28 18:26:59 +01:00",
+    "name": "28 december 18.09, Trafikolycka, Örkelljunga",
+    "summary": "Krock på E4, norr om Åsljunga.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-18.09-trafikolycka-orkelljunga/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665593,
+    "datetime": "2026-12-28 18:13:42 +01:00",
+    "name": "28 december 17.08, Misshandel, grov, Haninge",
+    "summary": "Polis och ambulans kallas till Gudö med anledning av att en man utsatts för misshandel i en bostad.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-17.08-misshandel-grov-haninge/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665592,
+    "datetime": "2026-12-28 18:10:32 +01:00",
+    "name": "28 december 14.47, Stöld, försök, Örebro",
+    "summary": "En person är misstänkt för försök till stöld",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-14.47-stold-forsok-orebro/",
+    "type": "Stöld, försök",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665591,
+    "datetime": "2026-12-28 17:49:22 +01:00",
+    "name": "28 december 17.17, Smällar, Karlstad",
+    "summary": "Larm om höga smällar i Jakobsberg",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-17.17-smallar-karlstad/",
+    "type": "Smällar",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665590,
+    "datetime": "2026-12-28 16:51:39 +01:00",
+    "name": "28 december 16.32, Trafikolycka, Malmö",
+    "summary": "Olycka mellan två bilar på Munkhättegatan.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-16.32-trafikolycka-malmo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665589,
+    "datetime": "2026-12-28 16:26:58 +01:00",
+    "name": "28 december 15.23, Knivlagen, Täby",
+    "summary": "En polispatrull uppmärksammade en man gåendes utomhus med en kniv i handen i närheten av Täby centrum..",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-15.23-knivlagen-taby/",
+    "type": "Knivlagen",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665588,
+    "datetime": "2026-12-28 16:26:51 +01:00",
+    "name": "28 december 16.18, Trafikolycka, Orsa",
+    "summary": "En bilist har voltat vid E45 i Hansjö, utanför återvinningsstationen",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-16.18-trafikolycka-orsa/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665587,
+    "datetime": "2026-12-28 16:03:11 +01:00",
+    "name": "28 december 15.40, Arbetsplatsolycka, Sunne",
+    "summary": "En arbetsplatsolycka har inträffat på ett företag i Leran",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-15.40-arbetsplatsolycka-sunne/",
+    "type": "Arbetsplatsolycka",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665585,
+    "datetime": "2026-12-28 15:49:59 +01:00",
+    "name": "28 december 14.22, Brand, Botkyrka",
+    "summary": "Polis och räddningstjänst kallas till en lägenhet i Tumba med anledning av befarad brand.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-14.22-brand-botkyrka/",
+    "type": "Brand",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665584,
+    "datetime": "2026-12-28 15:21:57 +01:00",
+    "name": "28 december 12.48, Rattfylleri, Örebro",
+    "summary": "En bilist är misstänkt för brott",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-12.48-rattfylleri-orebro/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665579,
+    "datetime": "2026-12-28 14:34:56 +01:00",
+    "name": "28 december 14.33, Trafikkontroll, Sundsvall",
+    "summary": "Ett urval av polisens arbete i trafiken under dagen.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-14.33-trafikkontroll-sundsvall/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665574,
+    "datetime": "2026-12-28 13:50:55 +01:00",
+    "name": "28 december 12.44, Rån, Nynäshamn",
+    "summary": "En misstänkt köttjuv i Ösmo grips efter jakt.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-12.44-ran-nynashamn/",
+    "type": "Rån",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665569,
+    "datetime": "2026-12-28 13:23:19 +01:00",
+    "name": "28 december 08.53, Stöld/inbrott, Uppsala",
+    "summary": "Anmälan om stöld genom inbrott.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-08.53-stoldinbrott-uppsala/",
+    "type": "Stöld/inbrott",
+    "location": {
+      "name": "Uppsala län",
+      "gps": "60.009226,17.271459"
+    }
+  },
+  {
+    "id": 665568,
+    "datetime": "2026-12-28 13:23:04 +01:00",
+    "name": "28 december 09.33, Olaga hot, Sigtuna",
+    "summary": "Polisen larmas till Märsta med anledning av ett misstänkt föremål.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-09.33-olaga-hot-sigtuna/",
+    "type": "Olaga hot",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665567,
+    "datetime": "2026-12-28 13:17:37 +01:00",
+    "name": "28 december 12.30, Trafikolycka, Uddevalla",
+    "summary": "Två personbilar inblandade i olycka på E6, norr om Ljungskile och i södergående färdriktning.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-12.30-trafikolycka-uddevalla/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665556,
+    "datetime": "2026-12-28 12:52:23 +01:00",
+    "name": "28 december 12.51, Trafikkontroll, Västerbottens län",
+    "summary": "Ett urval av polisens arbete i trafiken under förmiddagen.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-12.51-trafikkontroll-vasterbottens-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665555,
+    "datetime": "2026-12-28 12:30:44 +01:00",
+    "name": "28 december 09.32, Olaga intrång, Stockholm",
+    "summary": "En person har brutit sig in i en fastighet på Tjärhovsgatan genom att krossa ett fönster på ett tak.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-09.32-olaga-intrang-stockholm/",
+    "type": "Olaga intrång",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665552,
+    "datetime": "2026-12-28 11:23:52 +01:00",
+    "name": "28 december 11.11, Trafikolycka, Göteborg",
+    "summary": "Larm om olycka mellan spårvagn och fotgängare på Linnégatan.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-11.11-trafikolycka-goteborg/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665551,
+    "datetime": "2026-12-28 10:58:17 +01:00",
+    "name": "28 december 09.13, Stöld, Göteborg",
+    "summary": "Allmänhet larmar polisen om en man som bryter sig in i företagsbilar på Hornsgatan, Gamlestaden.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-09.13-stold-goteborg/",
+    "type": "Stöld",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
     "id": 665542,
     "datetime": "2026-12-28 10:08:14 +01:00",
     "name": "28 december 09.43, Trafikolycka, Uddevalla",
