@@ -372,6 +372,246 @@
     }
   },
   {
+    "id": 665717,
+    "datetime": "2026-12-29 22:02:49 +01:00",
+    "name": "29 december 22.02, Övrigt, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av befäl på ledningscentralen i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-22.02-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665716,
+    "datetime": "2026-12-29 22:02:37 +01:00",
+    "name": "29 december 22.02, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av befäl på ledningscentralen i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-22.02-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665715,
+    "datetime": "2026-12-29 20:19:54 +01:00",
+    "name": "29 december 18.38, Misshandel, grov, Munkedal",
+    "summary": "En man kontaktar polisen efter att ha öppnat ett brev med pulverliknande innehåll.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-18.38-misshandel-grov-munkedal/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665714,
+    "datetime": "2026-12-29 20:12:41 +01:00",
+    "name": "29 december 20.05, Trafikolycka, singel, Strängnäs",
+    "summary": "Singelolycka på E20.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-20.05-trafikolycka-singel-strangnas/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665713,
+    "datetime": "2026-12-29 20:06:11 +01:00",
+    "name": "29 december 16.14, Försvunnen person, Gnesta",
+    "summary": "Försvunnen äldre dam eftersöks.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-16.14-forsvunnen-person-gnesta/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665712,
+    "datetime": "2026-12-29 19:46:22 +01:00",
+    "name": "29 december 17.32, Trafikolycka, Gotland",
+    "summary": "Polis, räddningstjänst och ambulans kallades till väg 143 strax norr om Roma med anledning av en trafikolycka med tre fordon inblandade.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-17.32-trafikolycka-gotland/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Gotlands län",
+      "gps": "57.468412,18.486745"
+    }
+  },
+  {
+    "id": 665711,
+    "datetime": "2026-12-29 19:44:24 +01:00",
+    "name": "29 december 18.56, Trafikolycka, Hässleholm",
+    "summary": "Påkörd person på Malmövägen, Tyringe.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-18.56-trafikolycka-hassleholm/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665710,
+    "datetime": "2026-12-29 18:59:19 +01:00",
+    "name": "29 december 18.53, Trafikolycka, Värnamo",
+    "summary": "Tre bilar i krock.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-18.53-trafikolycka-varnamo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665709,
+    "datetime": "2026-12-29 18:29:53 +01:00",
+    "name": "29 december 18.19, Trafikolycka, Nässjö",
+    "summary": "Olycka på Västra Vägen.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-18.19-trafikolycka-nassjo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665708,
+    "datetime": "2026-12-29 18:18:58 +01:00",
+    "name": "29 december 18.18, Bedrägeri, Västra Götalands län",
+    "summary": "Bedragare som utger sig för att vara poliser, har under dagen kontaktat flera äldre i syfte att tillskansa sig värdesaker och kontanter.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-18.18-bedrageri-vastra-gotalands-lan/",
+    "type": "Bedrägeri",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665707,
+    "datetime": "2026-12-29 18:10:04 +01:00",
+    "name": "29 december 18.01, Trafikolycka, Orsa",
+    "summary": "Det har inträffat en singelolycka på E45",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-18.01-trafikolycka-orsa/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665706,
+    "datetime": "2026-12-29 17:57:13 +01:00",
+    "name": "29 december 17.47, Övrigt, Jönköping",
+    "summary": "Brott mot lagen om brandfarliga och explosiva föremål.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-17.47-ovrigt-jonkoping/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665705,
+    "datetime": "2026-12-29 17:27:57 +01:00",
+    "name": "29 december 17.03, Brand, Stockholm",
+    "summary": "Polis och räddningstjänst kallas till Västgötagatan på Södermalm med anledning av brand i en container.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-17.03-brand-stockholm/",
+    "type": "Brand",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665704,
+    "datetime": "2026-12-29 17:24:38 +01:00",
+    "name": "29 december 15.59, Sexualbrott, Uppsala",
+    "summary": "Man misstänks ha antastat flicka.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-15.59-sexualbrott-uppsala/",
+    "type": "Sexualbrott",
+    "location": {
+      "name": "Uppsala län",
+      "gps": "60.009226,17.271459"
+    }
+  },
+  {
+    "id": 665703,
+    "datetime": "2026-12-29 16:46:34 +01:00",
+    "name": "29 december 16.36, Trafikolycka, Ljusnarsberg",
+    "summary": "Det har inträffat en singelolycka i Kopparberg",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-16.36-trafikolycka-ljusnarsberg/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665702,
+    "datetime": "2026-12-29 15:55:48 +01:00",
+    "name": "29 december 15.49, Brand, Eskilstuna",
+    "summary": "Brand i lägenhet.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-15.49-brand-eskilstuna/",
+    "type": "Brand",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665701,
+    "datetime": "2026-12-29 15:43:21 +01:00",
+    "name": "29 december 14.42, Trafikolycka, Kungsbacka",
+    "summary": "Olycka mellan personbil och fotgängare vid rondellen Arendalsleden/Göteborgsvägen.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-14.42-trafikolycka-kungsbacka/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665700,
+    "datetime": "2026-12-29 15:40:01 +01:00",
+    "name": "29 december 15.26, Trafikolycka, singel, Katrineholm",
+    "summary": "Singelolycka på riksväg 56.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-15.26-trafikolycka-singel-katrineholm/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665699,
+    "datetime": "2026-12-29 15:30:54 +01:00",
+    "name": "29 december 14.54, Misshandel, grov, Flen",
+    "summary": "Springnota från bilfirma.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-14.54-misshandel-grov-flen/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665697,
+    "datetime": "2026-12-29 15:25:31 +01:00",
+    "name": "29 december 15.19, Trafikolycka, Jönköping",
+    "summary": "Olycka på E4.",
+    "url": "/aktuellt/handelser/2026/december/29/29-december-15.19-trafikolycka-jonkoping/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
     "id": 665692,
     "datetime": "2026-12-29 14:52:47 +01:00",
     "name": "29 december 14.26, Trafikolycka, Nyköping",
