@@ -300,6 +300,30 @@
     }
   },
   {
+    "id": 665604,
+    "datetime": "2026-12-28 21:50:35 +01:00",
+    "name": "28 december 21.50, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-21.50-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665605,
+    "datetime": "2026-12-28 21:50:20 +01:00",
+    "name": "28 december 21.50, Övrigt, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst.",
+    "url": "/aktuellt/handelser/2026/december/28/28-december-21.50-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
     "id": 665603,
     "datetime": "2026-12-28 21:07:50 +01:00",
     "name": "28 december 19.15, Skadegörelse, Göteborg",
