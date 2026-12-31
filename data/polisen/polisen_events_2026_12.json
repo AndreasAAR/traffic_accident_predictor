@@ -300,6 +300,90 @@
     }
   },
   {
+    "id": 665849,
+    "datetime": "2026-12-31 21:57:26 +01:00",
+    "name": "31 december 20.15, Skadegörelse, Haninge",
+    "summary": "Flera bilar förstörda i brand i Jordbro.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-20.15-skadegorelse-haninge/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665848,
+    "datetime": "2026-12-31 21:16:31 +01:00",
+    "name": "31 december 20.58, Misshandel, Sjöbo",
+    "summary": "Larm om misshandel.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-20.58-misshandel-sjobo/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665847,
+    "datetime": "2026-12-31 20:36:42 +01:00",
+    "name": "31 december 20.21, Sabotage mot blåljusverksamhet, Lund",
+    "summary": "Raketer skjuts mot polisbil.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-20.21-sabotage-mot-blaljusverksamhet-lund/",
+    "type": "Sabotage mot blåljusverksamhet",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665846,
+    "datetime": "2026-12-31 20:14:27 +01:00",
+    "name": "31 december 19.44, Brand, Hässleholm",
+    "summary": "Rökfyllt sovrum på grund av fyrverkeri, Tyringe.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-19.44-brand-hassleholm/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665845,
+    "datetime": "2026-12-31 19:37:52 +01:00",
+    "name": "31 december 16.17, Misshandel, grov, Upplands Väsby",
+    "summary": "Kvinna skadad av vasst föremål utomhus i Upplands Väsby och förd till sjukhus.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-16.17-misshandel-grov-upplands-vasby/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665843,
+    "datetime": "2026-12-31 19:12:08 +01:00",
+    "name": "31 december 18.05, Misshandel, Helsingborg",
+    "summary": "Personer beskjutna av fyrverkerier på Kadettgatan.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-18.05-misshandel-helsingborg/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665844,
+    "datetime": "2026-12-31 19:09:19 +01:00",
+    "name": "31 december 18.04, Brand, Botkyrka",
+    "summary": "Brand på ballong efter att fyrverkerier har skjutits i Alby.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-18.04-brand-botkyrka/",
+    "type": "Brand",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 665842,
     "datetime": "2026-12-31 18:03:25 +01:00",
     "name": "31 december 17.49, Trafikolycka, Malmö",
