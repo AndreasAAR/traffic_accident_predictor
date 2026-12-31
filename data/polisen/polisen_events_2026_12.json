@@ -276,6 +276,90 @@
     }
   },
   {
+    "id": 665801,
+    "datetime": "2026-12-30 22:51:00 +01:00",
+    "name": "30 december 21.50, Information, Jämtlands län",
+    "summary": "Ett 60-tal viltolyckor har inträffat under det senaste dygnet – varav minst 20 i Jämtland.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-21.50-information-jamtlands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665800,
+    "datetime": "2026-12-30 21:51:44 +01:00",
+    "name": "30 december 21.11, Misshandel, Stockholm",
+    "summary": "Ett butiksbiträde i Rinkeby blir attackerad när han nekar två personer som vill betala för sina varor under morgondagen.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-21.11-misshandel-stockholm/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665798,
+    "datetime": "2026-12-30 21:51:25 +01:00",
+    "name": "30 december 21.50, Information, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-21.50-information-vastra-gotalands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665799,
+    "datetime": "2026-12-30 21:51:12 +01:00",
+    "name": "30 december 21.50, Information, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av vakthavande befäl i mån av tid.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-21.50-information-hallands-lan/",
+    "type": "Information",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665797,
+    "datetime": "2026-12-30 20:48:05 +01:00",
+    "name": "30 december 20.21, Brand, Svedala",
+    "summary": "Brand på parkering.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-20.21-brand-svedala/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665796,
+    "datetime": "2026-12-30 20:35:40 +01:00",
+    "name": "30 december 19.04, Övrigt, Uppsala",
+    "summary": "Man trängde sig in i pakettransport.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-19.04-ovrigt-uppsala/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Uppsala län",
+      "gps": "60.009226,17.271459"
+    }
+  },
+  {
+    "id": 665795,
+    "datetime": "2026-12-30 20:09:10 +01:00",
+    "name": "30 december 19.32, Brand, Kävlinge",
+    "summary": "Brand i radhus, Löddeköpinge.",
+    "url": "/aktuellt/handelser/2026/december/30/30-december-19.32-brand-kavlinge/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
     "id": 665794,
     "datetime": "2026-12-30 19:33:25 +01:00",
     "name": "30 december 18.04, Trafikolycka, personskada, Enköping",
