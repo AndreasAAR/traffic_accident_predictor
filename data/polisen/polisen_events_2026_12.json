@@ -300,6 +300,186 @@
     }
   },
   {
+    "id": 665842,
+    "datetime": "2026-12-31 18:03:25 +01:00",
+    "name": "31 december 17.49, Trafikolycka, Malmö",
+    "summary": "Två personbilar kolliderar på Inre Ringvägen.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-17.49-trafikolycka-malmo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665841,
+    "datetime": "2026-12-31 15:38:12 +01:00",
+    "name": "31 december 13.45, Misshandel, Kristianstad",
+    "summary": "Misshandel utomhus på Fredriks Bööks väg.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-13.45-misshandel-kristianstad/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665840,
+    "datetime": "2026-12-31 14:52:10 +01:00",
+    "name": "31 december 13.48, Ordningslagen, Norrköping",
+    "summary": "Man avfyrade fyrverkerier i centrum.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-13.48-ordningslagen-norrkoping/",
+    "type": "Ordningslagen",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 665839,
+    "datetime": "2026-12-31 14:45:16 +01:00",
+    "name": "31 december 14.45, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-14.45-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665838,
+    "datetime": "2026-12-31 14:45:08 +01:00",
+    "name": "31 december 14.45, Övrigt, Hallands län",
+    "summary": "Efter klockan 15:00 finns ingen presstalesperson i tjänst.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-14.45-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665837,
+    "datetime": "2026-12-31 13:53:09 +01:00",
+    "name": "31 december 12.45, Trafikolycka, singel, Timrå",
+    "summary": "E4 Vivsta, en bilist har kört in i mitträcket",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-12.45-trafikolycka-singel-timra/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665836,
+    "datetime": "2026-12-31 12:59:43 +01:00",
+    "name": "31 december 10.54, Häleri, Borlänge",
+    "summary": "Polisen har tagit misstänkt stöldgods i beslag",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-10.54-haleri-borlange/",
+    "type": "Häleri",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665835,
+    "datetime": "2026-12-31 12:52:08 +01:00",
+    "name": "31 december 09.10, Mord/dråp, Övertorneå",
+    "summary": "Centrala Övertorneå, samtal inkommer om att ett grovt brott begåtts på en adress",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-09.10-morddrap-overtornea/",
+    "type": "Mord/dråp",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665834,
+    "datetime": "2026-12-31 12:39:23 +01:00",
+    "name": "31 december 12.01, Rattfylleri, Åstorp",
+    "summary": "Man frihetsberövad för provtagning, riksväg 21.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-12.01-rattfylleri-astorp/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665833,
+    "datetime": "2026-12-31 12:20:00 +01:00",
+    "name": "31 december 11.18, Rattfylleri, Orsa",
+    "summary": "En bilist är misstänkt för brott på Storgärdet",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-11.18-rattfylleri-orsa/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665832,
+    "datetime": "2026-12-31 12:11:08 +01:00",
+    "name": "31 december 10.33, Rattfylleri, Arvika",
+    "summary": "En bilist är misstänkt för brott i Gate",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-10.33-rattfylleri-arvika/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665831,
+    "datetime": "2026-12-31 12:10:47 +01:00",
+    "name": "31 december 12.02, Trafikolycka, singel, Ljungby",
+    "summary": "Bil kör in på kyrkogård, Kungshög.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-12.02-trafikolycka-singel-ljungby/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 665830,
+    "datetime": "2026-12-31 11:58:33 +01:00",
+    "name": "31 december 06.03, Mord/dråp, Borlänge",
+    "summary": "En man är gripen som misstänkt för ett grovt brott",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-06.03-morddrap-borlange/",
+    "type": "Mord/dråp",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665828,
+    "datetime": "2026-12-31 10:57:06 +01:00",
+    "name": "31 december 09.36, Trafikolycka, Trollhättan",
+    "summary": "Polis, ambulans och räddningstjänst larmas till en trafikolycka på Ljungvägen. Det rör sig om en singelolycka.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-09.36-trafikolycka-trollhattan/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665827,
+    "datetime": "2026-12-31 10:55:30 +01:00",
+    "name": "31 december 10.44, Rattfylleri, Lindesberg",
+    "summary": "En bilist är misstänkt för brott i Fellingsbro",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-10.44-rattfylleri-lindesberg/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
     "id": 665749,
     "datetime": "2026-12-30 9:56:08 +01:00",
     "name": "30 december 09.39, Trafikolycka, Falkenberg",
