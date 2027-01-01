@@ -300,6 +300,30 @@
     }
   },
   {
+    "id": 665937,
+    "datetime": "2027-01-01 16:28:12 +01:00",
+    "name": "1 januari 13.05, Skottlossning, misstänkt, Svedala",
+    "summary": "Misstänka skotthål hittas på fastighet.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-13.05-skottlossning-misstankt-svedala/",
+    "type": "Skottlossning, misstänkt",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665915,
+    "datetime": "2027-01-01 15:27:22 +01:00",
+    "name": "1 januari 01.26, Mord/dråp, Vänersborg",
+    "summary": "Polis rycker ut till en avlägset belägen privatbostad efter larm om ett grovt våldsbrott.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-01.26-morddrap-vanersborg/",
+    "type": "Mord/dråp",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
     "id": 665936,
     "datetime": "2027-01-01 14:59:13 +01:00",
     "name": "1 januari 14.58, Övrigt, Hallands län",
