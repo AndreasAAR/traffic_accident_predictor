@@ -1,0 +1,530 @@
+[
+  {
+    "id": 665916,
+    "datetime": "2027-01-01 9:33:39 +01:00",
+    "name": "1 januari 07.10, Inbrott, Filipstad",
+    "summary": "En man är misstänkt för flera brott",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.10-inbrott-filipstad/",
+    "type": "Inbrott",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665914,
+    "datetime": "2027-01-01 9:04:18 +01:00",
+    "name": "1 januari 08.56, Försvunnen person, Karlstad",
+    "summary": "Polisen söker efter en försvunnen kvinna i Kronoparken",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-08.56-forsvunnen-person-karlstad/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665913,
+    "datetime": "2027-01-01 8:38:27 +01:00",
+    "name": "1 januari 08.37, Sammanfattning natt, Norrbottens län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-08.37-sammanfattning-natt-norrbottens-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665912,
+    "datetime": "2027-01-01 8:37:18 +01:00",
+    "name": "1 januari 08.36, Sammanfattning natt, Västerbottens län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-08.36-sammanfattning-natt-vasterbottens-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665911,
+    "datetime": "2027-01-01 8:36:00 +01:00",
+    "name": "1 januari 08.35, Sammanfattning natt, Västernorrlands län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-08.35-sammanfattning-natt-vasternorrlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665910,
+    "datetime": "2027-01-01 8:35:03 +01:00",
+    "name": "1 januari 08.33, Sammanfattning natt, Jämtlands län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-08.33-sammanfattning-natt-jamtlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665904,
+    "datetime": "2027-01-01 7:58:28 +01:00",
+    "name": "1 januari 07.57, Sammanfattning natt, Östergötlands län",
+    "summary": "Sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.57-sammanfattning-natt-ostergotlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 665906,
+    "datetime": "2027-01-01 7:58:12 +01:00",
+    "name": "1 januari 07.57, Sammanfattning natt, Södermanlands län",
+    "summary": "Sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.57-sammanfattning-natt-sodermanlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665908,
+    "datetime": "2027-01-01 7:57:56 +01:00",
+    "name": "1 januari 07.57, Sammanfattning natt, Jönköpings län",
+    "summary": "Sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.57-sammanfattning-natt-jonkopings-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665905,
+    "datetime": "2027-01-01 7:42:41 +01:00",
+    "name": "1 januari 07.33, Sammanfattning natt, Dalarnas län",
+    "summary": "Det har varit en normal nyårsnatt med allt vad det innebär av fylleri, misshandel och fyrverkerier",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.33-sammanfattning-natt-dalarnas-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665907,
+    "datetime": "2027-01-01 7:42:35 +01:00",
+    "name": "1 januari 07.39, Sammanfattning natt, Värmlands län",
+    "summary": "Det har varit en normal nyårsnatt med allt vad det innebär av fylleri, misshandel och fyrverkerier",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.39-sammanfattning-natt-varmlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665909,
+    "datetime": "2027-01-01 7:42:27 +01:00",
+    "name": "1 januari 07.41, Sammanfattning natt, Örebro län",
+    "summary": "Det har varit en normal nyårsnatt med allt vad det innebär av fylleri, misshandel och fyrverkerier",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.41-sammanfattning-natt-orebro-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665903,
+    "datetime": "2027-01-01 7:14:42 +01:00",
+    "name": "1 januari 07.10, Sammanfattning kväll och natt, Hallands län",
+    "summary": "Dagens presstalesperson är på plats. Nedan följer ett urval av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.10-sammanfattning-kvall-och-natt-hallands-lan/",
+    "type": "Sammanfattning kväll och natt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665902,
+    "datetime": "2027-01-01 7:11:08 +01:00",
+    "name": "1 januari 02.25, Misshandel, grov, Lund",
+    "summary": "Man gripen, Dalby.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-02.25-misshandel-grov-lund/",
+    "type": "Misshandel, grov",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665901,
+    "datetime": "2027-01-01 7:04:47 +01:00",
+    "name": "1 januari 00.32, Brand, Burlöv",
+    "summary": "Larm om brand i lokal, Arlöv",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.32-brand-burlov/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665900,
+    "datetime": "2027-01-01 7:03:52 +01:00",
+    "name": "1 januari 07.01, Sammanfattning kväll och natt, Västra Götalands län",
+    "summary": "Dagens presstalesperson är på plats. Nedan följer ett urval av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-07.01-sammanfattning-kvall-och-natt-vastra-gotalands-lan/",
+    "type": "Sammanfattning kväll och natt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665899,
+    "datetime": "2027-01-01 7:02:40 +01:00",
+    "name": "1 januari 00.45, Brand, Malmö",
+    "summary": "Brand i soprum i flerfamiljshus, Hyllie.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.45-brand-malmo/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665898,
+    "datetime": "2027-01-01 7:00:09 +01:00",
+    "name": "1 januari 00.38, Skadegörelse, Lund",
+    "summary": "Matbutik utsatt för skadegörelse, Klostergården.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.38-skadegorelse-lund/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665897,
+    "datetime": "2027-01-01 6:52:57 +01:00",
+    "name": "1 januari 00.10, Olaga hot, Växjö",
+    "summary": "Man gripen, Söder.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.10-olaga-hot-vaxjo/",
+    "type": "Olaga hot",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 665896,
+    "datetime": "2027-01-01 6:45:50 +01:00",
+    "name": "1 januari 00.07, Misshandel, Ystad",
+    "summary": "Man med stick- eller skärskador, Ystad.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.07-misshandel-ystad/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665895,
+    "datetime": "2027-01-01 6:40:33 +01:00",
+    "name": "1 januari 00.04, Misshandel, Landskrona",
+    "summary": "Kvinna träffad av fyrverkeripjäs, Landskrona.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.04-misshandel-landskrona/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665894,
+    "datetime": "2027-01-01 6:33:02 +01:00",
+    "name": "31 december 23.41, Skadegörelse, Oskarshamn",
+    "summary": "Fyrverkeri genom fönster, Oskarshamn.",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-23.41-skadegorelse-oskarshamn/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 665893,
+    "datetime": "2027-01-01 6:32:15 +01:00",
+    "name": "1 januari 00.22, Sabotage mot blåljusverksamhet, Malmö",
+    "summary": "Man gripen efter att fyrverkerier avfyrats mot polispatrull, Rosengård",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-00.22-sabotage-mot-blaljusverksamhet-malmo/",
+    "type": "Sabotage mot blåljusverksamhet",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665892,
+    "datetime": "2027-01-01 6:28:19 +01:00",
+    "name": "31 december 22.09, Misshandel, Kristianstad",
+    "summary": "Fyrverkerier skjuts från en A-traktor, Vinslöv",
+    "url": "/aktuellt/handelser/2026/december/31/31-december-22.09-misshandel-kristianstad/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665891,
+    "datetime": "2027-01-01 6:21:43 +01:00",
+    "name": "1 januari 01.43, Brand, Vellinge",
+    "summary": "Brand i villa, Höllviken.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-01.43-brand-vellinge/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665936,
+    "datetime": "2027-01-01 14:59:13 +01:00",
+    "name": "1 januari 14.58, Övrigt, Hallands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av befäl på ledningscentralen i mån av tid.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-14.58-ovrigt-hallands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665935,
+    "datetime": "2027-01-01 14:58:52 +01:00",
+    "name": "1 januari 14.58, Övrigt, Västra Götalands län",
+    "summary": "Efter klockan 22:00 finns ingen presstalesperson i tjänst. Frågor från media besvaras av befäl på ledningscentralen i mån av tid.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-14.58-ovrigt-vastra-gotalands-lan/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665932,
+    "datetime": "2027-01-01 14:57:11 +01:00",
+    "name": "1 januari 01.47, Brand, Sigtuna",
+    "summary": "Brand i sopkärl",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-01.47-brand-sigtuna/",
+    "type": "Brand",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665934,
+    "datetime": "2027-01-01 14:57:01 +01:00",
+    "name": "1 januari 09.43, Olovlig körning, Stockholm",
+    "summary": "Olovlig körning på Södermalm",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-09.43-olovlig-korning-stockholm/",
+    "type": "Olovlig körning",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665933,
+    "datetime": "2027-01-01 14:51:58 +01:00",
+    "name": "1 januari 14.42, Trafikolycka, Ludvika",
+    "summary": "En olycka har inträffat i Tyfors",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-14.42-trafikolycka-ludvika/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665931,
+    "datetime": "2027-01-01 14:29:37 +01:00",
+    "name": "1 januari 13.46, Rattfylleri, Markaryd",
+    "summary": "Man i 55-årsåldern misstänks för rattfylleri.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-13.46-rattfylleri-markaryd/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 665930,
+    "datetime": "2027-01-01 14:26:34 +01:00",
+    "name": "1 januari 12.39, Rattfylleri, Umeå",
+    "summary": "Skolgatan, polisen kontrollerar en personbil.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-12.39-rattfylleri-umea/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665929,
+    "datetime": "2027-01-01 13:55:19 +01:00",
+    "name": "1 januari 13.45, Trafikolycka, Örebro",
+    "summary": "En olycka har inträffat på Ladugårdsängen",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-13.45-trafikolycka-orebro/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665928,
+    "datetime": "2027-01-01 13:52:59 +01:00",
+    "name": "1 januari 13.08, Rattfylleri, Lindesberg",
+    "summary": "En bilist är misstänkt för brott i Hagaberg",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-13.08-rattfylleri-lindesberg/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665927,
+    "datetime": "2027-01-01 13:40:08 +01:00",
+    "name": "1 januari 12.00, Rattfylleri, Sundsvall",
+    "summary": "Granmodalsgatan, vid en trafikkontroll blåser en man positivt i polisens sållningsinstrument.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-12.00-rattfylleri-sundsvall/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665926,
+    "datetime": "2027-01-01 13:26:35 +01:00",
+    "name": "1 januari 12.22, Trafikolycka, Örebro",
+    "summary": "En olycka har inträffat på E18 i höjd med Pilängen",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-12.22-trafikolycka-orebro/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665925,
+    "datetime": "2027-01-01 13:24:36 +01:00",
+    "name": "1 januari 13.09, Trafikolycka, Örebro",
+    "summary": "En olycka har inträffat i höjd med Berglunda",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-13.09-trafikolycka-orebro/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665924,
+    "datetime": "2027-01-01 13:22:55 +01:00",
+    "name": "1 januari 12.58, Trafikolycka, Hedemora",
+    "summary": "En olycka har inträffat i höjd med Västerby",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-12.58-trafikolycka-hedemora/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665923,
+    "datetime": "2027-01-01 13:18:36 +01:00",
+    "name": "1 januari 13.11, Trafikolycka, Hedemora",
+    "summary": "En bilist har kört av vägen i höjd med Brunna",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-13.11-trafikolycka-hedemora/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665922,
+    "datetime": "2027-01-01 13:13:47 +01:00",
+    "name": "1 januari 12.01, Trafikolycka, Lekeberg",
+    "summary": "En bilist har kört av vägen på E18 i höjd med Lekhyttan",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-12.01-trafikolycka-lekeberg/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665921,
+    "datetime": "2027-01-01 12:31:08 +01:00",
+    "name": "1 januari 12.27, Trafikhinder, Södermanlands län",
+    "summary": "Besvärligt väglag i Södermanland!",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-12.27-trafikhinder-sodermanlands-lan/",
+    "type": "Trafikhinder",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665920,
+    "datetime": "2027-01-01 12:23:08 +01:00",
+    "name": "1 januari 11.36, Rattfylleri, Örebro",
+    "summary": "En bilist är misstänkt för brott i Baronbackarna",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-11.36-rattfylleri-orebro/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665918,
+    "datetime": "2027-01-01 11:38:14 +01:00",
+    "name": "1 januari 09.54, Försvunnen person, Karlshamn",
+    "summary": "Polisen söker efter en försvunnen person, Asarum",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-09.54-forsvunnen-person-karlshamn/",
+    "type": "Försvunnen person",
+    "location": {
+      "name": "Blekinge län",
+      "gps": "56.278384,15.018006"
+    }
+  },
+  {
+    "id": 665917,
+    "datetime": "2027-01-01 10:34:05 +01:00",
+    "name": "1 januari 10.33, Trafikolycka, singel, Nyköping",
+    "summary": "Olycka på E4.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-10.33-trafikolycka-singel-nykoping/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  }
+]
