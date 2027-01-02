@@ -1,5 +1,305 @@
 [
   {
+    "id": 665958,
+    "datetime": "2027-01-02 8:41:14 +01:00",
+    "name": "2 januari 07.17, Olaga intrång, Stockholm",
+    "summary": "Polisen får in samtal om ett inbrott i en lägenhet i Gamla stan.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.17-olaga-intrang-stockholm/",
+    "type": "Olaga intrång",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665957,
+    "datetime": "2027-01-02 8:18:03 +01:00",
+    "name": "2 januari 06.35, Misshandel, Högsby",
+    "summary": "Man gripen, Högsby.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-06.35-misshandel-hogsby/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Kalmar län",
+      "gps": "57.235016,16.184935"
+    }
+  },
+  {
+    "id": 665956,
+    "datetime": "2027-01-02 7:43:27 +01:00",
+    "name": "2 januari 02.01, Olaga intrång, Nacka",
+    "summary": "En man som hyr ett rum i Kvarnholmen får ovälkommet besök under natten.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-02.01-olaga-intrang-nacka/",
+    "type": "Olaga intrång",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665955,
+    "datetime": "2027-01-02 7:37:58 +01:00",
+    "name": "2 januari 07.37, Sammanfattning natt, Norrbottens län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.37-sammanfattning-natt-norrbottens-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665954,
+    "datetime": "2027-01-02 7:37:13 +01:00",
+    "name": "2 januari 07.36, Sammanfattning natt, Västerbottens län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.36-sammanfattning-natt-vasterbottens-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västerbottens län",
+      "gps": "65.333731,16.516169"
+    }
+  },
+  {
+    "id": 665953,
+    "datetime": "2027-01-02 7:36:43 +01:00",
+    "name": "2 januari 07.35, Sammanfattning natt, Västernorrlands län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.35-sammanfattning-natt-vasternorrlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665952,
+    "datetime": "2027-01-02 7:35:52 +01:00",
+    "name": "2 januari 07.34, Sammanfattning natt, Jämtlands län",
+    "summary": "Ett urval av polisens arbete under natten.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.34-sammanfattning-natt-jamtlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Jämtlands län",
+      "gps": "63.171192,14.95918"
+    }
+  },
+  {
+    "id": 665951,
+    "datetime": "2027-01-02 7:25:01 +01:00",
+    "name": "2 januari 00.18, Övrigt, Solna",
+    "summary": "En man har ringt polisen om att hans bil körs utan hans tillåtelse.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-00.18-ovrigt-solna/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665947,
+    "datetime": "2027-01-02 7:20:53 +01:00",
+    "name": "2 januari 07.15, Sammanfattning natt, Dalarnas län",
+    "summary": "Det har varit en lugn natt i länet. Nedan följer ett urval av händelser som vi har hanterat",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.15-sammanfattning-natt-dalarnas-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665949,
+    "datetime": "2027-01-02 7:20:42 +01:00",
+    "name": "2 januari 07.16, Sammanfattning natt, Örebro län",
+    "summary": "Det har varit en lugn natt i länet. Nedan följer ett urval av händelser som vi har hanterat",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.16-sammanfattning-natt-orebro-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Örebro län",
+      "gps": "59.535036,15.006573"
+    }
+  },
+  {
+    "id": 665950,
+    "datetime": "2027-01-02 7:20:36 +01:00",
+    "name": "2 januari 07.19, Sammanfattning natt, Värmlands län",
+    "summary": "Det har varit en lugn natt i länet. Nedan följer ett urval av händelser som vi har hanterat",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.19-sammanfattning-natt-varmlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Värmlands län",
+      "gps": "59.729407,13.235402"
+    }
+  },
+  {
+    "id": 665945,
+    "datetime": "2027-01-02 7:19:05 +01:00",
+    "name": "2 januari 07.18, Sammanfattning natt, Södermanlands län",
+    "summary": "Sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.18-sammanfattning-natt-sodermanlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Södermanlands län",
+      "gps": "59.033635,16.75189"
+    }
+  },
+  {
+    "id": 665948,
+    "datetime": "2027-01-02 7:18:54 +01:00",
+    "name": "2 januari 07.18, Sammanfattning natt, Jönköpings län",
+    "summary": "Sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.18-sammanfattning-natt-jonkopings-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665946,
+    "datetime": "2027-01-02 7:15:22 +01:00",
+    "name": "2 januari 00.16, Vapenlagen, Ekerö",
+    "summary": "Polisen larmas till Färentuna med anledning av misstänkt narkotikabruk.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-00.16-vapenlagen-ekero/",
+    "type": "Vapenlagen",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665943,
+    "datetime": "2027-01-02 7:12:54 +01:00",
+    "name": "2 januari 07.00, Sammanfattning natt, Hallands län",
+    "summary": "Dagens presstalesperson är på plats. Inga större händelser att kommunicera från länet under natten.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.00-sammanfattning-natt-hallands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Hallands län",
+      "gps": "56.896681,12.803399"
+    }
+  },
+  {
+    "id": 665944,
+    "datetime": "2027-01-02 7:12:07 +01:00",
+    "name": "2 januari 07.00, Sammanfattning natt, Västra Götalands län",
+    "summary": "Dagens presstalesperson är på plats. Nedan följer ett urval av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.00-sammanfattning-natt-vastra-gotalands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665942,
+    "datetime": "2027-01-02 7:02:10 +01:00",
+    "name": "2 januari 07.02, Sammanfattning natt, Östergötlands län",
+    "summary": "Sammanfattning av nattens händelser.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-07.02-sammanfattning-natt-ostergotlands-lan/",
+    "type": "Sammanfattning natt",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 665941,
+    "datetime": "2027-01-02 6:59:32 +01:00",
+    "name": "2 januari 02.23, Misshandel, Stockholm",
+    "summary": "Två kvinnor hamnar i slagsmål i en hotellobby i Kista.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-02.23-misshandel-stockholm/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665940,
+    "datetime": "2027-01-02 6:35:30 +01:00",
+    "name": "2 januari 05.15, Brand, Landskrona",
+    "summary": "Bilbrand, Landskrona.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-05.15-brand-landskrona/",
+    "type": "Brand",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665938,
+    "datetime": "2027-01-02 6:28:49 +01:00",
+    "name": "1 januari 23.25, Övrigt, Malmö",
+    "summary": "Fyrverkerier utan tillstånd, Hyllie.",
+    "url": "/aktuellt/handelser/2027/januari/1/1-januari-23.25-ovrigt-malmo/",
+    "type": "Övrigt",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665963,
+    "datetime": "2027-01-02 11:56:13 +01:00",
+    "name": "2 januari 11.44, Brand, Linköping",
+    "summary": "Brand i villa.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-11.44-brand-linkoping/",
+    "type": "Brand",
+    "location": {
+      "name": "Östergötlands län",
+      "gps": "58.345364,15.519784"
+    }
+  },
+  {
+    "id": 665962,
+    "datetime": "2027-01-02 11:29:29 +01:00",
+    "name": "2 januari 10.14, Olaga intrång, Stockholm",
+    "summary": "Ett vittne iakttar en person som har brutit sig in i en byggnad på Hjorthagens IP.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.14-olaga-intrang-stockholm/",
+    "type": "Olaga intrång",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665961,
+    "datetime": "2027-01-02 11:00:08 +01:00",
+    "name": "2 januari 10.02, Trafikolycka, Hedemora",
+    "summary": "En olycka har inträffat i Djörkhyttan",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.02-trafikolycka-hedemora/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
+    "id": 665960,
+    "datetime": "2027-01-02 10:30:12 +01:00",
+    "name": "2 januari 10.11, Trafikolycka, Åstorp",
+    "summary": "Personbil i olycka, Västra Broby.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.11-trafikolycka-astorp/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665959,
+    "datetime": "2027-01-02 10:20:58 +01:00",
+    "name": "2 januari 09.05, Rattfylleri, Haninge",
+    "summary": "Polisen kontrollerar en bilist på Söderbymalmsvägen i Handen.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-09.05-rattfylleri-haninge/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
     "id": 665916,
     "datetime": "2027-01-01 9:33:39 +01:00",
     "name": "1 januari 07.10, Inbrott, Filipstad",
