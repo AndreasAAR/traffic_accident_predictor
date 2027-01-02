@@ -240,6 +240,210 @@
     }
   },
   {
+    "id": 665980,
+    "datetime": "2027-01-02 17:54:52 +01:00",
+    "name": "2 januari 17.06, Misshandel, Göteborg",
+    "summary": "Polisen får samtal om att flera ungdomar har slängt smällare på en kvinna samt ett barn.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-17.06-misshandel-goteborg/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665979,
+    "datetime": "2027-01-02 17:50:51 +01:00",
+    "name": "2 januari 17.09, Trafikolycka, personskada, Alingsås",
+    "summary": "Polisen larmas via SOS Alarm om en trafikolycka på Nolhagagatan i Alingsås.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-17.09-trafikolycka-personskada-alingsas/",
+    "type": "Trafikolycka, personskada",
+    "location": {
+      "name": "Västra Götalands län",
+      "gps": "58.252793,13.059643"
+    }
+  },
+  {
+    "id": 665978,
+    "datetime": "2027-01-02 17:03:26 +01:00",
+    "name": "2 januari 16.55, Trafikolycka, Ängelholm",
+    "summary": "Trafikolycka på Klippanvägen i rondellen vid Ica Maxi.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-16.55-trafikolycka-angelholm/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665976,
+    "datetime": "2027-01-02 16:30:12 +01:00",
+    "name": "2 januari 11.25, Ofredande/förargelse, Södertälje",
+    "summary": "Man gripen misstänkt för psykiskt våld.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-11.25-ofredandeforargelse-sodertalje/",
+    "type": "Ofredande/förargelse",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665977,
+    "datetime": "2027-01-02 16:23:34 +01:00",
+    "name": "2 januari 15.18, Trafikolycka, Malmö",
+    "summary": "Påkörd person på Drottninggatan.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-15.18-trafikolycka-malmo/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Skåne län",
+      "gps": "55.990257,13.595769"
+    }
+  },
+  {
+    "id": 665975,
+    "datetime": "2027-01-02 15:25:17 +01:00",
+    "name": "2 januari 14.40, Trafikolycka, personskada, Stockholm",
+    "summary": "Flera bilar inblandad i trafikolycka i Södra länken.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-14.40-trafikolycka-personskada-stockholm/",
+    "type": "Trafikolycka, personskada",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665974,
+    "datetime": "2027-01-02 14:32:16 +01:00",
+    "name": "2 januari 10.03, Trafikolycka, Örnsköldsvik",
+    "summary": "E4/Bruksvägen, Husum. Två personbilar har kolliderat.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.03-trafikolycka-ornskoldsvik/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665973,
+    "datetime": "2027-01-02 14:17:30 +01:00",
+    "name": "2 januari 13.54, Trafikbrott, Piteå",
+    "summary": "E4/Länsväg 503, polisen kontrollerar en personbil.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-13.54-trafikbrott-pitea/",
+    "type": "Trafikbrott",
+    "location": {
+      "name": "Norrbottens län",
+      "gps": "66.830922,20.399197"
+    }
+  },
+  {
+    "id": 665972,
+    "datetime": "2027-01-02 13:28:57 +01:00",
+    "name": "2 januari 13.28, Trafikkontroll, Västernorrlands län",
+    "summary": "Ett urval av polisens arbete i trafiken under dagen.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-13.28-trafikkontroll-vasternorrlands-lan/",
+    "type": "Trafikkontroll",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665971,
+    "datetime": "2027-01-02 13:28:48 +01:00",
+    "name": "2 januari 12.34, Misshandel, Växjö",
+    "summary": "Man gripen, Hov.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-12.34-misshandel-vaxjo/",
+    "type": "Misshandel",
+    "location": {
+      "name": "Kronobergs län",
+      "gps": "56.71834,14.411467"
+    }
+  },
+  {
+    "id": 665970,
+    "datetime": "2027-01-02 13:25:58 +01:00",
+    "name": "2 januari 12.07, Skadegörelse, Upplands-Bro",
+    "summary": "Ett släp börjar brinna i Bro.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-12.07-skadegorelse-upplands-bro/",
+    "type": "Skadegörelse",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665969,
+    "datetime": "2027-01-02 13:02:56 +01:00",
+    "name": "2 januari 10.56, Narkotikabrott, Sundsvall",
+    "summary": "Birsta, polisen kontaktas angående en påverkad man inne i en matbutik.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.56-narkotikabrott-sundsvall/",
+    "type": "Narkotikabrott",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665968,
+    "datetime": "2027-01-02 12:59:31 +01:00",
+    "name": "2 januari 10.56, Trafikolycka, Örnsköldsvik",
+    "summary": "E4/Centralesplanaden, två personbilar har kolliderat.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.56-trafikolycka-ornskoldsvik/",
+    "type": "Trafikolycka",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665967,
+    "datetime": "2027-01-02 12:59:17 +01:00",
+    "name": "2 januari 12.09, Trafikolycka, singel, Habo",
+    "summary": "Singelolycka på väg 195.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-12.09-trafikolycka-singel-habo/",
+    "type": "Trafikolycka, singel",
+    "location": {
+      "name": "Jönköpings län",
+      "gps": "57.370843,14.343917"
+    }
+  },
+  {
+    "id": 665966,
+    "datetime": "2027-01-02 12:54:06 +01:00",
+    "name": "2 januari 11.11, Rattfylleri, Sundsvall",
+    "summary": "Södra Berget, vid en trafikkontroll blåser en man positivt i polisens sållningsinstrument.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-11.11-rattfylleri-sundsvall/",
+    "type": "Rattfylleri",
+    "location": {
+      "name": "Västernorrlands län",
+      "gps": "63.427647,17.729244"
+    }
+  },
+  {
+    "id": 665965,
+    "datetime": "2027-01-02 12:19:07 +01:00",
+    "name": "2 januari 10.38, Luftfartslagen, Stockholm",
+    "summary": "En man flyger med drönare vid slottet i Gamla stan.",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-10.38-luftfartslagen-stockholm/",
+    "type": "Luftfartslagen",
+    "location": {
+      "name": "Stockholms län",
+      "gps": "59.602496,18.138438"
+    }
+  },
+  {
+    "id": 665964,
+    "datetime": "2027-01-02 12:16:10 +01:00",
+    "name": "2 januari 12.11, Brand, Borlänge",
+    "summary": "Det brinner i ett hus i Baggarvet",
+    "url": "/aktuellt/handelser/2027/januari/2/2-januari-12.11-brand-borlange/",
+    "type": "Brand",
+    "location": {
+      "name": "Dalarnas län",
+      "gps": "61.091701,14.666365"
+    }
+  },
+  {
     "id": 665963,
     "datetime": "2027-01-02 11:56:13 +01:00",
     "name": "2 januari 11.44, Brand, Linköping",
